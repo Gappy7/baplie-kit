@@ -1,9 +1,10 @@
 import { readdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { parseBaplie } from "../../src/index.js";
 import { cell2, HEAD2, ids, parse2, swap, variants } from "./helpers.js";
 
-const dir = new URL("../../../../fixtures/authored/v2/", import.meta.url).pathname;
+const dir = fileURLToPath(new URL("../../../../fixtures/authored/v2/", import.meta.url));
 const names = readdirSync(dir)
   .filter((f) => f.endsWith(".edi"))
   .map((f) => f.slice(0, -4));

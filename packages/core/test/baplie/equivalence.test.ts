@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { parseBaplie, type StowagePlan } from "../../src/index.js";
 
-const fx = new URL("../../../../fixtures/authored/", import.meta.url).pathname;
+const fx = fileURLToPath(new URL("../../../../fixtures/authored/", import.meta.url));
 const run = (p: string) => parseBaplie(new Uint8Array(readFileSync(`${fx}${p}`)));
 
 /**

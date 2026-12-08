@@ -1,13 +1,14 @@
 import { readdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { parseBaplie } from "../../src/index.js";
 
-const root = new URL("../../../../fixtures/authored/v3/", import.meta.url).pathname;
-const snap = (n: string) => new URL(`./__snapshots__/${n}.json`, import.meta.url).pathname;
+const root = fileURLToPath(new URL("../../../../fixtures/authored/v3/", import.meta.url));
+const snap = (n: string) => fileURLToPath(new URL(`./__snapshots__/${n}.json`, import.meta.url));
 const run = (n: string) => parseBaplie(new Uint8Array(readFileSync(`${root}${n}.edi`)));
 
 // One snapshot per authored fixture. Existing names are kept: v3 `NN.json`, v2 `v2-NN.json`.
-const v2root = new URL("../../../../fixtures/authored/v2/", import.meta.url).pathname;
+const v2root = fileURLToPath(new URL("../../../../fixtures/authored/v2/", import.meta.url));
 const fixtures = (dir: string) =>
   readdirSync(dir)
     .filter((f) => f.endsWith(".edi"))
