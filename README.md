@@ -378,21 +378,21 @@ Rules are configurable (`.bapliekitrc.json`: enable/disable, severity override, 
 |---|---|---|
 | POS-001 | Position format invalid (not 6/7 digits, non-numeric) | error |
 | POS-002 | Two equipment in the same cell (excluding legit multi-equipment: platforms, bundles) | error |
-| POS-003 | Bay parity vs length (20' in even bay / 40' in odd bay) | error |
-| POS-004 | 40' position overlaps an occupied 20' position in either odd bay, **same row/tier** (and vice versa) | error |
+| POS-003 | Bay parity vs length (20' in even bay / 40' in odd bay) | warning |
+| POS-004 | 40' position overlaps an occupied 20' position in either odd bay, **same row/tier** (and vice versa) | warning |
 | POS-005 | Odd tier number | warning |
 | POS-006 | Floating container: occupied tier with empty tier below in same stack (above first tier) | warning |
 | POS-007 | Same container number at two positions | error |
-| POS-008 | Location declared blocked but occupied | error |
+| POS-008 | Location declared blocked but occupied (v3) | warning |
 
 ### 11.4 Equipment — `BPL-EQD-*`
 | ID | Check | Sev |
 |---|---|---|
 | EQD-001 | ISO 6346 check digit invalid | error |
-| EQD-002 | Owner/category format invalid (`[A-Z]{3}[UJZR]`) | error |
+| EQD-002 | Owner/category format invalid (`[A-Z]{3}[UJZR]`, v3 ids declared ISO) | warning |
 | EQD-003 | Missing equipment ID on occupied full container | warning |
-| EQD-004 | Unknown / invalid ISO size-type code | error |
-| EQD-005 | Reefer type (`R*`) without reefer data, or reefer data on non-reefer type | warning |
+| EQD-004 | Malformed ISO size-type code (format only, no code list yet) | warning |
+| EQD-005 | Reefer data on a non-reefer type (`R*` without data is legitimate: dry/unplugged reefer) | warning |
 | EQD-006 | Full/empty indicator missing | warning |
 | EQD-007 | Operator code not in SMDG Liner Code List | warning |
 

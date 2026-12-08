@@ -4,7 +4,18 @@
 | Rule | Title | Severity | Applies to |
 |---|---|---|---|
 | [BPL-EQD-001](BPL-EQD-001.md) | ISO 6346 check digit invalid | error | v2, v3 |
+| [BPL-EQD-002](BPL-EQD-002.md) | ISO 6346 owner, category or serial format invalid | warning | v3 |
+| [BPL-EQD-003](BPL-EQD-003.md) | Equipment id missing on occupied full container | warning | v2, v3 |
+| [BPL-EQD-004](BPL-EQD-004.md) | Size-type code malformed | warning | v2, v3 |
+| [BPL-EQD-005](BPL-EQD-005.md) | Reefer data on a non-reefer size-type | warning | v2, v3 |
+| [BPL-EQD-006](BPL-EQD-006.md) | Full/empty indicator missing | warning | v2, v3 |
 | [BPL-POS-002](BPL-POS-002.md) | Two equipment in the same cell | error | v2, v3 |
+| [BPL-POS-003](BPL-POS-003.md) | Bay parity does not match unit length | warning | v2, v3 |
+| [BPL-POS-004](BPL-POS-004.md) | 40' position overlaps an occupied 20' position | warning | v2, v3 |
+| [BPL-POS-005](BPL-POS-005.md) | Odd tier number | warning | v2, v3 |
+| [BPL-POS-006](BPL-POS-006.md) | Floating unit: nothing listed below it in the stack | warning | v2, v3 |
+| [BPL-POS-007](BPL-POS-007.md) | Same equipment id at two positions | error | v2, v3 |
+| [BPL-POS-008](BPL-POS-008.md) | Blocked location is occupied | warning | v3 |
 | [BPL-WGT-003](BPL-WGT-003.md) | VGM missing on full export container | error | v3 |
 
 Engine diagnostics (not configurable): `BPL-VAL-001` (info) a rule was skipped because a requirement such as reference data was not provided; `BPL-VAL-002` (error) a rule threw while running.

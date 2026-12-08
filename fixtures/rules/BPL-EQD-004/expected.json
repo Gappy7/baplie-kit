@@ -1,0 +1,28 @@
+{
+  "pass-v3-sizes-and-partial.edi": [],
+  "pass-v2-placeholders.edi": [],
+  "fail-v3-three-characters.edi": [
+    {
+      "ruleId": "BPL-EQD-004",
+      "severity": "warning",
+      "position": "0010282",
+      "equipmentId": "KITU0000015"
+    }
+  ],
+  "fail-v3-placeholder-in-length.edi": [
+    {
+      "ruleId": "BPL-EQD-004",
+      "severity": "warning",
+      "position": "0010282",
+      "equipmentId": "KITU0000015"
+    }
+  ],
+  "fail-v2-lower-case.edi": [
+    {
+      "ruleId": "BPL-EQD-004",
+      "severity": "warning",
+      "position": "0030282",
+      "equipmentId": "KITU0000015"
+    }
+  ]
+}

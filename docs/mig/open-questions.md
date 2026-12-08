@@ -38,8 +38,10 @@ Suggested resolution routes: SMDG secretariat (`secretariat@smdg.org`), the SMDG
 | Q-LOC-1 | pos 00210, ch.5 | C517.1131/3055 (`9711`/`5`) are **R**, but many ch.5 examples omit them (`LOC+147+0011010::5`, `LOC+147+0011010::5'` in §5.8–5.11). Tolerate missing 1131? | |
 | Q-LOC-2 | §5.3.1 | Hold vs deck cannot be derived from the tier number alone with the 10+-tier convention (on-deck from `72`): the MIG gives on-deck start values (82, 72) but no upper bound for hold tiers. How to classify tier 72–80 on vessels not using Rec. #1? `Position.deck` stays `unknown` until settled. | §5.3.1, Why-BAPLIE-3 p. 6. |
 | Q-LOC-3 | pos 00340, ch.5 | `LOC+12` is used in §5.3.2, §5.3.3, §5.4.7, §5.5 but 12 is not in the allowed 3227 list (9, 11, 64, 65, 68, 70, 76, 83, 97, 198). Examples in §5.7 also give `LOC+11+DEHAM:16:6` with 1131/3055 that 4.4 marks X for C517. Meaning of 12, and are 1131/3055 `16`/`6` tolerated? | |
-| Q-LOC-4 | §5.3.1, README §8.1 | The MIG cites ISO 9711 but does not itself state "odd bay = 20', even bay = 40'/45'". Which even bay identifies a **45'** unit, and may a 20' sit in an even bay? README §8.1 states the convention; MIG does not. | §5.4.11 examples place two 20' reefers in bays `025`/`027` of a 40' bay `026`. |
+| Q-LOC-4 | §5.3.1, README §8.1 | The MIG cites ISO 9711 but does not itself state "odd bay = 20', even bay = 40'/45'". Which even bay identifies a **45'** unit, and may a 20' sit in an even bay? README §8.1 states the convention; MIG does not. | §5.4.11 examples place two 20' reefers in bays `025`/`027` of a 40' bay `026`. `BPL-POS-003` and `BPL-POS-004` rely on the README convention and therefore default to warning. |
 | Q-LOC-5 | pos 00210 | RoRo form `DDBBBRRTT` with `STOLOC`/87 is only sketched; how do deck numbers relate to `Position.deck`? Out of scope for container-vessel v0.1 but must not crash the parser. | |
+| Q-LOC-6 | §5.3, pos 00200 | A full BAPLIE lists every occupied and blocked location, but "a location not listed is not thereby free" (stowage instructions decide). May a receiver infer an empty slot from an unlisted one? `BPL-POS-006` (floating unit) only compares listed locations, skips partial messages and never flags the lowest listed unit of a stack, so raised tank tops and unlisted lower tiers cannot cause a report. | §5.3 location semantics. |
+| Q-LOC-7 | §5.3.1, README §8.1 | The MIG states that on-deck tiers start at 82 (or 72) and rise by 2, but not that every tier number is even. README §8.1 says even. `BPL-POS-005` follows the README and defaults to warning. | §5.3.1. |
 
 ## Blocked locations
 
@@ -47,7 +49,7 @@ Suggested resolution routes: SMDG secretariat (`secretariat@smdg.org`), the SMDG
 |---|---|---|---|
 | Q-BLK-1 | pos 00220, §5.2.2, §5.12 | **`BLOCKING` list vs `STOWLOC`.** 4.4 defines list `BLOCKING` with `ACCESS`, `CONTAM`, `DAMAGE`, `LOST`, `RESRVD`. §5.12 (same MIG) shows `FTX+AGW++LOST:STOWLOC:306`. The SMDG workbook `STOWLOC` (v2021-06-25) uses `LST`, `ACC`, `CTM`, `DMD`, `RVD`, … and states codes were "deleted from former code list BLOCKING". Real files (e.g. `fixtures/public/edifabric-baplie-sample`) use `STOWLOC`. Parser must accept both; mapping table old→new is not published. | STOWLOC change log row 44372. |
 | Q-BLK-2 | pos 00220, §5.3.2 | `RESRVD`: the target port exists only in free text (`BB IN KRPUS`, `KRPUS`); no structured field. `CONTAM` text likewise. | |
-| Q-BLK-3 | §5.3, pos 00200 | Can one location be both occupied and blocked (e.g. reserved space on top of a container)? Presumably not (blocked = `CNT+8:0`), not stated. | |
+| Q-BLK-3 | §5.3, pos 00200 | Can one location be both occupied and blocked (e.g. reserved space on top of a container)? Presumably not (blocked = `CNT+8:0`), not stated. `BPL-POS-008` reports it as a warning, not an error. | §5.3.2 (`CNT+8:0`). |
 
 ## Equipment
 
@@ -58,6 +60,9 @@ Suggested resolution routes: SMDG secretariat (`secretariat@smdg.org`), the SMDG
 | Q-EQD-3 | pos 00270/00260 | Empty containers: must they carry a gross-mass `MEA` (R) and an operator `NAD+CF`? Weight of an empty = tare, but whether `AET` or `T` is expected is not stated. | pos 00270 note: "Required for specification of equipment's weight". |
 | Q-EQD-4 | pos 00250 | `%` placeholders in size/type: allowed only in chars 3–4? A fully unknown size is not allowed (first two chars required). Is `L5%%`/`22%%` accepted by ISO-based validation of bay parity? | pos 00250 note. |
 | Q-EQD-5 | §5.4.8 | `NONE`-prefix rules (`NONE9000122`, `NONE001`) vs `CNID` marking `U9000122` (valid-looking ISO prefix, no check digit): is an id with 4-letter prefix and no valid check digit `CNID` or invalid ISO? Distinguishing "declared non-ISO" from "invalid ISO" depends on 1131. | §5.4.8, SMDG Rec. #2 (not in repo). |
+| Q-EQD-6 | pos 00250 | The MIG says "ISO 6346 id" but lists no category letters. README §11.4 allows `U`, `J`, `Z`, `R`; `core` accepts `U`, `J`, `Z` for the ISO shape. Is `R` valid, and is an id with another category a keying error or non-ISO? `BPL-EQD-002` follows the README and defaults to warning. | SMDG Rec. #2, ISO 6346 (not in repo). |
+| Q-EQD-7 | pos 00250, README §11.4 | The MIG describes the size-type format (4 characters, `%%` allowed in 3–4) but ships no list of ISO 6346 size-type codes, so "unknown code" (README: error) cannot be decided from the MIG. `BPL-EQD-004` checks the format only and defaults to warning; a code-list check needs ISO 6346 reference data (M4, not in repo). | SMDG Rec. #2, ISO 6346 (not in repo). |
+| Q-EQD-8 | 2.2.1 p. 20, 3.1.1 pos 00370, README §11.4 | README: "reefer type (`R*`) without reefer data" is a warning. The MIG says the opposite for v2: a dry reefer or non-running reefer has **no** `TMP`, recognised from the size-type (p. 20); in v3 SG9 means "connected to a power plug" (pos 00370), so an unplugged reefer has none. That half is dropped from `BPL-EQD-005`. Which size-type groups may carry temperature data (`R`, `H`, heated tanks `T`, …) is not stated; the rule only flags groups G, V, B, U, P. | 2.2.1 §3.4; 3.1.1 §3.4. |
 
 ## Measurements, dimensions
 

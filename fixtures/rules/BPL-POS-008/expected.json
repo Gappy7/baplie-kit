@@ -1,0 +1,19 @@
+{
+  "pass-v3-blocked-and-empty.edi": [],
+  "fail-v3-blocked-with-unit.edi": [
+    {
+      "ruleId": "BPL-POS-008",
+      "severity": "warning",
+      "position": "0180482",
+      "equipmentId": "KITU0000015"
+    }
+  ],
+  "fail-v3-blocked-then-occupied-in-second-group.edi": [
+    {
+      "ruleId": "BPL-POS-008",
+      "severity": "warning",
+      "position": "0180482",
+      "equipmentId": "KITU0000015"
+    }
+  ]
+}

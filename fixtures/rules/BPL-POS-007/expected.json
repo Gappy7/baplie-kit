@@ -1,0 +1,28 @@
+{
+  "pass-v3-distinct-ids.edi": [],
+  "pass-v2-breakbulk-in-three-cells.edi": [],
+  "fail-v3-two-positions.edi": [
+    {
+      "ruleId": "BPL-POS-007",
+      "severity": "error",
+      "position": "0050286",
+      "equipmentId": "KITU0000015"
+    }
+  ],
+  "fail-v3-same-tbn-twice.edi": [
+    {
+      "ruleId": "BPL-POS-007",
+      "severity": "error",
+      "position": "0030282",
+      "equipmentId": "TBN1"
+    }
+  ],
+  "fail-v2-two-positions.edi": [
+    {
+      "ruleId": "BPL-POS-007",
+      "severity": "error",
+      "position": "0030282",
+      "equipmentId": "KITU0000015"
+    }
+  ]
+}

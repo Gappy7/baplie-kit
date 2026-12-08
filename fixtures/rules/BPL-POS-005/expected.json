@@ -1,0 +1,27 @@
+{
+  "pass-v3-even-tiers.edi": [],
+  "pass-v2-even-tiers.edi": [],
+  "fail-v3-odd-tier.edi": [
+    {
+      "ruleId": "BPL-POS-005",
+      "severity": "warning",
+      "position": "0010383",
+      "equipmentId": "KITU0000015"
+    }
+  ],
+  "fail-v3-odd-tier-blocked.edi": [
+    {
+      "ruleId": "BPL-POS-005",
+      "severity": "warning",
+      "position": "0010281"
+    }
+  ],
+  "fail-v2-odd-tier.edi": [
+    {
+      "ruleId": "BPL-POS-005",
+      "severity": "warning",
+      "position": "0030205",
+      "equipmentId": "KITU0000015"
+    }
+  ]
+}

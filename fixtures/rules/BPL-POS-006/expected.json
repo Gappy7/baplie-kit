@@ -1,0 +1,30 @@
+{
+  "pass-v3-contiguous-stacks.edi": [],
+  "pass-v3-raised-floor-and-forty-over-twenties.edi": [],
+  "pass-v3-partial-message.edi": [],
+  "pass-v2-contiguous-stack.edi": [],
+  "fail-v3-gap-in-hold.edi": [
+    {
+      "ruleId": "BPL-POS-006",
+      "severity": "warning",
+      "position": "0010206",
+      "equipmentId": "KITU0000020"
+    }
+  ],
+  "fail-v3-gap-on-deck.edi": [
+    {
+      "ruleId": "BPL-POS-006",
+      "severity": "warning",
+      "position": "0010286",
+      "equipmentId": "KITU0000020"
+    }
+  ],
+  "fail-v2-gap-in-hold.edi": [
+    {
+      "ruleId": "BPL-POS-006",
+      "severity": "warning",
+      "position": "0030208",
+      "equipmentId": "KITU0000020"
+    }
+  ]
+}

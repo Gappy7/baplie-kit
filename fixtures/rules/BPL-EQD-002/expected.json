@@ -1,0 +1,27 @@
+{
+  "pass-valid-non-iso-and-tbn.edi": [],
+  "fail-bad-category.edi": [
+    {
+      "ruleId": "BPL-EQD-002",
+      "severity": "warning",
+      "position": "0010282",
+      "equipmentId": "KITX0000010"
+    }
+  ],
+  "fail-bad-owner.edi": [
+    {
+      "ruleId": "BPL-EQD-002",
+      "severity": "warning",
+      "position": "0010282",
+      "equipmentId": "KI1U0000010"
+    }
+  ],
+  "fail-short-serial.edi": [
+    {
+      "ruleId": "BPL-EQD-002",
+      "severity": "warning",
+      "position": "0010282",
+      "equipmentId": "KITU00001"
+    }
+  ]
+}

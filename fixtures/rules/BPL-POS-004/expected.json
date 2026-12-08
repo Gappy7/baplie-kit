@@ -1,0 +1,29 @@
+{
+  "pass-v3-no-shared-cell.edi": [],
+  "pass-v2-twenties-only.edi": [],
+  "pass-v3-breakbulk-over-twenty.edi": [],
+  "fail-v3-forty-over-twenty.edi": [
+    {
+      "ruleId": "BPL-POS-004",
+      "severity": "warning",
+      "position": "0020282",
+      "equipmentId": "KITU0000015"
+    }
+  ],
+  "fail-v3-forty-over-two-twenties.edi": [
+    {
+      "ruleId": "BPL-POS-004",
+      "severity": "warning",
+      "position": "0020282",
+      "equipmentId": "KITU0000015"
+    }
+  ],
+  "fail-v2-forty-over-twenty.edi": [
+    {
+      "ruleId": "BPL-POS-004",
+      "severity": "warning",
+      "position": "0040482",
+      "equipmentId": "KITU0000015"
+    }
+  ]
+}

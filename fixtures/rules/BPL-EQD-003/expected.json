@@ -1,0 +1,18 @@
+{
+  "pass-v3-ids-present-or-empty.edi": [],
+  "pass-v2-ids-present-or-empty.edi": [],
+  "fail-v3-full-without-id.edi": [
+    {
+      "ruleId": "BPL-EQD-003",
+      "severity": "warning",
+      "position": "0010284"
+    }
+  ],
+  "fail-v2-full-without-id.edi": [
+    {
+      "ruleId": "BPL-EQD-003",
+      "severity": "warning",
+      "position": "0010284"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "pass-v3-reefer-dry-and-other-groups.edi": [],
+  "pass-v2-reefer-and-dry-reefer.edi": [],
+  "fail-v3-temperature-on-general.edi": [
+    {
+      "ruleId": "BPL-EQD-005",
+      "severity": "warning",
+      "position": "0010282",
+      "equipmentId": "KITU0000015"
+    }
+  ],
+  "fail-v3-range-only-on-open-top.edi": [
+    {
+      "ruleId": "BPL-EQD-005",
+      "severity": "warning",
+      "position": "0010282",
+      "equipmentId": "KITU0000015"
+    }
+  ],
+  "fail-v2-temperature-on-general.edi": [
+    {
+      "ruleId": "BPL-EQD-005",
+      "severity": "warning",
+      "position": "0030282",
+      "equipmentId": "KITU0000015"
+    }
+  ]
+}
