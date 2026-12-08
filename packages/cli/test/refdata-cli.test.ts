@@ -61,7 +61,9 @@ describe("cacheDir", () => {
     expect(cacheDir({ XDG_CACHE_HOME: "/x" }, "linux", "/h")).toBe("/x/baplie-kit/refdata");
     expect(cacheDir({}, "linux", "/h")).toBe("/h/.cache/baplie-kit/refdata");
     expect(cacheDir({}, "darwin", "/h")).toBe("/h/Library/Caches/baplie-kit/refdata");
-    expect(cacheDir({ LOCALAPPDATA: "/L" }, "win32", "/h")).toBe("/L/baplie-kit/refdata");
+    const win = "C:\\Users\\u\\AppData\\Local\\baplie-kit\\refdata";
+    expect(cacheDir({ LOCALAPPDATA: "C:\\Users\\u\\AppData\\Local" }, "win32", "C:\\h")).toBe(win);
+    expect(cacheDir({}, "win32", "C:\\Users\\u")).toBe(win);
     expect(cacheDir({ BAPLIE_KIT_CACHE_DIR: "/c", XDG_CACHE_HOME: "/x" }, "linux", "/h")).toBe(
       "/c",
     );

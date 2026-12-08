@@ -1,6 +1,6 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { join, posix, win32 } from "node:path";
 import {
   type createRefData,
   DATASET_IDS,
@@ -21,11 +21,13 @@ export function cacheDir(
   home: string = homedir(),
 ): string {
   if (env.BAPLIE_KIT_CACHE_DIR) return env.BAPLIE_KIT_CACHE_DIR;
+  // Joined with the target platform's separator, so the result does not depend on the host.
   if (platform === "win32") {
-    return join(env.LOCALAPPDATA || join(home, "AppData", "Local"), "baplie-kit", "refdata");
+    const base = env.LOCALAPPDATA || win32.join(home, "AppData", "Local");
+    return win32.join(base, "baplie-kit", "refdata");
   }
-  if (platform === "darwin") return join(home, "Library", "Caches", "baplie-kit", "refdata");
-  return join(env.XDG_CACHE_HOME || join(home, ".cache"), "baplie-kit", "refdata");
+  if (platform === "darwin") return posix.join(home, "Library", "Caches", "baplie-kit", "refdata");
+  return posix.join(env.XDG_CACHE_HOME || posix.join(home, ".cache"), "baplie-kit", "refdata");
 }
 
 export interface CachedDatasets {
