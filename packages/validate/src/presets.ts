@@ -9,16 +9,22 @@ export interface Preset {
 }
 
 /**
- * Rules whose basis is a convention rather than the MIG, shipped as warnings (ADR 0004 §9): the
- * ISO 9711-1 position conventions (bay parity, overlap, even tiers, stacks without gaps) and the
- * ISO 6346 id format. `strict` raises them to errors for pipelines that own their data.
+ * Policy: `strict` = industry conventions + operational requirements, shipped as warnings because
+ * the MIG does not state them (ADR 0004 §9), raised to errors for pipelines that own their data.
+ * - conventions: ISO 9711-1 positions (bay parity, overlap, even tiers, stacks without gaps),
+ *   ISO 6346 id format and size-type code format;
+ * - operational requirements: port of loading and discharge present.
+ * Never included: configurable heuristics whose thresholds have no normative source (WGT-002,
+ * WGT-004, WGT-006, RFR-002, RFR-003); they stay as configured by the rule or the user.
  */
 export const STRICT_RULES = [
   "BPL-EQD-002",
+  "BPL-EQD-004",
   "BPL-POS-003",
   "BPL-POS-004",
   "BPL-POS-005",
   "BPL-POS-006",
+  "BPL-PRT-001",
 ] as const;
 
 export const PRESETS: Readonly<Record<PresetName, Preset>> = {

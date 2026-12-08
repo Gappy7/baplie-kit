@@ -16,6 +16,12 @@ describe("presets", () => {
     expect(PRESET_NAMES).toEqual(["recommended", "strict"]);
   });
 
+  it("strict never contains configurable heuristics", () => {
+    for (const id of ["WGT-002", "WGT-004", "WGT-006", "RFR-002", "RFR-003"]) {
+      expect(STRICT_RULES).not.toContain(`BPL-${id}`);
+    }
+  });
+
   it("recommended leaves the config untouched", () => {
     const cfg = { rules: { "BPL-WGT-006": "off" } };
     expect(withPreset("recommended", cfg)).toBe(cfg);

@@ -508,8 +508,10 @@ and SARIF always contain every diagnostic. Paths are relative to the working dir
 separators; stdin is `<stdin>`.
 
 **Config and presets.** `.bapliekitrc.json` is `{ "rules": { "BPL-WGT-006": "off", ... } }`
-(ADR 0004 §3). `--preset strict` raises the rules that rest on ISO 9711-1 position conventions
-(`BPL-POS-003` to `BPL-POS-006`) and the ISO 6346 id format (`BPL-EQD-002`) to errors; the list is
+(ADR 0004 §3). `--preset strict` = industry conventions + operational requirements, raised to errors: ISO 9711-1
+positions (`BPL-POS-003` to `BPL-POS-006`), ISO 6346 id and size-type formats (`BPL-EQD-002`,
+`BPL-EQD-004`) and ports of loading and discharge present (`BPL-PRT-001`). Configurable heuristics
+are never included (`BPL-WGT-002`, `-004`, `-006`, `BPL-RFR-002`, `-003`). The list is
 `STRICT_RULES` in `@baplie-kit/validate`. Entries in the config file win over the preset.
 
 **`summary` and `export`.** One row per unit (`EQD`). `status` is the full/empty indicator; TEU
