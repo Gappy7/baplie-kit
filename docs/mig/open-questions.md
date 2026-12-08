@@ -40,6 +40,8 @@ Suggested resolution routes: SMDG secretariat (`secretariat@smdg.org`), the SMDG
 | Q-LOC-3 | pos 00340, ch.5 | `LOC+12` is used in §5.3.2, §5.3.3, §5.4.7, §5.5 but 12 is not in the allowed 3227 list (9, 11, 64, 65, 68, 70, 76, 83, 97, 198). Examples in §5.7 also give `LOC+11+DEHAM:16:6` with 1131/3055 that 4.4 marks X for C517. Meaning of 12, and are 1131/3055 `16`/`6` tolerated? | |
 | Q-LOC-4 | §5.3.1, README §8.1 | The MIG cites ISO 9711 but does not itself state "odd bay = 20', even bay = 40'/45'". Which even bay identifies a **45'** unit, and may a 20' sit in an even bay? README §8.1 states the convention; MIG does not. | §5.4.11 examples place two 20' reefers in bays `025`/`027` of a 40' bay `026`. `BPL-POS-003` and `BPL-POS-004` rely on the README convention and therefore default to warning. |
 | Q-LOC-5 | pos 00210 | RoRo form `DDBBBRRTT` with `STOLOC`/87 is only sketched; how do deck numbers relate to `Position.deck`? Out of scope for container-vessel v0.1 but must not crash the parser. | |
+| Q-LOC-6 | §5.3, pos 00200 | A full BAPLIE lists every occupied and blocked location, but "a location not listed is not thereby free" (stowage instructions decide). May a receiver infer an empty slot from an unlisted one? `BPL-POS-006` (floating unit) only compares listed locations, skips partial messages and never flags the lowest listed unit of a stack, so raised tank tops and unlisted lower tiers cannot cause a report. | §5.3 location semantics. |
+| Q-LOC-7 | §5.3.1, README §8.1 | The MIG states that on-deck tiers start at 82 (or 72) and rise by 2, but not that every tier number is even. README §8.1 says even. `BPL-POS-005` follows the README and defaults to warning. | §5.3.1. |
 
 ## Blocked locations
 
