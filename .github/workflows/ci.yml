@@ -84,6 +84,28 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
 
+  viewer-e2e:
+    name: Viewer e2e (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter viewer exec playwright install --with-deps chromium
+      - run: pnpm --filter viewer e2e
+      # Screenshots of the main screens, for review of the look in pull requests.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: viewer-screenshots
+          path: packages/viewer/test-results/
+          retention-days: 14
+
   # Informational: independent check against third-party samples. Never required, never fails
   # the build because a third-party site is down.
   third-party-samples:
