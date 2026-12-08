@@ -1,65 +1,37 @@
-import { serialize } from "../../edifact/serialize.js";
-import type { Segment, Separators } from "../../edifact/types.js";
-import { parseDateValue } from "../dates.js";
-import type { Detection } from "../detect.js";
-import {
-  GrammarEngine,
-  type GrammarEvents,
-  type GrammarIssue,
-  type GroupRule,
-} from "../grammar/engine.js";
+import type { Segment } from "../../edifact/types.js";
+import type { GroupRule } from "../grammar/engine.js";
 import { hasIso6346Shape } from "../iso6346.js";
+import { MapperBase, type MapperOptions, nonEmpty } from "../mapper-base.js";
 import type {
   Contact,
   DangerousGood,
   DateValue,
-  Diagnostic,
   Equipment,
-  EquipmentExtensions,
-  FreeText,
   PlanParty,
-  PortRef,
   Reefer,
   ReeferSetting,
   SourceSpan,
   StowageLocation,
-  StowagePlan,
-  UnmappedReason,
-  UnmappedSegment,
 } from "../model.js";
 import { parsePosition } from "../position.js";
 import { decodeSizeType } from "../sizetype.js";
-import type { VariantId, VariantTracker } from "../tolerance.js";
 import { cv, el, ensure, lengthOf, num, opt, partyOf, toKg } from "../util.js";
 import { V3_GRAMMAR } from "./grammar.js";
 import * as Q from "./qualifiers.js";
 
-export interface V3MapperOptions {
-  detection: Detection;
-  interchange: StowagePlan["meta"]["interchange"];
-  separators: Separators;
-  tracker: VariantTracker;
-  emit: (d: Diagnostic) => void;
-  keepRaw: boolean;
-}
+export type V3MapperOptions = MapperOptions;
 
-const nonEmpty = (v: string): boolean => v !== "";
 const MIG = "BAPLIE 3.1.1 MIG §4.4";
 
 /**
  * Maps the segments of one BAPLIE 3.1 message (UNH…UNT) to a `StowagePlan`. Event visitor over
  * the table-driven grammar: no lookahead, only structural diagnostics (BPL-SYN-005..009).
  */
-export class V3Mapper implements GrammarEvents {
-  readonly plan: StowagePlan;
-  private readonly engine: GrammarEngine;
-  private readonly rejected: UnmappedSegment[] = [];
-  private readonly byPosition = new Map<string, StowageLocation>();
-  private lastIdx = 0;
+export class V3Mapper extends MapperBase {
+  protected readonly mig = MIG;
+  protected readonly label = "BAPLIE 3.1";
 
-  private loc: StowageLocation | undefined;
   private locGroup: SourceSpan | undefined;
-  private eq: Equipment | undefined;
   private related: { qualifier: string; reference: string; date?: DateValue } | undefined;
   private party: PlanParty | undefined;
   private contactTarget: Contact[] | undefined;
@@ -68,132 +40,8 @@ export class V3Mapper implements GrammarEvents {
   private setting: ReeferSetting | undefined;
   private dg: DangerousGood | undefined;
 
-  constructor(private readonly o: V3MapperOptions) {
-    this.plan = {
-      meta: {
-        bapliVersion: o.detection.version,
-        family: o.detection.family,
-        scope: "unknown",
-        stage: "unknown",
-        interchange: o.interchange,
-      },
-      voyage: { vessel: {}, dates: {} },
-      locations: [],
-      source: { segmentIndex: 0, segmentCount: 0, line: 0, column: 0 },
-      extensions: {},
-    };
-    this.engine = new GrammarEngine(V3_GRAMMAR, this, (i) => this.onIssue(i));
-  }
-
-  push(s: Segment) {
-    this.engine.push(s);
-  }
-
-  finish(): StowagePlan {
-    this.engine.finish();
-    if (this.plan.source.segmentCount > 0) {
-      this.plan.source.segmentCount = this.lastIdx - this.plan.source.segmentIndex + 1;
-    }
-    if (this.rejected.length > 0) this.plan.extensions.unmapped = this.rejected;
-    return this.plan;
-  }
-
-  // ---- helpers ---------------------------------------------------------------------------
-
-  private span(s: Segment, count = 1): SourceSpan {
-    const r: SourceSpan = {
-      segmentIndex: s.span.segmentIndex,
-      segmentCount: count,
-      line: s.span.line,
-      column: s.span.column,
-    };
-    if (this.o.keepRaw) r.raw = serialize([s], { separators: this.o.separators });
-    return r;
-  }
-
-  private where(s: Segment): NonNullable<Diagnostic["location"]> {
-    return {
-      source: this.span(s),
-      ...opt("position", this.loc?.position.raw),
-      ...opt("equipmentId", this.eq?.id),
-    };
-  }
-
-  private onIssue(i: GrammarIssue) {
-    const d: Diagnostic = {
-      ruleId: i.ruleId,
-      severity: "error",
-      message: i.message,
-      migRef: i.pos ? `${MIG} pos ${i.pos}` : MIG,
-    };
-    if (i.seg) d.location = this.where(i.seg);
-    this.o.emit(d);
-  }
-
-  private variant(id: VariantId, s: Segment) {
-    this.o.tracker.note(id, s);
-  }
-
-  private reject(s: Segment, reason: UnmappedReason, why: string) {
-    this.lastIdx = s.span.segmentIndex;
-    const path = this.curPath;
-    const u: UnmappedSegment = {
-      tag: s.tag,
-      raw: serialize([s], { separators: this.o.separators }),
-      source: this.span(s),
-      path: path.join("/"),
-      reason,
-      ...opt("position", this.loc?.position.raw),
-      ...opt("equipmentId", this.eq?.id),
-    };
-    this.rejected.push(u);
-    // Out-of-order was already reported by the grammar engine (BPL-SYN-006).
-    if (reason === "out-of-order") return;
-    this.o.emit({
-      ruleId: "BPL-SYN-007",
-      severity: "info",
-      message: `${s.tag} kept in extensions.unmapped (${reason}): ${why}`,
-      location: this.where(s),
-      migRef: MIG,
-    });
-  }
-
-  private curPath: readonly string[] = [];
-
-  private dtm(s: Segment): DateValue | undefined {
-    const c = el(s, 0);
-    const value = c[1] ?? "";
-    if (value === "") {
-      this.reject(s, "malformed", "DTM without a value");
-      return undefined;
-    }
-    const p = parseDateValue(value, c[2] ?? "");
-    if (p.twoDigitYear) this.variant("dtm-2digit-year", s);
-    return p.date;
-  }
-
-  private port(s: Segment, locEl = 1, termEl = 2): PortRef | undefined {
-    const unlocode = cv(s, locEl);
-    if (unlocode === "") {
-      this.reject(s, "malformed", "LOC without a place id");
-      return undefined;
-    }
-    return { unlocode, ...opt("terminal", cv(s, termEl)) };
-  }
-
-  private text(s: Segment): FreeText {
-    return {
-      qualifier: cv(s, 0),
-      text: el(s, 3).filter(nonEmpty).join(" "),
-      ...opt("code", cv(s, 2, 0)),
-      ...opt("list", cv(s, 2, 1)),
-    };
-  }
-
-  private ext(): EquipmentExtensions {
-    const e = this.eq;
-    if (!e) return {};
-    return ensure(e, "extensions", {});
+  constructor(o: V3MapperOptions) {
+    super(o, V3_GRAMMAR);
   }
 
   // ---- grammar events --------------------------------------------------------------------
@@ -280,15 +128,6 @@ export class V3Mapper implements GrammarEvents {
     if (first.from) r.from = first.from;
   }
 
-  unmapped(s: Segment, reason: "unknown-segment" | "out-of-order", path: readonly string[]) {
-    this.curPath = path;
-    this.reject(
-      s,
-      reason,
-      reason === "unknown-segment" ? "segment not in the BAPLIE 3.1 structure" : "wrong place",
-    );
-  }
-
   segment(rule: { tag: string }, s: Segment, path: readonly string[]) {
     this.curPath = path;
     this.lastIdx = s.span.segmentIndex;
@@ -326,16 +165,9 @@ export class V3Mapper implements GrammarEvents {
   // ---- message level ---------------------------------------------------------------------
 
   private header(s: Segment) {
-    const m = this.plan.meta;
     switch (s.tag) {
       case "UNH":
-        this.plan.source = this.span(s, 0);
-        this.plan.source.segmentCount = 1;
-        m.messageRef = cv(s, 0);
-        if (m.messageRef === "") delete m.messageRef;
-        if (cv(s, 1, 1) !== "") m.directory = `${cv(s, 1, 1)}${cv(s, 1, 2)}`;
-        if (cv(s, 1, 4) !== "") m.associationCode = cv(s, 1, 4);
-        return;
+        return this.unh(s);
       case "BGM":
         return this.bgm(s);
       case "DTM": {
