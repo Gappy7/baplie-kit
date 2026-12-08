@@ -1,0 +1,25 @@
+{
+  "name": "baplie-kit",
+  "version": "0.0.0",
+  "description": "BAPLIE command-line toolkit",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "baplie-kit": "./dist/bin.js"
+  },
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@baplie-kit/core": "workspace:*",
+    "@baplie-kit/validate": "workspace:*"
+  }
+}
