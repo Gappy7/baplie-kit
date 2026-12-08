@@ -46,7 +46,8 @@ README §9 stays the base. Changes (README §9 is updated in the same PR):
 | `ports.other: { qualifier: string; port: PortRef }[]`; `ports.onCarriage?` (`TDT+30`) | 64/65/68/70/76/97/198 (v3), 152 (v2) differ by version; keep the qualifier, do not translate. |
 | `reefer.schedule?: { from?: DateValue; setTemp?; range? }[]`; `setTemp`/`range` = first SG9 instance | v3 SG9 repeats with `DTM+194`; the first instance is the default (§5.7.1, Q-TMP-1). |
 | `oog` values become `Length { value: number; unit: "CMT" \| "MMT" \| "INH" }` per side | v3 allows `MMT`; units may differ per `DIM` (Q-DIM-2). |
-| `DangerousGood` adds `regulation: "IMD" \| "CFR"`, `amendment?`, `subsidiaryRisks: string[]`, `segregationGroups: string[]` | pos 00450/00460. |
+| `DangerousGood` adds `regulation: "IMD" \| "CFR"`, `amendment?`, `subsidiaryRisks`, `segregationGroups`, `technicalName`, `aggregateState`, `specialHazards`, `specialQuantity`, `bookingRef`, `measurements`, `contacts`; `limitedQuantity` and `marinePollutant` are dropped | pos 00450–00510. The MIG gives no meaning for `HAZ:P` or `QTY:TLQ`, so they stay raw codes instead of booleans. |
+| `PartyRef` adds `agency?` | v2 BIC/SCAC (agency 20/166) vs v3 306. |
 
 `StowagePlan.extensions` holds version data with a fixed key set (`documentNumber`, `messageDate`,
 `parties`, `relatedMessages`, `unmapped`, …); `Equipment.extensions` holds `maxStackWeight`,
@@ -123,7 +124,8 @@ keep their unit. A code absent from its table is unmapped (§6), never guessed.
 
 `plan.extensions.unmapped: UnmappedSegment[]`:
 `{ tag, raw, source, path /* "SG6/SG7/SG9" */, reason: "unknown-segment" | "unknown-qualifier" |
-"out-of-order", position?, equipmentId? }`. `raw` is the segment re-serialised with the
+"out-of-order" | "malformed", position?, equipmentId? }` (`malformed` = qualifier known, value
+unusable, e.g. the example typo `CNT+8+3`). `raw` is the segment re-serialised with the
 message's separators (`edifact/serialize`). Each gives `BPL-SYN-007` info (`BPL-SYN-006` error for
 out-of-order). Elements the MIG marks `X` inside a mapped segment are ignored (the span lets a
 tool re-read them; `keepRaw` fills `SourceSpan.raw`).
@@ -149,7 +151,7 @@ question id. Rule id: **`BPL-SYN-009`** (info, "known variant accepted"), distin
 | 10 | `FTX+AGW` list `STOWLOC` (vs `BLOCKING`) | v3 | `blockReason.list` kept, codes not translated | Q-BLK-1 |
 | 11 | `TSR` C537 `1::306` (vs `PRI`/`ZZZ`) | v3 | `transportPriority` | Q-TSR-1 |
 | 12 | `MEA+AAE+VCG` (vs `BRJ`), `ZC2` (vs `BRL`) | v3 | `vcg`, `atmosphere.co2` | Q-MEA-1/2 |
-| 13 | `TDT` one `+` short (C222 in 7130), empty C222.1131 with agency 11/296 | v3 | `vessel.imo` / `callSign` | Q-TDT-1 |
+| 13 | `TDT` C222 one or two `+` short (element 7 or 6), compact `id:11:NAME` (§5.12), empty C222.1131 with agency 11/296 | v3 | `vessel.imo` / `callSign` | Q-TDT-1 |
 | 14 | `BGM` stage in 4343; C002 `659::LOADONLY` (3rd component) | v3 | `stage`, `scopeDetail` | Q-BGM-2 |
 | 15 | `BGM` stage `X38`/`X39`/`39` | v3 | `stage: unknown` (no guess) | Q-BGM-1 |
 | 16 | `EQD` 8249 filled (`2`); C237 without 1131 | v3 | `extensions.equipmentStatus`; `idKind` by shape | Q-EQD-1 |

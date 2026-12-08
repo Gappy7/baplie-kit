@@ -280,89 +280,26 @@ Since **1 July 2016**, SOLAS chapter VI regulation 2 requires a **Verified Gross
 
 ## 9. Canonical data model
 
-One model for all versions. Version-specific data lives in `extensions`.
+One model for all BAPLIE versions; version-specific data lives in `extensions`. The types are
+the reference: [`packages/core/src/baplie/model.ts`](packages/core/src/baplie/model.ts), exported
+from `@baplie-kit/core`. The reasoning, and what differs from earlier drafts of this section, is in
+[ADR 0003](docs/adr/0003-canonical-model-and-mappers.md). In short:
 
-```ts
-export interface StowagePlan {
-  meta: {
-    bapliVersion: "2.0" | "2.1" | "2.1.1" | "2.2" | "2.2.1" | "3.0" | "3.1" | "3.1.1" | "unknown";
-    directory: string;              // "D95B", "D13B"
-    associationCode?: string;       // "SMDG22", "SMDG31"
-    messageType: "full" | "partial" | "draft" | "final" | "unknown";
-    interchange: { sender?: string; recipient?: string; preparedAt?: string; controlRef?: string; charset?: string };
-    messageRef?: string;
-  };
-  voyage: {
-    vessel: { name?: string; imo?: string; callSign?: string; operator?: string };
-    voyageNumber?: string;
-    carrierVoyage?: string;
-    portOfDeparture?: PortRef;
-    nextPortOfCall?: PortRef;
-    dates: { etd?: string; eta?: string; atd?: string };
-  };
-  locations: StowageLocation[];     // occupied, blocked and (in full BAPLIEs) empty
-  diagnostics: Diagnostic[];        // parser-level diagnostics
-  source: SourceSpan;
-  extensions?: Record<string, unknown>;
-}
-
-export interface StowageLocation {
-  position: Position;               // normalized
-  status: "occupied" | "empty" | "blocked";
-  blockReason?: { code: string; list?: string };   // e.g. STOWLOC codes (BAPLIE 3)
-  equipment: Equipment[];           // usually 1; >1 for platforms/bundles/breakbulk
-  source: SourceSpan;
-}
-
-export interface Position {
-  raw: string;                      // as in file
-  bay: number; row: number; tier: number;
-  iso9711: string;                  // normalized "BBBRRTT"
-  deck: "hold" | "deck" | "unknown";
-}
-
-export interface Equipment {
-  id?: string;                      // container number
-  idKind: "iso6346" | "non-iso" | "missing";
-  sizeType?: string;                // "45G1"
-  lengthFt?: 20 | 40 | 45 | number;
-  heightCode?: string;
-  typeGroup?: string;
-  fullEmpty?: "full" | "empty" | "unknown";
-  operator?: PartyRef;              // container operator (LINES code)
-  weights: { grossKg?: number; vgmKg?: number; tareKg?: number };
-  ports: { loading?: PortRef; discharge?: PortRef; transshipment?: PortRef[]; finalDestination?: PortRef };
-  reefer?: { setTemp?: { value: number; unit: "CEL" | "FAH" }; range?: { min?: number; max?: number }; active?: boolean };
-  dangerousGoods: DangerousGood[];
-  oog?: { front?: number; back?: number; left?: number; right?: number; height?: number; unit: "CMT" | "INH" };
-  handling: { code: string; list?: string }[];       // SMDG HANDLING codes
-  attributes: { code: string; list?: string; value?: string }[];
-  bookingRefs: string[];
-  freeTexts: { qualifier: string; text: string }[];
-  source: SourceSpan;
-}
-
-export interface DangerousGood {
-  imdgClass?: string; unNumber?: string; variant?: string;   // CVL variant
-  packingGroup?: string; flashpoint?: { value: number; unit: string };
-  limitedQuantity?: boolean; marinePollutant?: boolean;
-  emsNumber?: string; properShippingName?: string;
-}
-
-export interface PortRef { unlocode: string; terminal?: string; name?: string /* enriched from refdata */ }
-export interface PartyRef { code: string; list?: string; name?: string }
-export interface SourceSpan { segmentIndex: number; segmentCount: number; line: number; column: number; raw?: string }
-
-export interface Diagnostic {
-  ruleId: string;                   // "BPL-POS-002"
-  severity: "error" | "warning" | "info";
-  message: string;                  // human, actionable
-  explanation?: string;             // why it matters operationally
-  location?: { position?: string; equipmentId?: string; source?: SourceSpan };
-  fix?: string;                     // suggested remediation
-  migRef?: string;                  // "BAPLIE 3.1.1 MIG §… / segment group …"
-}
-```
+- `StowagePlan` = `meta` (version `family`, `directory`, `scope` full/partial, `stage`
+  draft/final, interchange), `voyage` (vessel, voyage numbers, ports, `DateValue` dates),
+  `locations[]`, `source`, `extensions` (incl. `unmapped`). Diagnostics are returned next to the
+  plan, not inside it: `parseBaplie(input, options) → { plan, diagnostics }`.
+- `StowageLocation` = one per distinct position (a cell declared twice is merged and every
+  originating group is kept in `sourceGroups`), `status` occupied/empty/blocked, `blockReason`,
+  `equipment[]` (0..9 units, in message order).
+- `Equipment` = id and `idKind` (`iso6346` / `non-iso` / `tbn` / `breakbulk` / `missing`), size
+  type, weights (`grossKg`, `vgmKg`, `tareKg`), ports, `reefer` (first instance = default setting,
+  full `schedule`), `dangerousGoods[]`, `oog` (value + unit per side), handling, booking refs.
+- Dates are `DateValue { raw, format, iso? }`: `iso` only for 4-digit years, no century is guessed.
+- Positions are normalised to `BBBRRTT` (`iso9711`); `deck` is `unknown` for tiers 72–80 until
+  vessel-aware support exists.
+- Anything the parser cannot trace to a MIG goes to `extensions.unmapped` (raw segment, group
+  path, reason) with a diagnostic; accepted example variants give `BPL-SYN-009`.
 
 ---
 
@@ -376,7 +313,7 @@ export interface Diagnostic {
 - Charsets: syntax identifiers `UNOA`, `UNOB`, `UNOC` (ISO 8859-1), `UNOY` (UTF-8). Input as `Uint8Array` → decode per `UNB`; fallback latin1 + diagnostic.
 - Envelope: `UNB/UNZ`, `UNG/UNE` (optional), `UNH/UNT`; control counts and references checked (`UNT` segment count, `UNZ` message count, matching refs).
 - Output: `Segment { tag, elements: string[][], span }` — elements as component arrays, original text preserved.
-- Performance target: **≥ 50 MB/s** tokenization in Node; a 20 000-container BAPLIE parses in < 300 ms.
+- Performance target: **≥ 25 MB/s** for full tokenize; the streaming iterator avoids retaining segments for large files. A 20 000-container BAPLIE parses in < 300 ms.
 - Streaming API (`iterSegments`) for very large files and Web Workers.
 
 ### 10.2 Version detection (`core/src/baplie/detect.ts`)
@@ -424,6 +361,8 @@ Rules are configurable (`.bapliekitrc.json`: enable/disable, severity override, 
 | SYN-006 | Segment out of MIG order / wrong group nesting | error |
 | SYN-007 | Unknown segment or qualifier (kept as unmapped) | info |
 | SYN-008 | Message version not identifiable | warning |
+| SYN-009 | Known variant accepted (non-reference form seen in MIG examples, mapped as documented in ADR 0003 §7) | info |
+| SYN-010 | Additional message in the interchange not mapped (`parseBaplie` maps the first) | warning |
 
 ### 11.2 Header & voyage — `BPL-HDR-*`
 | ID | Check | Sev |
