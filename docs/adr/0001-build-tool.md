@@ -22,5 +22,5 @@ let the lockfile control upgrades. Vite builds the viewer.
 ## Consequences
 
 - Fast builds, same config ergonomics as `tsup`.
-- 0.x churn risk is accepted; the config is tiny (`tsdown.config.mjs` per package), so falling back
+- 0.x churn risk is accepted; the config is tiny (`tsdown.config.ts` per package), so falling back
   to `tsup` would be a mechanical change.
