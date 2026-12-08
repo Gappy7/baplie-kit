@@ -160,4 +160,4 @@ jobs:
         run: |
           results='${{ toJSON(needs.*.result) }}'
           echo "$results"
-          if echo "$results" | grep -Eq '"(failure|cancelled)"'; then exit 1; fi
+          if grep -Eq '"(failure|cancelled)"' <<< "$results"; then exit 1; fi
