@@ -1,0 +1,96 @@
+# Manifest of every external dataset (README §17). License must be verified before
+# committing any derived data; sha256/retrievedAt are filled in by data:fetch.
+sources:
+  # Layer A — public BAPLIE messages and specs
+  - id: smdg-mig-baplie
+    url: https://www.smdg.org/documents/smdg-mig/ship-planning/
+    license: "verify"
+    redistribute: unknown
+  - id: smdg-why-baplie-3
+    url: https://www.smdg.org/documents/
+    license: "verify"
+    redistribute: unknown
+  - id: untdid-directories
+    url: https://unece.org/trade/uncefact/unedifact/download
+    license: "verify"
+    redistribute: unknown
+  - id: edifabric-baplie-sample
+    url: https://github.com/EdiFabric/EDIFACT-Examples
+    license: "verify"
+    redistribute: unknown
+  - id: jobisez-baplie-sample
+    url: https://edi.jobisez.com
+    license: "verify"
+    redistribute: unknown
+  - id: cpoint-baplie-barges
+    url: https://www.c-point.be
+    license: "verify"
+    redistribute: unknown
+  - id: exceledi-tests
+    url: https://github.com/ggilluk/EXCELEDI
+    license: "verify"
+    redistribute: unknown
+  - id: stowcheck-samples
+    url: https://github.com/VijayPuttarevaiah/stowcheck
+    license: "verify"
+    redistribute: unknown
+
+  # Layer B — reference data
+  - id: unlocode
+    url: https://datahub.io/core/un-locode
+    license: "verify"
+    redistribute: unknown
+  - id: smdg-terminal-code-list
+    url: https://github.com/smdg-org/Terminal-Code-List
+    license: "verify"
+    redistribute: unknown
+  - id: smdg-liner-code-list
+    url: https://www.smdg.org/documents/smdg-code-lists/
+    license: "verify"
+    redistribute: unknown
+  - id: smdg-code-lists
+    url: https://www.smdg.org/documents/smdg-code-lists/
+    license: "verify"
+    redistribute: unknown
+  - id: imdg-cvl
+    url: https://www.ncbrimdg.com
+    license: "verify"
+    redistribute: unknown
+  - id: imdg-classes
+    url: https://datahub.io/core/imo-imdg-codes
+    license: "verify"
+    redistribute: unknown
+  - id: bic-boxtech
+    url: https://www.bic-code.org
+    license: "verify"
+    redistribute: unknown
+  - id: ais-norway
+    url: https://www.kystverket.no/en/navigation-and-monitoring/ais/
+    license: "verify"
+    redistribute: unknown
+  - id: ais-noaa
+    url: https://marinecadastre.gov/ais/
+    license: "verify"
+    redistribute: unknown
+  - id: ais-denmark
+    url: https://dma.dk/safety-at-sea/navigational-information/ais-data
+    license: "verify"
+    redistribute: unknown
+
+  # Layer C — vessel structures and real-derived cargo
+  - id: open-vessel-definition
+    url: https://github.com/TEDIVO/OpenVesselDefinition
+    license: "verify"
+    redistribute: unknown
+  - id: dtu-stowage-planning-benchmark
+    url: https://data.dtu.dk
+    license: "verify"
+    redistribute: unknown
+  - id: dtu-planning-instances
+    url: https://data.dtu.dk
+    license: "verify"
+    redistribute: unknown
+  - id: rcsppsuite
+    url: https://github.com/RCSPPSuite
+    license: "verify"
+    redistribute: unknown
