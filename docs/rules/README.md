@@ -5,6 +5,7 @@
 |---|---|---|---|
 | [BPL-DG-001](BPL-DG-001.md) | Invalid IMDG class | error | v2, v3 |
 | [BPL-DG-002](BPL-DG-002.md) | Invalid UN number format | error | v2, v3 |
+| [BPL-DG-005](BPL-DG-005.md) | Explosives or radioactive material on board | info | v2, v3 |
 | [BPL-EQD-001](BPL-EQD-001.md) | ISO 6346 check digit invalid | error | v2, v3 |
 | [BPL-EQD-002](BPL-EQD-002.md) | ISO 6346 owner, category or serial format invalid | warning | v3 |
 | [BPL-EQD-003](BPL-EQD-003.md) | Equipment id missing on occupied full container | warning | v2, v3 |
