@@ -11,9 +11,11 @@ const has = (p: string) => existsSync(`${root}${p}`);
 
 describe.skipIf(!has("edifabric-baplie-sample/Bayplan.edi"))("EdiFabric BAPLIE 3.1 sample", () => {
   // Diagnostics reviewed by hand: the sample is MIG §5.12's example, so it carries its typos.
-  const r = parseBaplie(load("edifabric-baplie-sample/Bayplan.edi"));
+  // Read lazily: skipIf still runs this body when the file is absent.
+  const run = () => parseBaplie(load("edifabric-baplie-sample/Bayplan.edi"));
 
   it("is detected as 3.1 and mapped", () => {
+    const r = run();
     expect(r.plan.meta).toMatchObject({
       family: "v3",
       bapliVersion: "3.1",
@@ -32,6 +34,7 @@ describe.skipIf(!has("edifabric-baplie-sample/Bayplan.edi"))("EdiFabric BAPLIE 3
     expect(r.plan.voyage.dates.ata?.iso).toBe("2013-05-01T21:00");
   });
   it("maps one container and one blocked location", () => {
+    const r = run();
     const [a, b] = r.plan.locations;
     expect(a?.position).toMatchObject({ iso9711: "0200688", deck: "deck" });
     expect(a?.equipment[0]).toMatchObject({
@@ -47,6 +50,7 @@ describe.skipIf(!has("edifabric-baplie-sample/Bayplan.edi"))("EdiFabric BAPLIE 3
     });
   });
   it("reports exactly the known example variants and the UNT typo (Q-EXM-1)", () => {
+    const r = run();
     expect(r.diagnostics.map((d) => `${d.ruleId} ${d.migRef ?? ""}`.trim())).toEqual([
       "BPL-SYN-009 Q-UNB-1",
       "BPL-SYN-009 Q-BGM-2",
