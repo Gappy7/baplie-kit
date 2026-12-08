@@ -18,6 +18,7 @@
 | [BPL-POS-008](BPL-POS-008.md) | Blocked location is occupied | warning | v3 |
 | [BPL-RFR-001](BPL-RFR-001.md) | Set temperature missing on active reefer | warning | v3 |
 | [BPL-RFR-002](BPL-RFR-002.md) | Reefer temperature outside plausible range | warning | v2, v3 |
+| [BPL-RFR-003](BPL-RFR-003.md) | Fahrenheit value that looks like Celsius | warning | v2, v3 |
 | [BPL-WGT-001](BPL-WGT-001.md) | Gross weight missing on full container | error | v2, v3 |
 | [BPL-WGT-002](BPL-WGT-002.md) | Weight out of plausible range | warning | v2, v3 |
 | [BPL-WGT-003](BPL-WGT-003.md) | VGM missing on full export container | error | v3 |
