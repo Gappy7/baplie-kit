@@ -1,0 +1,41 @@
+{
+  "pass-v3-dates-in-order.edi": [],
+  "pass-v2-dates-in-order.edi": [],
+  "pass-v3-eta-within-zone-tolerance.edi": [],
+  "fail-v3-eta-before-etd.edi": [
+    {
+      "ruleId": "BPL-HDR-005",
+      "severity": "warning"
+    }
+  ],
+  "fail-v3-ata-after-atd.edi": [
+    {
+      "ruleId": "BPL-HDR-005",
+      "severity": "warning"
+    }
+  ],
+  "fail-v3-impossible-date.edi": [
+    {
+      "ruleId": "BPL-HDR-005",
+      "severity": "warning"
+    }
+  ],
+  "fail-v3-february-30.edi": [
+    {
+      "ruleId": "BPL-HDR-005",
+      "severity": "warning"
+    }
+  ],
+  "fail-v3-two-digit-year-format.edi": [
+    {
+      "ruleId": "BPL-HDR-005",
+      "severity": "warning"
+    }
+  ],
+  "fail-v2-impossible-month.edi": [
+    {
+      "ruleId": "BPL-HDR-005",
+      "severity": "warning"
+    }
+  ]
+}

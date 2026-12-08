@@ -16,6 +16,7 @@
 | [BPL-HDR-002](BPL-HDR-002.md) | IMO number check digit invalid | error | v2, v3 |
 | [BPL-HDR-003](BPL-HDR-003.md) | Port of departure or next port not a valid UN/LOCODE | error | v2, v3 |
 | [BPL-HDR-004](BPL-HDR-004.md) | Terminal code not in the SMDG Terminal Code List for that port | warning | v2, v3 |
+| [BPL-HDR-005](BPL-HDR-005.md) | Dates impossible or in a format the MIG does not allow | warning | v2, v3 |
 | [BPL-POS-002](BPL-POS-002.md) | Two equipment in the same cell | error | v2, v3 |
 | [BPL-POS-003](BPL-POS-003.md) | Bay parity does not match unit length | warning | v2, v3 |
 | [BPL-POS-004](BPL-POS-004.md) | 40' position overlaps an occupied 20' position | warning | v2, v3 |

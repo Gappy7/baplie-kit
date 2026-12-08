@@ -12,6 +12,7 @@ import { rule as bplhdr001 } from "./hdr/BPL-HDR-001.js";
 import { rule as bplhdr002 } from "./hdr/BPL-HDR-002.js";
 import { rule as bplhdr003 } from "./hdr/BPL-HDR-003.js";
 import { rule as bplhdr004 } from "./hdr/BPL-HDR-004.js";
+import { rule as bplhdr005 } from "./hdr/BPL-HDR-005.js";
 import { rule as bplpos002 } from "./pos/BPL-POS-002.js";
 import { rule as bplpos003 } from "./pos/BPL-POS-003.js";
 import { rule as bplpos004 } from "./pos/BPL-POS-004.js";
@@ -44,6 +45,7 @@ export const RULES: readonly AnyRule[] = [
   bplhdr002,
   bplhdr003,
   bplhdr004,
+  bplhdr005,
   bplpos002,
   bplpos003,
   bplpos004,

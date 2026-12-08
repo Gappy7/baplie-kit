@@ -30,6 +30,7 @@ Suggested resolution routes: SMDG secretariat (`secretariat@smdg.org`), the SMDG
 | Q-BGM-3 | pos 00020 | 1225 (message function) is O with no codes given; §5.1.2 uses `9`. Allowed values? | |
 | Q-TDT-1 | pos 00130, §5.8–5.12 | `TDT` examples have one `+` too few before C222 (`…HLC:LINES:306+++9501344::11:NAME` puts the IMO number in 7130). Also C222.1131 is **R** with value `IMO`/`CALLSIGN` but examples leave it empty (`9501344::11:…`). On-carriage example `TDT+30+VOY123+1++CMA:…+++9315886::11:…` has the same gap. | 4.4 element order: …C040, 8101, C401, 7130, C222. |
 | Q-DTM-1 | pos 00030/00060/00180/00400 | Format `303` (`CCYYMMDDHHMMZZZ`): is `ZZZ` a literal timezone abbreviation (`UTC`, `CEST` as in the VGM list) or a code? 205 uses `ZHHMM`. 4.4 recommends **UTC** for message date/time (00030) but **local** for port times (00180); time zone of 203 values is otherwise unspecified. | `201606211600UTC:303` (VGM FTX), `201605220830CEST` (VGM list). |
+| Q-DTM-2 | pos 00180, 2.2.1 p. 10 | Port times (ETA, ETD, ATD, ATA) are local to their port, but the two ports of a message may lie in different time zones and 102/203 carry no zone. `BPL-HDR-005` compares ATA with ATD (same port) strictly and the ETA at the next port with ETD/ATD with a configurable tolerance (default 24 h); values with and without a zone are not compared. | Needs the port time zones (not in the MIG) to compare exactly. |
 
 ## Locations and positions
 
