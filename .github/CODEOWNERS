@@ -1,8 +1,8 @@
-# Default owner for everything. Replace TON_PSEUDO with your GitHub username.
-*                       @TON_PSEUDO
+# Default owner for everything. Replace Gappy7 with your GitHub username.
+*                       @Gappy7
 
 # Critical areas
-/packages/core/         @TON_PSEUDO
-/packages/validate/     @TON_PSEUDO
-/data/                  @TON_PSEUDO
-/.github/               @TON_PSEUDO
+/packages/core/         @Gappy7
+/packages/validate/     @Gappy7
+/data/                  @Gappy7
+/.github/               @Gappy7

@@ -14,7 +14,7 @@ permissions:
 jobs:
   release:
     name: Version or publish
-    if: github.repository_owner == 'TON_PSEUDO'   # TODO: replace with your GitHub user/org
+    if: github.repository_owner == 'Gappy7'   # TODO: replace with your GitHub user/org
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

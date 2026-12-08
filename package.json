@@ -30,5 +30,14 @@
     "tsdown": "^0.23.9",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gappy7/baplie-kit.git"
+  },
+  "author": "Gappy7",
+  "bugs": {
+    "url": "https://github.com/Gappy7/baplie-kit/issues"
+  },
+  "homepage": "https://github.com/Gappy7/baplie-kit#readme"
 }

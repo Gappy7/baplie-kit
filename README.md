@@ -225,7 +225,7 @@ baplie-kit/
 │   ├── mig/                  # condensed MIG excerpts in Markdown (read these, not the PDFs)
 │   ├── rules/                # generated from rule metadata
 │   └── adr/                  # architecture decision records
-├── .github/                  # workflows, templates, CODETON_PSEUDOS, dependabot
+├── .github/                  # workflows, templates, CODEOWNERS, dependabot
 └── README.md
 ```
 
@@ -754,7 +754,7 @@ Coverage target: ≥ 90 % for `edifact`, `core`, `validate`.
 | 3 | after M4 | performance budgets, Playwright viewer E2E |
 
 - **Release**: Changesets "Version Packages" PR → npm publish with provenance → GitHub release → viewer deploy to Pages.
-- **Community files**: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, issue forms, PR template, CODETON_PSEUDOS.
+- **Community files**: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, issue forms, PR template, CODEOWNERS.
 
 ---
 
