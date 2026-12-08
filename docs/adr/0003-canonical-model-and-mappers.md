@@ -142,11 +142,11 @@ question id. Rule id: **`BPL-SYN-009`** (info, "known variant accepted"), distin
 | 1 | `RNG+5` (reference `4`) | v2 | `reefer.range` | Q-V2-TMP-1 |
 | 2 | `DIM+9` = over-height in v2, `13` in v3; the other version's code | both | own code → `oog.height`; other → unmapped | Q-V2-DIM-1 |
 | 3 | VGM: v2 `MEA+VGM++KGM` (6311) is the v2 reference, v3 `MEA+AAE+VGM` (6313); cross-version form | both | own form → `vgmKg`, no diag; other → unmapped | Q-V2-MEA-1, Q-VGM-1 |
-| 4 | `LOC+11` = first or final POD (v2); kept as sent | v2 | `ports.discharge`, no diag (validate's job) | Q-V2-LOC-1 |
+| 4 | `LOC+11` = first or final POD (v2); kept as sent. One note per message when `LOC+13`/`LOC+83` is sent in the same cell (the reading of example #2 is then possible) | v2 | `ports.discharge`; note only in that case (validate decides) | Q-V2-LOC-1 |
 | 5 | `LOC+12` | v3 | unmapped | Q-LOC-3 |
 | 6 | `LOC+11` with C517 `16`/`6` | v3 | `ports.discharge` | Q-LOC-3 |
 | 7 | 2-digit-year DTM 101/201/301; `UNB` S004 8-digit date | v2, both | `DateValue` without `iso` / with `iso` | Q-V2-DTM-1, Q-UNB-1 |
-| 8 | `LOC+147` without 1131/3055 | both | `scheme: iso9711` when 6/7 digits | Q-LOC-1, Q-V2-LOC-3 |
+| 8 | `LOC+147` without 1131/3055 (v2: without 3055, 1131 is not used there) | both | `scheme: iso9711` when 6/7 digits | Q-LOC-1, Q-V2-LOC-3 |
 | 9 | 6-digit `BBRRTT` | both | `0` prepended | README §8.1 |
 | 10 | `FTX+AGW` list `STOWLOC` (vs `BLOCKING`) | v3 | `blockReason.list` kept, codes not translated | Q-BLK-1 |
 | 11 | `TSR` C537 `1::306` (vs `PRI`/`ZZZ`) | v3 | `transportPriority` | Q-TSR-1 |
@@ -159,9 +159,16 @@ question id. Rule id: **`BPL-SYN-009`** (info, "known variant accepted"), distin
 | 18 | `NAD+CA` in SG7 | v3 | `extensions.parties` (not `operator`) | Q-NAD-1 |
 | 19 | `DGS` amendment in 8078; decimal/negative flashpoint | v3 | `amendment`, `flashpoint` | Q-DGS-1 |
 | 20 | `ATT` PSN/TNM/BNR in `:::TEXT` / `::ZZZ` layout | v3 | `properShippingName`, … | Q-ATT-1 |
-| 21 | Header `RFF`, `NAD` (X in ch. 4) | v2 | `extensions.parties` / `relatedMessages` | Q-V2-STR-2 |
-| 22 | `RFF+BM:1` dummy | v2 | ignored, no diag | Q-V2-STR-4 |
+| 21 | Header `RFF+AGO`, header `NAD+CA`, voyage-group `FTX` (X in ch. 4); one note each | v2 | `extensions.relatedMessages` / `parties` / `notes`; other qualifiers unmapped | Q-V2-STR-2 |
+| 22 | `RFF+BM:1` dummy (also `BN`, `ZZZ`) | v2 | ignored, no diag | Q-V2-STR-4 |
+| 23 | `NAD+CF` in grp3 (only `CA` defined) | v2 | `operator`; `CA` goes to `extensions.parties`, no diag | Q-V2-NAD-1 |
+| 24 | grp2 without `RFF` (M9 in ch. 4); one aggregated note with the cell count | v2 | nothing to map; no `BPL-SYN-005` | Q-V2-STR-4 |
 
+**v2 reference forms** (no diag, they are what the 2.2.1 manual defines): `RNG+4`, `DIM+9`,
+`MEA+VGM++KGM` (6311), `MEA+WT`, `LOC+147` with 3055 `5`/`87`/`ZZZ` (`ZZZ` = agreed non-ISO:
+`scheme: unknown`, raw kept, never normalised), `NAD+CA`. Rows 2–3 are symmetric: `DIM+13` and
+`MEA+AAE+VGM` (the v3 forms) in a v2 message are **not** accepted, they are unmapped like the v2
+forms in a v3 message.
 Example typos outside this list (`CNT+8+3`, `DIM+13+CMT+::68`, `MEA+AEE`) are **not** tolerated:
 unmapped + `BPL-SYN-007`.
 
@@ -173,8 +180,30 @@ duplicate SG6: info), `-007` (unmapped, info), `-008` (version not identifiable,
 gains rows 009 and 010. Business checks (`CNT` vs SG7 count, check digits,
 bay parity, `D` conditions) belong to `validate`.
 
+### 9. v2 mapper decisions (M2c)
+
+- v2 hangs cargo data on the cell (grp2), not on the equipment: one `Equipment` is created when
+  the cell opens and receives the cell data and the grp3 `EQD`. Repeated cells with one
+  `LOC+147` merge like v3 (`BPL-SYN-006` info, `sourceGroups`); a second grp3 in a cell is a
+  further unit without cargo data.
+- `reefer` exists only with `TMP` or `RNG`: `active` = `TMP` present, so a dry reefer has no
+  `reefer` (as in v3 without SG9). `RNG` alone gives `active: false` with the range kept.
+- `RFF+BM`/`ET`/`ZZZ` with a real value → `extensions.references`; only `BN` → `bookingRefs`.
+- `EQD+BB` → `idKind: "breakbulk"`; other ids by shape (v2 cannot declare non-ISO). Size-type
+  placeholders `x999`/`xx99`/`9999` → `sizeTypePartial`, no type group, no height for `x999`.
+- `FTX+HAN`/`CLR`/`SIN` codes keep the list markers `BAPLIE2.2.1-FTX-HAN` / `-CLR` / `-SIN`;
+  a code outside the manual's table is unmapped. `SIN` text → `freeTexts`.
+- DG: `DGS` C235 (element 8) and C236 (element 9) follow the unused 8126; labels are kept as sent
+  in `labelMarkings` because the manual does not say whether the primary class is repeated
+  (Q-V2-DGS-1), so `subsidiaryRisks` stays empty. `FTX+AAD`/`AAC` 4440.2/.3 → `netWeightKg`,
+  `plannerRef`.
+- Model additions: `extensions.messageFunction` (BGM 1225), `meta.interchange.communicationsAgreementId`
+  (UNB 0032), `vessel.nationality`, `EquipmentExtensions.packages` (`GID`), and the v2 `DangerousGood`
+  fields above (`imdgPage`, `hazardIdNumber`, `substanceNumber`, `labelMarkings`, `netWeightKg`,
+  `plannerRef`).
+
 ## Consequences
 
 - README §9 is replaced by a short summary linking to this ADR and the exported types; v2 (M2c) only adds `v2/grammar.ts`,
-  `v2/qualifiers.ts`, `v2/mapper.ts`.
+  `v2/qualifiers.ts`, `v2/mapper.ts` (plus `mapper-base.ts`, the plumbing both mappers share).
 - Each tolerance row has a unit test; the list grows only with a new `Q-*` entry.

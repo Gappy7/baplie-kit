@@ -228,18 +228,18 @@ Version-specific data with no canonical field goes to `extensions` (README §9).
 | `meta.bapliVersion` | `UNH` 0057 `SMDG22` (2.2 and 2.2.1 share it) | `SMDG31` | Q-V2-VER-1. |
 | `meta.directory` | `95B` | `13B` | |
 | `meta.associationCode` | `SMDG22` | `SMDG31` | |
-| `meta.messageType` | no scope/stage data → `unknown`; `BGM` 1225 in `extensions` | `BGM` 1001 658/659 + 1373 29/38 | Q-V2-BGM-1. |
+| `meta.scope` / `meta.stage` | no scope/stage data → `unknown`; `BGM` 1225 in `extensions.messageFunction` | `BGM` 1001 658/659 + 1373 29/38 | Q-V2-BGM-1. |
 | `meta.messageRef` | `UNH` 0062 | `UNH` 0062 | |
 | `extensions.documentNumber` | `BGM` 1004 | `BGM` C106.1004 | |
 | `extensions.messageDate` | `DTM+137` (101/201/301) | `DTM+137` 00030 (102/203) | 2- vs 4-digit years. |
-| `meta.interchange.*` | `UNB` S002, S003, S004 (`YYMMDD:HHMM`), 0020, S001 | same | `UNB` 0032 → `extensions.communicationsAgreementId` (v2 only). |
+| `meta.interchange.*` | `UNB` S002, S003, S004 (`YYMMDD:HHMM`), 0020, S001 | same | `UNB` 0032 → `meta.interchange.communicationsAgreementId`. |
 | `voyage.voyageNumber` | `TDT` 8028 (discharge voyage) | `TDT` 8028 (discharge voyage) | Same meaning. |
-| `extensions.loadingVoyage` | `RFF+VON` grp1 | `RFF+VON` 00140 | |
+| `voyage.loadingVoyage` | `RFF+VON` grp1 | `RFF+VON` 00140 | |
 | `voyage.vessel.operator` | `TDT` C040.3127 (1131 172, BIC/SCAC/ZZZ) | `TDT` C040 (`LINES`/306) | Different code lists: keep `list`. |
 | `voyage.vessel.imo` / `callSign` | `TDT` C222.8213 with 1131 146 / 103 | C222 with `IMO`/11 or `CALLSIGN`/296 | v2 `ZZZ` may be IMO or anything: do not map to `imo` (Q-V2-TDT-1). |
 | `voyage.vessel.name` | C222.8212 | C222.8212 | |
 | `voyage.portOfDeparture` / `nextPortOfCall` | grp1 `LOC+5` / `LOC+61` | SG5 `LOC+5` / `LOC+61` | |
-| `voyage.dates.eta` / `etd` / `atd` | `DTM` 132 / 133 / 136 | same | 178 (ATA) → `extensions.ata` in both. |
+| `voyage.dates.eta` / `etd` / `atd` / `ata` | `DTM` 132 / 133 / 136 / 178 | same | 2-digit years: `raw` only, no `iso` (Q-V2-DTM-1). |
 | – | header `RFF`, `NAD` are X | SG1 `RFF`, SG2 `NAD`/`CTA`/`COM` | v3 only. Present in v2 → `unmapped` + info. |
 
 ### 7.2 Locations and equipment
@@ -259,13 +259,13 @@ Version-specific data with no canonical field goes to `extensions` (README §9).
 | `weights.tareKg` | – | `MEA+AAE+T` | v3 only. |
 | `extensions.maxStackWeight` | – | `MEA+AAE+BRK` | v3 only. |
 | `ports.loading` / `discharge` | grp2 `LOC+9` / `LOC+11` | SG8 `LOC+9` / `LOC+11` | v2 `11` may be first or final POD (Q-V2-LOC-1). |
-| `ports.transshipment[]` | `LOC+13` | – (v3 has no 13) | |
+| `ports.other[]` `{qualifier: "13"}` | `LOC+13` (transshipment) | – (v3 has no 13) | No canonical transshipment field: the qualifier is kept. |
 | `ports.finalDestination` | `LOC+83` | `LOC+83` | |
 | `extensions.ports` | 64, 68, 70, 76, 97, 152 | 64, 65, 68, 70, 76, 97, 198 | 152 (v2) and 65/198 (v3) are version-specific. |
 | `PortRef.terminal` | C519.3223 with `TER`/306 | C519 with `TERMINALS`/306 | |
 | `reefer.setTemp` | `TMP+2` C239 | SG9 `TMP+2` C239 | v2: single, no `DTM`; v3: repeatable time series. |
 | `reefer.range` | `RNG+4` | `RNG+5` | Qualifier differs (Q-V2-TMP-1). |
-| `reefer.active` | `TMP` present → true; reefer size-type without `TMP` → false (dry reefer, p. 20) | SG9 present = plugged (pos 00370) | |
+| `reefer.active` | `TMP` present → true; no `TMP` → no `reefer` (dry reefer, p. 20; `FTX+CLR+++DR` stays in `attributes`); `RNG` alone → `active: false` | SG9 present = plugged (pos 00370) | Same shape as v3 without SG9. |
 | `oog.front`/`back`/`right`/`left` | `DIM` 5/6/7/8 | `DIM` 5/6/7/8 | Same codes. |
 | `oog.height` | `DIM+9` | `DIM+13` | **Different code for the same meaning.** v3 has no 9. |
 | `extensions.dimensions` | `DIM+1` (break-bulk), `DIM+10` (non-ISO external) | `DIM` 1, 10, 17–23 | v2 10 = all external dims; v3 10 = length only. |
@@ -274,12 +274,12 @@ Version-specific data with no canonical field goes to `extensions` (README §9).
 | `.flashpoint` | C223 | C223 | |
 | `.packingGroup` / `.emsNumber` | 8339 / 8364 | 8339 / 8364 | |
 | `.properShippingName` | grp4 `FTX+AAD` 4440.1 (unless `NIL`) | `ATT+26+PSN` | |
-| `extensions.dg` | 8078 IMDG page, 8410 MFAG, C235, C236 labels, `FTX` 4440.2 net weight / .3 ref, `FTX+AAC` | `ATT` SEG/QTY/HAZ/UNX/TNM, `MEA`, `CTA`/`COM` | `.variant` (CVL) and `.marinePollutant` have no v2 source. |
+| DG extras | `imdgPage` (8078), `mfag` (8410), `hazardIdNumber`/`substanceNumber` (C235, element 8), `labelMarkings` (C236, element 9, as sent), `netWeightKg`/`plannerRef` (`FTX` 4440.2/.3), `additionalInfo` (`FTX+AAC`) | `ATT` SEG/QTY/HAZ/UNX/TNM, `MEA`, `CTA`/`COM` | `.variant` (CVL) and `.marinePollutant` have no v2 source. |
 | `handling[]` | `FTX+HAN` codes (manual's own list) | `HAN` (`HANDLING`/306) | **Do not translate codes**: `list` = `"BAPLIE2.2.1-FTX-HAN"` vs `"HANDLING"`. |
 | `attributes[]` | `FTX+CLR` codes, `FTX+SIN` codes | – (Q-ATT-2 in v3) | Keep with a v2 list marker. |
 | `freeTexts[]` | `FTX` AAA, AAI, ZZZ, SIN text | `FTX` 00320 | |
 | `extensions.vgmDocs` | `FTX+AAY++<code>` | `FTX+AAY++<code>:VGM:306` | Same table; v2 has no list qualifier in C107. |
-| `bookingRefs[]` | `RFF+BN` / `RFF+BM`, value `1` = dummy → ignored | `RFF+BN` / `RFF+CN` | |
+| `bookingRefs[]` | `RFF+BN`; value `1` = dummy → ignored | `RFF+BN` | `RFF+BM` (B/L) and `ET`/`ZZZ` go to `extensions.references`, as v3 `CN`. |
 | `extensions.breakbulk` | `EQD+BB`, `RFF+ET`, `GID`, `DIM+1`, dummy `MEA` 0 | `EQD+BB`, `RFF+AWN`/`EQ`, `MEA+BRJ` | Different linking model (leading cell vs weight-sharing locations). |
 | `extensions.commodity` | `GDS` (codes agreed, HS recommended) | `GDS` (HS 2 digits) | |
 | `extensions.attached` | `EQA` RG/CN/CH | SG10 `EQA` CN/CH/RG | v2 EQA order unspecified; v3 bundles use EQA too. |
@@ -288,6 +288,6 @@ Version-specific data with no canonical field goes to `extensions` (README §9).
 ### 7.3 Parser consequences
 
 - v2 grammar: start grp2 on `LOC` with 3227 `147`; inside grp2, `LOC` with any other qualifier is a cargo port; after the last grp2, `UNT`. No `CNT` cross-check is possible.
-- Merge repeated `LOC+147` values into one location; flag duplicates for normal-height ISO containers as a warning (p. 13).
+- Merge repeated `LOC+147` values into one location (`BPL-SYN-006` info, every cell in `sourceGroups`); flagging duplicates for normal-height ISO containers is validate's job (p. 13).
 - Dates: expand 2-digit years only with an explicit pivot rule and an info diagnostic (Q-V2-DTM-1).
 - Units: `LBR` → kg; `INH` kept with unit (README §10.3).

@@ -1,0 +1,388 @@
+{
+  "plan": {
+    "meta": {
+      "bapliVersion": "2.2",
+      "family": "v2",
+      "scope": "unknown",
+      "stage": "unknown",
+      "interchange": {
+        "charset": "UNOA",
+        "sender": "KITSENDER",
+        "recipient": "KITRECIPIENT",
+        "controlRef": "KITIC25",
+        "communicationsAgreementId": "CMA",
+        "preparedAt": {
+          "raw": "2612080930",
+          "format": "YYMMDDHHMM"
+        }
+      },
+      "messageRef": "KITM25",
+      "directory": "D95B",
+      "associationCode": "SMDG22"
+    },
+    "voyage": {
+      "vessel": {
+        "operator": {
+          "code": "CMA",
+          "list": "172",
+          "agency": "ZZZ"
+        },
+        "name": "KIT TEST TWO",
+        "imo": "9999993"
+      },
+      "dates": {
+        "atd": {
+          "raw": "2612081000",
+          "format": "201"
+        },
+        "eta": {
+          "raw": "2612100600",
+          "format": "201"
+        }
+      },
+      "voyageNumber": "KV025W",
+      "portOfDeparture": {
+        "unlocode": "ITGOA"
+      },
+      "nextPortOfCall": {
+        "unlocode": "ESALG"
+      },
+      "loadingVoyage": "KV025E"
+    },
+    "locations": [
+      {
+        "position": {
+          "raw": "0300012",
+          "scheme": "iso9711",
+          "bay": 30,
+          "row": 0,
+          "tier": 12,
+          "iso9711": "0300012",
+          "deck": "hold"
+        },
+        "status": "occupied",
+        "equipment": [
+          {
+            "idKind": "iso6346",
+            "kind": "CN",
+            "sizeTypePartial": false,
+            "weights": {
+              "grossKg": 11600
+            },
+            "ports": {
+              "other": [],
+              "loading": {
+                "unlocode": "ITGOA"
+              },
+              "discharge": {
+                "unlocode": "ESALG"
+              }
+            },
+            "dangerousGoods": [],
+            "handling": [],
+            "attributes": [
+              {
+                "code": "BD",
+                "list": "BAPLIE2.2.1-FTX-CLR"
+              }
+            ],
+            "bookingRefs": [],
+            "freeTexts": [],
+            "attached": [
+              {
+                "kind": "CN",
+                "id": "KITU2500025"
+              },
+              {
+                "kind": "CN",
+                "id": "KITU2500030"
+              },
+              {
+                "kind": "CN",
+                "id": "KITU2500046"
+              }
+            ],
+            "source": {
+              "segmentIndex": 10,
+              "segmentCount": 11,
+              "line": 1,
+              "column": 290
+            },
+            "id": "KITU2500010",
+            "sizeType": "42P3",
+            "lengthFt": 40,
+            "heightCode": "2",
+            "typeGroup": "P",
+            "fullEmpty": "empty",
+            "extensions": {
+              "parties": [
+                {
+                  "qualifier": "CA",
+                  "party": {
+                    "code": "CMA",
+                    "list": "172",
+                    "agency": "ZZZ"
+                  },
+                  "contacts": []
+                }
+              ]
+            }
+          }
+        ],
+        "source": {
+          "segmentIndex": 10,
+          "segmentCount": 11,
+          "line": 1,
+          "column": 290
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 10,
+            "segmentCount": 11,
+            "line": 1,
+            "column": 290
+          }
+        ]
+      },
+      {
+        "position": {
+          "raw": "0340282",
+          "scheme": "iso9711",
+          "bay": 34,
+          "row": 2,
+          "tier": 82,
+          "iso9711": "0340282",
+          "deck": "deck"
+        },
+        "status": "occupied",
+        "equipment": [
+          {
+            "idKind": "iso6346",
+            "kind": "CN",
+            "sizeTypePartial": false,
+            "weights": {
+              "vgmKg": 24713
+            },
+            "ports": {
+              "other": [
+                {
+                  "qualifier": "13",
+                  "port": {
+                    "unlocode": "ESALG"
+                  }
+                }
+              ],
+              "loading": {
+                "unlocode": "ITGOA"
+              },
+              "discharge": {
+                "unlocode": "MAPTM"
+              },
+              "finalDestination": {
+                "unlocode": "MACAS"
+              }
+            },
+            "dangerousGoods": [],
+            "handling": [],
+            "attributes": [],
+            "bookingRefs": [
+              "KITBKG0025"
+            ],
+            "freeTexts": [],
+            "attached": [],
+            "source": {
+              "segmentIndex": 21,
+              "segmentCount": 10,
+              "line": 1,
+              "column": 478
+            },
+            "extensions": {
+              "vgmDocs": [
+                {
+                  "code": "SM1",
+                  "fields": [
+                    "202612070800UTC",
+                    "KIT TEST WEIGHING SRL, VIA PROVA 1, GENOVA",
+                    "J DOE",
+                    "J DOE",
+                    "IT"
+                  ]
+                }
+              ],
+              "equipmentStatus": "6",
+              "parties": [
+                {
+                  "qualifier": "CA",
+                  "party": {
+                    "code": "CMA",
+                    "list": "172",
+                    "agency": "ZZZ"
+                  },
+                  "contacts": []
+                }
+              ]
+            },
+            "id": "KITU2500051",
+            "sizeType": "42G1",
+            "lengthFt": 40,
+            "heightCode": "2",
+            "typeGroup": "G",
+            "fullEmpty": "full"
+          }
+        ],
+        "source": {
+          "segmentIndex": 21,
+          "segmentCount": 10,
+          "line": 1,
+          "column": 478
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 21,
+            "segmentCount": 10,
+            "line": 1,
+            "column": 478
+          }
+        ]
+      },
+      {
+        "position": {
+          "raw": "0330182",
+          "scheme": "iso9711",
+          "bay": 33,
+          "row": 1,
+          "tier": 82,
+          "iso9711": "0330182",
+          "deck": "deck"
+        },
+        "status": "occupied",
+        "equipment": [
+          {
+            "idKind": "iso6346",
+            "kind": "CN",
+            "sizeTypePartial": false,
+            "weights": {
+              "vgmKg": 17246
+            },
+            "ports": {
+              "other": [],
+              "loading": {
+                "unlocode": "ITGOA"
+              },
+              "discharge": {
+                "unlocode": "ESALG"
+              }
+            },
+            "dangerousGoods": [],
+            "handling": [],
+            "attributes": [],
+            "bookingRefs": [],
+            "freeTexts": [],
+            "attached": [],
+            "source": {
+              "segmentIndex": 31,
+              "segmentCount": 8,
+              "line": 1,
+              "column": 720
+            },
+            "extensions": {
+              "vgmDocs": [
+                {
+                  "code": "DRF",
+                  "fields": [
+                    "202612061500UTC",
+                    "KIT TEST LINE OPS, GENOVA",
+                    "TEL 0000",
+                    "KITDOC-25-2"
+                  ]
+                }
+              ],
+              "references": [
+                {
+                  "qualifier": "BM",
+                  "value": "KITBL0025"
+                }
+              ],
+              "equipmentStatus": "2",
+              "parties": [
+                {
+                  "qualifier": "CA",
+                  "party": {
+                    "code": "CMA",
+                    "list": "172",
+                    "agency": "ZZZ"
+                  },
+                  "contacts": []
+                }
+              ]
+            },
+            "id": "DMYU2500061",
+            "sizeType": "22G1",
+            "lengthFt": 20,
+            "heightCode": "2",
+            "typeGroup": "G",
+            "fullEmpty": "full"
+          }
+        ],
+        "source": {
+          "segmentIndex": 31,
+          "segmentCount": 8,
+          "line": 1,
+          "column": 720
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 31,
+            "segmentCount": 8,
+            "line": 1,
+            "column": 720
+          }
+        ]
+      }
+    ],
+    "source": {
+      "segmentIndex": 1,
+      "segmentCount": 39,
+      "line": 1,
+      "column": 63
+    },
+    "extensions": {
+      "documentNumber": "KITM25",
+      "messageFunction": "9",
+      "messageDate": {
+        "raw": "2612080930",
+        "format": "201"
+      }
+    }
+  },
+  "diagnostics": [
+    {
+      "ruleId": "BPL-SYN-009",
+      "severity": "info",
+      "message": "Known variant accepted: DTM format 101/201/301 with a 2-digit year: no century assumed, no ISO value (3 occurrences)",
+      "migRef": "Q-V2-DTM-1",
+      "location": {
+        "source": {
+          "segmentIndex": 3,
+          "segmentCount": 1,
+          "line": 1,
+          "column": 111
+        }
+      }
+    },
+    {
+      "ruleId": "BPL-SYN-009",
+      "severity": "info",
+      "message": "Known variant accepted: LOC+11 sent with LOC+13/LOC+83: the discharge port may be the first or the final POD; kept as sent",
+      "migRef": "Q-V2-LOC-1",
+      "location": {
+        "source": {
+          "segmentIndex": 25,
+          "segmentCount": 1,
+          "line": 1,
+          "column": 615
+        }
+      }
+    }
+  ]
+}
