@@ -1,0 +1,19 @@
+baplie-kit x.y.z: validate BAPLIE stowage plans
+
+Usage: baplie-kit <command> [options]
+
+Commands
+  validate <file...>   Parser and rule diagnostics ("-" reads stdin)
+
+Options
+  --format <fmt>       text (default) | json | sarif
+  --config <path>      Config file (default: nearest .bapliekitrc.json from the current directory)
+  --preset <name>      recommended (default) | strict
+  --fail-on <level>    error (default) | warning | never
+  --verbose            Also show infos (text)
+  --quiet              Only errors (text)
+  --color, --no-color  Force or disable ANSI colors (NO_COLOR and non-TTY are honored)
+  -V, --version        Print the version
+  -h, --help           Print this help
+
+Exit codes: 0 ok · 1 findings at/above --fail-on · 2 usage or config error · 3 unreadable input

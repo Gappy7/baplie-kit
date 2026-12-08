@@ -1,0 +1,11 @@
+broken.edi
+  -     error    BPL-SYN-003  UNB without UNZ at end of input
+  1:30  error    BPL-SYN-004  UNH without UNT at end of input
+  1:30  error    BPL-SYN-005  Mandatory BGM missing in message
+  1:30  error    BPL-SYN-005  Mandatory SG4 (TDT) missing in message
+  1:30  error    BPL-SYN-005  Mandatory UNS missing in message
+  1:30  error    BPL-SYN-005  Mandatory UNT missing in message
+  1:30  error    BPL-SYN-005  Required DTM missing in message
+  1:30  error    BPL-SYN-005  Required SG6 (LOC) missing in message
+
+8 errors, 1 warning in 1 file (3 infos hidden, use --verbose)

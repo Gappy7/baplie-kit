@@ -1,0 +1,7 @@
+error.edi
+  1:333  error    BPL-WGT-003  0010282 KITU0000015  Full container KITU0000015 at 0010282 has no VGM
+
+warning.edi
+  1:333  warning  BPL-POS-003  0020282 KITU0000015  20' unit KITU0000015 is in even bay 2 at 0020282
+
+1 error, 1 warning in 2 files (6 infos hidden, use --verbose)

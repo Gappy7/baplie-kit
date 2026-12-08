@@ -1,1 +1,2 @@
-export const VERSION = "0.0.0";
+export { main } from "./cli.js";
+export { VERSION } from "./version.js";

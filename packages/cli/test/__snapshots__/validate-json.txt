@@ -1,0 +1,119 @@
+{
+  "files": [
+    {
+      "path": "error.edi",
+      "family": "v3",
+      "bapliVersion": "3.1",
+      "summary": {
+        "errors": 1,
+        "warnings": 0,
+        "infos": 3
+      },
+      "rulesSkipped": [
+        {
+          "id": "BPL-EQD-007",
+          "reason": "requirement"
+        },
+        {
+          "id": "BPL-HDR-003",
+          "reason": "requirement"
+        },
+        {
+          "id": "BPL-HDR-004",
+          "reason": "requirement"
+        },
+        {
+          "id": "BPL-PRT-002",
+          "reason": "requirement"
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "BPL-VAL-001",
+          "severity": "info",
+          "message": "Requirement not provided: refdata:liners (skipped: BPL-EQD-007)"
+        },
+        {
+          "ruleId": "BPL-VAL-001",
+          "severity": "info",
+          "message": "Requirement not provided: refdata:terminals (skipped: BPL-HDR-004)"
+        },
+        {
+          "ruleId": "BPL-VAL-001",
+          "severity": "info",
+          "message": "Requirement not provided: refdata:unlocode (skipped: BPL-HDR-003, BPL-PRT-002)"
+        },
+        {
+          "ruleId": "BPL-WGT-003",
+          "severity": "error",
+          "message": "Full container KITU0000015 at 0010282 has no VGM",
+          "explanation": "SOLAS requires a verified gross mass for every full container loaded on a vessel. In BAPLIE 3 the VGM is MEA+AAE+VGM. By default only containers loaded at the port of departure of this message are checked; set scope to all-full to check every full container. Containers without a port of loading are not checked in the default scope.",
+          "location": {
+            "position": "0010282",
+            "equipmentId": "KITU0000015",
+            "source": {
+              "segmentIndex": 13,
+              "segmentCount": 5,
+              "line": 1,
+              "column": 333
+            }
+          },
+          "fix": "Add MEA+AAE+VGM with the verified gross mass",
+          "migRef": "3.1.1 pos 00270 (MEA+AAE+VGM), §5.11"
+        }
+      ]
+    },
+    {
+      "path": "clean.edi",
+      "family": "v3",
+      "bapliVersion": "3.1",
+      "summary": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 3
+      },
+      "rulesSkipped": [
+        {
+          "id": "BPL-EQD-007",
+          "reason": "requirement"
+        },
+        {
+          "id": "BPL-HDR-003",
+          "reason": "requirement"
+        },
+        {
+          "id": "BPL-HDR-004",
+          "reason": "requirement"
+        },
+        {
+          "id": "BPL-PRT-002",
+          "reason": "requirement"
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "BPL-VAL-001",
+          "severity": "info",
+          "message": "Requirement not provided: refdata:liners (skipped: BPL-EQD-007)"
+        },
+        {
+          "ruleId": "BPL-VAL-001",
+          "severity": "info",
+          "message": "Requirement not provided: refdata:terminals (skipped: BPL-HDR-004)"
+        },
+        {
+          "ruleId": "BPL-VAL-001",
+          "severity": "info",
+          "message": "Requirement not provided: refdata:unlocode (skipped: BPL-HDR-003, BPL-PRT-002)"
+        }
+      ]
+    }
+  ],
+  "inputErrors": [],
+  "summary": {
+    "files": 2,
+    "errors": 1,
+    "warnings": 0,
+    "infos": 6
+  }
+}
