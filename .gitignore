@@ -13,3 +13,4 @@ fixtures/public/*
 
 # SMDG MIG PDFs are copyrighted, never commit
 docs/mig/src/
+data/build/

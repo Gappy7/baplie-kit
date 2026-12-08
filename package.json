@@ -14,9 +14,10 @@
     "typecheck": "pnpm -r --if-present typecheck",
     "test": "vitest run",
     "build": "pnpm -r --if-present build",
-    "data:fetch": "node data/scripts/fetch-fixtures.ts",
-    "data:build": "node data/scripts/stub.mjs build",
-    "prepare": "lefthook install"
+    "data:fetch": "node data/scripts/fetch-fixtures.ts && node data/scripts/fetch-refdata.ts",
+    "data:build": "node data/scripts/build-refdata.ts",
+    "prepare": "lefthook install",
+    "data:fetch:refdata": "node data/scripts/fetch-refdata.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
