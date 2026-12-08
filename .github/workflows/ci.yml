@@ -59,7 +59,8 @@ jobs:
       - run: pnpm typecheck
 
   test:
-    # Stage 2: Node 22 + 24 on Linux, Node 22 on Windows and macOS (CRLF/encoding bugs).
+    # Stage 2: Node 22 + 24 on Linux, Node 22 on Windows (CRLF/encoding bugs). macOS runs on
+    # pushes to main and nightly only, see macos.yml.
     name: Test (node ${{ matrix.node }}, ${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
@@ -70,8 +71,6 @@ jobs:
         node: [22, 24]
         include:
           - os: windows-latest
-            node: 22
-          - os: macos-latest
             node: 22
     steps:
       # Keep line endings as committed so the CRLF fixtures stay byte-exact on Windows.
@@ -148,7 +147,7 @@ jobs:
           path: data/build
           key: refdata-${{ hashFiles('data/sources.yaml') }}
       - name: Public-sample and reference-data tests
-        run: pnpm vitest run packages/core/test/baplie/public.test.ts packages/cli/test/refdata-fixtures.test.ts --reporter=dot
+        run: pnpm vitest run packages/core/test/baplie/public.test.ts packages/cli/test/refdata-fixtures.test.ts tools/synth/test/mutations.test.ts --reporter=verbose
 
   build:
     name: Build
