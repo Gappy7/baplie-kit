@@ -5,6 +5,7 @@ import { rule as bplpos003 } from "./pos/BPL-POS-003.js";
 import { rule as bplpos004 } from "./pos/BPL-POS-004.js";
 import { rule as bplpos005 } from "./pos/BPL-POS-005.js";
 import { rule as bplpos006 } from "./pos/BPL-POS-006.js";
+import { rule as bplpos007 } from "./pos/BPL-POS-007.js";
 import { rule as bplwgt003 } from "./wgt/BPL-WGT-003.js";
 
 /** Built-in rules, in id order. */
@@ -15,5 +16,6 @@ export const RULES: readonly AnyRule[] = [
   bplpos004,
   bplpos005,
   bplpos006,
+  bplpos007,
   bplwgt003,
 ];
