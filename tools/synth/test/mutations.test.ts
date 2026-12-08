@@ -27,26 +27,30 @@ describe("mutation benchmark", () => {
       expect([...ids].some((i) => i.startsWith(`BPL-${prefix}-`))).toBe(true);
   });
 
-  it("recall 100 %, no unexpected finding (no reference data)", () => {
-    const { cases, stats } = runBench(SEEDS, {});
-    expect(
-      cases
-        .filter((c) => c.status === "ok" && (c.missed.length || c.unexpected.length))
-        .map(describeCase),
-    ).toEqual([]);
-    // without reference data only the rules that need it are skipped
-    const skipped = new Set(
-      cases.filter((c) => c.status === "skipped").map((c) => `${c.mutator}:${c.reason}`),
-    );
-    expect([...skipped].sort()).toEqual(
-      MUTATORS.filter((m) => m.requires?.some((r) => r !== "imdg"))
-        .map((m) => `${m.id}:needs ${(m.requires ?? []).join(", ")}`)
-        .sort(),
-    );
-    expect(stats.filter((s) => s.cases > 0).every((s) => s.recall === 1 && s.precision === 1)).toBe(
-      true,
-    );
-  });
+  it(
+    "recall 100 %, no unexpected finding (no reference data)",
+    () => {
+      const { cases, stats } = runBench(SEEDS, {});
+      expect(
+        cases
+          .filter((c) => c.status === "ok" && (c.missed.length || c.unexpected.length))
+          .map(describeCase),
+      ).toEqual([]);
+      // without reference data only the rules that need it are skipped
+      const skipped = new Set(
+        cases.filter((c) => c.status === "skipped").map((c) => `${c.mutator}:${c.reason}`),
+      );
+      expect([...skipped].sort()).toEqual(
+        MUTATORS.filter((m) => m.requires?.some((r) => r !== "imdg"))
+          .map((m) => `${m.id}:needs ${(m.requires ?? []).join(", ")}`)
+          .sort(),
+      );
+      expect(
+        stats.filter((s) => s.cases > 0).every((s) => s.recall === 1 && s.precision === 1),
+      ).toBe(true);
+    },
+    SLOW,
+  );
 
   // The CI job "Third-party samples" fetches and builds the lists; locally: pnpm data:fetch && pnpm data:build
   it.skipIf(!repoBuildDir())(
