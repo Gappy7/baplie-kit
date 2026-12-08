@@ -400,11 +400,11 @@ Rules are configurable (`.bapliekitrc.json`: enable/disable, severity override, 
 | ID | Check | Sev |
 |---|---|---|
 | WGT-001 | Gross weight missing on full container | error |
-| WGT-002 | Weight out of plausible range (below typical tare / above max gross for size) | error |
+| WGT-002 | Weight out of plausible range (above ISO 668 max gross; below a configurable tare floor per length) | warning |
 | WGT-003 | VGM missing on full export container (3.x) | error |
 | WGT-004 | VGM vs declared gross weight deviation beyond threshold | warning |
-| WGT-005 | Empty container with cargo-like weight / full container at tare weight | warning |
-| WGT-006 | Heavy-over-light stacking anomaly (configurable ratio) | info |
+| WGT-005 | Empty container with cargo-like weight / full container at its declared tare (v3) | warning |
+| WGT-006 | Heavy-over-light stacking anomaly on adjacent tiers (configurable ratio and excess) | info |
 
 ### 11.6 Ports — `BPL-PRT-*`
 | ID | Check | Sev |
@@ -417,9 +417,9 @@ Rules are configurable (`.bapliekitrc.json`: enable/disable, severity override, 
 ### 11.7 Reefer — `BPL-RFR-*`
 | ID | Check | Sev |
 |---|---|---|
-| RFR-001 | Set temperature missing on active reefer | error |
+| RFR-001 | Set temperature missing on active reefer (none of set point, range or `-999`; v3 only) | warning |
 | RFR-002 | Set temperature outside plausible range (e.g. < −70 °C or > +40 °C) | warning |
-| RFR-003 | Unit inconsistency (FAH values that look like CEL) | warning |
+| RFR-003 | Unit inconsistency (FAH values below a configurable floor that look like CEL) | warning |
 | RFR-004 | Reefer in slot without plug (**vessel-aware**) | error |
 
 ### 11.8 Dangerous goods — `BPL-DG-*`
