@@ -13,7 +13,12 @@ export function build(): void {
     encoding: "utf8",
     shell: process.platform === "win32",
   });
-  if (r.status !== 0) throw new Error(`build failed:\n${r.stdout}\n${r.stderr}`);
+  if (r.status !== 0) {
+    // Printed directly: the vitest reporter itself cannot format errors on Node 20.
+    const out = `build failed (status ${r.status}, ${r.error?.message ?? "no spawn error"}):\n${r.stdout}\n${r.stderr}`;
+    console.error(out);
+    throw new Error(out);
+  }
 }
 
 export interface Run {
