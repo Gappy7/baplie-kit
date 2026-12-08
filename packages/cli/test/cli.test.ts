@@ -8,9 +8,16 @@ const snap = (name: string) => `__snapshots__/${name}.txt`;
 const version = (JSON.parse(readFileSync(join(PKG, "package.json"), "utf8")) as { version: string })
   .version;
 
-beforeAll(build, 180_000);
+// The e2e suite runs the built bundle, and tsdown/rolldown need Node >= 22 (Promise.withResolvers).
+// On older Node the in-process tests (sarif.test.ts) still run.
+const canBuild = Number(process.versions.node.split(".")[0]) >= 22;
+const suite = describe.skipIf(!canBuild);
 
-describe("--version and --help", () => {
+beforeAll(() => {
+  if (canBuild) build();
+}, 180_000);
+
+suite("--version and --help", () => {
   it("prints the package version", () => {
     expect(run(["--version"])).toMatchObject({ code: 0, stdout: `${version}\n` });
   });
@@ -21,7 +28,7 @@ describe("--version and --help", () => {
   });
 });
 
-describe("validate: text", () => {
+suite("validate: text", () => {
   it("clean file: exit 0, infos hidden", async () => {
     const r = run(["validate", "clean.edi"]);
     expect(r.code).toBe(0);
@@ -62,7 +69,7 @@ describe("validate: text", () => {
   });
 });
 
-describe("validate: json", () => {
+suite("validate: json", () => {
   it("snapshot", async () => {
     const r = run(["validate", "error.edi", "clean.edi", "--format", "json"]);
     expect(r.code).toBe(1);
@@ -77,7 +84,7 @@ describe("validate: json", () => {
   });
 });
 
-describe("validate: sarif", () => {
+suite("validate: sarif", () => {
   it("is valid JSON with one run, rules and results", () => {
     const r = run(["validate", "error.edi", "warning.edi", "--format", "sarif"]);
     expect(r.code).toBe(1);
@@ -93,7 +100,7 @@ describe("validate: sarif", () => {
   });
 });
 
-describe("exit codes", () => {
+suite("exit codes", () => {
   it("--fail-on", () => {
     expect(run(["validate", "warning.edi"]).code).toBe(0);
     expect(run(["validate", "warning.edi", "--fail-on", "warning"]).code).toBe(1);
@@ -129,7 +136,7 @@ describe("exit codes", () => {
   });
 });
 
-describe("stdin", () => {
+suite("stdin", () => {
   it("validate - reads stdin", () => {
     const r = run(["validate", "-"], { stdin: readFileSync(join(FIXTURES, "error.edi"), "utf8") });
     expect(r.code).toBe(1);
@@ -142,7 +149,7 @@ describe("stdin", () => {
   });
 });
 
-describe("config and presets", () => {
+suite("config and presets", () => {
   it("--config", () => {
     expect(
       run(["validate", "warning.edi", "--config", "config-off.json", "--fail-on", "warning"]).code,
@@ -179,7 +186,7 @@ describe("config and presets", () => {
   });
 });
 
-describe("colors", () => {
+suite("colors", () => {
   it("none by default off a TTY or with NO_COLOR; FORCE_COLOR enables", () => {
     expect(run(["validate", "error.edi"]).stdout).not.toContain("\u001b[");
     expect(
@@ -192,7 +199,7 @@ describe("colors", () => {
   });
 });
 
-describe("inspect, summary, export", () => {
+suite("inspect, summary, export", () => {
   it("inspect", async () => {
     await expect(run(["inspect", "clean.edi"]).stdout).toMatchFileSnapshot(snap("inspect-clean"));
     await expect(run(["inspect", "broken.edi", "--format", "json"]).stdout).toMatchFileSnapshot(
