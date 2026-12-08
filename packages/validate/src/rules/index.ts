@@ -20,6 +20,7 @@ import { rule as bplpos005 } from "./pos/BPL-POS-005.js";
 import { rule as bplpos006 } from "./pos/BPL-POS-006.js";
 import { rule as bplpos007 } from "./pos/BPL-POS-007.js";
 import { rule as bplpos008 } from "./pos/BPL-POS-008.js";
+import { rule as bplprt001 } from "./prt/BPL-PRT-001.js";
 import { rule as bplrfr001 } from "./rfr/BPL-RFR-001.js";
 import { rule as bplrfr002 } from "./rfr/BPL-RFR-002.js";
 import { rule as bplrfr003 } from "./rfr/BPL-RFR-003.js";
@@ -53,6 +54,7 @@ export const RULES: readonly AnyRule[] = [
   bplpos006,
   bplpos007,
   bplpos008,
+  bplprt001,
   bplrfr001,
   bplrfr002,
   bplrfr003,

@@ -1,0 +1,29 @@
+{
+  "pass-v3-ports-present.edi": [],
+  "pass-v2-ports-present.edi": [],
+  "pass-v2-breakbulk-second-cell.edi": [],
+  "fail-v3-both-ports-missing.edi": [
+    {
+      "ruleId": "BPL-PRT-001",
+      "severity": "warning",
+      "position": "0010282",
+      "equipmentId": "KITU0000015"
+    }
+  ],
+  "fail-v3-discharge-missing.edi": [
+    {
+      "ruleId": "BPL-PRT-001",
+      "severity": "warning",
+      "position": "0010282",
+      "equipmentId": "KITU0000015"
+    }
+  ],
+  "fail-v2-discharge-missing.edi": [
+    {
+      "ruleId": "BPL-PRT-001",
+      "severity": "warning",
+      "position": "0010282",
+      "equipmentId": "KITU0000015"
+    }
+  ]
+}
