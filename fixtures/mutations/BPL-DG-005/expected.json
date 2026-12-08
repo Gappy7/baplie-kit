@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "rule": "BPL-DG-005",
+  "description": "radioactive material (class 7) on board",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-DG-005",
+          "position": "0020802",
+          "equipmentId": "TSTU0320810"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-DG-005",
+          "position": "0020802",
+          "equipmentId": "TSTU0320810"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "rule": "BPL-DG-001",
+  "description": "IMDG class 99",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-DG-001",
+          "position": "0020802",
+          "equipmentId": "TSTU0320810"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-DG-001",
+          "position": "0020802",
+          "equipmentId": "TSTU0320810"
+        }
+      ]
+    }
+  ]
+}

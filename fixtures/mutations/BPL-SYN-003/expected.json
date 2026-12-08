@@ -1,0 +1,29 @@
+{
+  "synthetic": true,
+  "rule": "BPL-SYN-003",
+  "description": "UNZ control reference differs from UNB",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-SYN-003"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-SYN-003"
+        }
+      ]
+    }
+  ]
+}

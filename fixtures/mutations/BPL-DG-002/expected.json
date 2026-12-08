@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "rule": "BPL-DG-002",
+  "description": "UN number with a letter",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-DG-002",
+          "position": "0030602",
+          "equipmentId": "SYNU0513927"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-DG-002",
+          "position": "0030602",
+          "equipmentId": "SYNU0513927"
+        }
+      ]
+    }
+  ]
+}

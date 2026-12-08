@@ -1,0 +1,31 @@
+{
+  "synthetic": true,
+  "rule": "BPL-POS-002",
+  "description": "two units declared in the same cell",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-POS-002",
+          "position": "0010002"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-POS-002",
+          "position": "0010002"
+        }
+      ]
+    }
+  ]
+}

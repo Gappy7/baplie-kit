@@ -5,6 +5,7 @@ export default defineConfig({
   entry: {
     cli: "src/cli.ts",
     "bench-cli": "src/bench-cli.ts",
+    "showcase-cli": "src/showcase-cli.ts",
   },
   format: ["esm"],
   platform: "node",

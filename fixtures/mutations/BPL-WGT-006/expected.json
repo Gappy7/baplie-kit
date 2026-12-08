@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "rule": "BPL-WGT-006",
+  "description": "20 t unit stowed over a 5 t unit",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-WGT-006",
+          "position": "0020506",
+          "equipmentId": "DMYU6766569"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-WGT-006",
+          "position": "0020506",
+          "equipmentId": "DMYU6766569"
+        }
+      ]
+    }
+  ]
+}

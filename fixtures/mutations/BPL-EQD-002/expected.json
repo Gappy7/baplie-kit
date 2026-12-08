@@ -1,0 +1,23 @@
+{
+  "synthetic": true,
+  "rule": "BPL-EQD-002",
+  "description": "ISO 6346 category letter invalid (X instead of U)",
+  "requires": [],
+  "allowedKnockOn": [
+    "BPL-EQD-001"
+  ],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-EQD-002",
+          "position": "0020404",
+          "equipmentId": "DMYX6158629"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "rule": "BPL-WGT-002",
+  "description": "verified mass of 45 000 kg",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-WGT-002",
+          "position": "0020202",
+          "equipmentId": "GENU0221327"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-WGT-002",
+          "position": "0020202",
+          "equipmentId": "GENU0221327"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "rule": "BPL-EQD-001",
+  "description": "ISO 6346 check digit flipped",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-EQD-001",
+          "position": "0010602",
+          "equipmentId": "TSTU5950718"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-EQD-001",
+          "position": "0010602",
+          "equipmentId": "TSTU5950718"
+        }
+      ]
+    }
+  ]
+}

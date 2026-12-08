@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "rule": "BPL-WGT-004",
+  "description": "gross weight 30 % above the VGM",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-WGT-004",
+          "position": "0020206",
+          "equipmentId": "GENU3273160"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-WGT-004",
+          "position": "0020206",
+          "equipmentId": "GENU3273160"
+        }
+      ]
+    }
+  ]
+}

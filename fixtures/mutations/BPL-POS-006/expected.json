@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "rule": "BPL-POS-006",
+  "description": "floating unit (gap of one tier below it)",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-POS-006",
+          "position": "0020808",
+          "equipmentId": "GENU8378550"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-POS-006",
+          "position": "0020808",
+          "equipmentId": "GENU8378550"
+        }
+      ]
+    }
+  ]
+}

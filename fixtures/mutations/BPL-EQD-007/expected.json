@@ -1,0 +1,23 @@
+{
+  "synthetic": true,
+  "rule": "BPL-EQD-007",
+  "description": "operator code not in the SMDG Liner Code List",
+  "requires": [
+    "liners"
+  ],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-EQD-007",
+          "position": "0050602",
+          "equipmentId": "SYNU6598599"
+        }
+      ]
+    }
+  ]
+}

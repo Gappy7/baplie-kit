@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "rule": "BPL-POS-008",
+  "description": "blocked location that holds a unit",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-POS-008",
+          "position": "0010702",
+          "equipmentId": "GENU4339909"
+        }
+      ]
+    }
+  ]
+}
