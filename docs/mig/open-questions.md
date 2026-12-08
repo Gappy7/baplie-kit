@@ -95,6 +95,7 @@ Suggested resolution routes: SMDG secretariat (`secretariat@smdg.org`), the SMDG
 |---|---|---|---|
 | Q-TMP-1 | pos 00380, §5.7.1 | **Time-dependent settings.** 4.4: "advised to transmit the first instance without [C239]" so old receivers do not misread; §5.7.1: receivers that skip later instances treat the first as the **default setting**; example 5.7.1-3 sends the default setting in the first instance **and** repeats it with a `DTM` in the second. Also `RNG+5+CEL:4-24:-21` in 4.4 is garbled (probably `-24:-21`). Whether `DTM` may appear on the first instance is not stated (D = required from the second). | |
 | Q-TMP-2 | pos 00380 | `-999 CEL` ("plugged in, setting unknown") — does it also apply to `FAH`? Is `TMP+2` alone (no composite, no RNG) valid for a plugged reefer? | |
+| Q-RFR-1 | pos 00380, 2.2.1 p. 20, README §11.7 | README: a missing set temperature on an active reefer is an error. The MIG allows a range only, `-999 CEL`, and a first time-dependent instance sent without C239 (Q-TMP-1); whether a bare `TMP+2` is valid is open (Q-TMP-2). `BPL-RFR-001` reports only a plugged reefer with none of set temperature, range or `-999`, as a warning. v2 makes C239 mandatory and the parser maps no reefer for a bare `TMP`, so the rule is v3 only. | §5.7.1. |
 
 ## Parties, references, handling
 

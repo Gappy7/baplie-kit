@@ -16,6 +16,7 @@
 | [BPL-POS-006](BPL-POS-006.md) | Floating unit: nothing listed below it in the stack | warning | v2, v3 |
 | [BPL-POS-007](BPL-POS-007.md) | Same equipment id at two positions | error | v2, v3 |
 | [BPL-POS-008](BPL-POS-008.md) | Blocked location is occupied | warning | v3 |
+| [BPL-RFR-001](BPL-RFR-001.md) | Set temperature missing on active reefer | warning | v3 |
 | [BPL-WGT-001](BPL-WGT-001.md) | Gross weight missing on full container | error | v2, v3 |
 | [BPL-WGT-002](BPL-WGT-002.md) | Weight out of plausible range | warning | v2, v3 |
 | [BPL-WGT-003](BPL-WGT-003.md) | VGM missing on full export container | error | v3 |
