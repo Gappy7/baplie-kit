@@ -138,7 +138,7 @@
             "kind": "CN",
             "sizeTypePartial": false,
             "weights": {
-              "grossKg": 24800
+              "vgmKg": 24800
             },
             "ports": {
               "other": [],
@@ -229,7 +229,7 @@
             "kind": "CN",
             "sizeTypePartial": false,
             "weights": {
-              "grossKg": 21300
+              "vgmKg": 21300
             },
             "ports": {
               "other": [],
@@ -269,7 +269,7 @@
               "segmentIndex": 26,
               "segmentCount": 8,
               "line": 1,
-              "column": 579
+              "column": 580
             },
             "id": "KITU6000033",
             "sizeType": "22G1",
@@ -283,14 +283,14 @@
           "segmentIndex": 26,
           "segmentCount": 8,
           "line": 1,
-          "column": 579
+          "column": 580
         },
         "sourceGroups": [
           {
             "segmentIndex": 26,
             "segmentCount": 8,
             "line": 1,
-            "column": 579
+            "column": 580
           }
         ]
       },
@@ -332,7 +332,7 @@
               "segmentIndex": 34,
               "segmentCount": 7,
               "line": 1,
-              "column": 727
+              "column": 729
             },
             "oog": {
               "height": {
@@ -352,14 +352,14 @@
           "segmentIndex": 34,
           "segmentCount": 7,
           "line": 1,
-          "column": 727
+          "column": 729
         },
         "sourceGroups": [
           {
             "segmentIndex": 34,
             "segmentCount": 7,
             "line": 1,
-            "column": 727
+            "column": 729
           }
         ]
       },
@@ -401,7 +401,7 @@
               "segmentIndex": 41,
               "segmentCount": 6,
               "line": 1,
-              "column": 842
+              "column": 844
             },
             "id": "KITU6000054",
             "sizeType": "22G1",
@@ -415,14 +415,14 @@
           "segmentIndex": 41,
           "segmentCount": 6,
           "line": 1,
-          "column": 842
+          "column": 844
         },
         "sourceGroups": [
           {
             "segmentIndex": 41,
             "segmentCount": 6,
             "line": 1,
-            "column": 842
+            "column": 844
           }
         ]
       }
@@ -467,7 +467,7 @@
           "segmentIndex": 22,
           "segmentCount": 1,
           "line": 1,
-          "column": 516
+          "column": 517
         }
       }
     }

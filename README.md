@@ -521,8 +521,9 @@ vgmKg, tareKg, reefer, setTemp, dg, imdgClass, unNumber, oog. Missing values are
 empty in CSV.
 
 Exit codes: `0` ok · `1` findings at/above `--fail-on` · `2` usage or config error ·
-`3` unreadable input (wins over `1`; the readable files are still reported). `--fail-on never`
-always exits `0` unless input or usage fails.
+`3` unreadable input (wins over `1`; the readable files are still reported) · `4` reference-data
+download failure (`refdata fetch`). `--fail-on never` always exits `0` unless input, usage or
+download fails.
 
 Colors follow `NO_COLOR`, `FORCE_COLOR` and whether stdout is a terminal.
 

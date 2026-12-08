@@ -121,8 +121,34 @@ jobs:
         with:
           path: fixtures/public
           key: public-fixtures-${{ hashFiles('data/sources.yaml') }}
-      - name: Public-sample tests
-        run: pnpm vitest run packages/core/test/baplie/public.test.ts --reporter=dot
+      # Real UN/LOCODE + SMDG lists (not redistributable), into data/build where
+      # packages/cli/test/refdata-fixtures.test.ts looks for them.
+      - name: Restore reference data
+        id: refdata-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: data/build
+          key: refdata-${{ hashFiles('data/sources.yaml') }}
+      - name: Fetch reference data
+        id: refdata-fetch
+        if: steps.refdata-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        env:
+          BAPLIE_KIT_CACHE_DIR: ${{ github.workspace }}/data/build
+        run: |
+          pnpm --filter baplie-kit build
+          node packages/cli/dist/bin.js refdata fetch
+      - name: Warn when the reference-data fetch failed
+        if: steps.refdata-fetch.outcome == 'failure'
+        run: echo "::warning title=Reference data::baplie-kit refdata fetch failed (exit 4, download failure), fixture-vs-real-refdata tests are skipped"
+      - name: Save reference data
+        if: steps.refdata-fetch.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: data/build
+          key: refdata-${{ hashFiles('data/sources.yaml') }}
+      - name: Public-sample and reference-data tests
+        run: pnpm vitest run packages/core/test/baplie/public.test.ts packages/cli/test/refdata-fixtures.test.ts --reporter=dot
 
   build:
     name: Build
