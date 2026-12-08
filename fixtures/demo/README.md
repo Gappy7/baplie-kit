@@ -10,11 +10,13 @@
 reports every unit of these files; `tools/synth` adds the fictional codes to the list for its own
 tests.
 
-BAPLIE 3.1, full/final, clean under the strict preset (zero errors, zero warnings), meant for the
-viewer and for performance tests.
+BAPLIE 3.1, full/final, meant for the viewer and for performance tests. The three plain plans are
+clean under the strict preset (zero errors, zero warnings); the **issues** plan is the viewer's
+featured demo and carries known defects.
 
 | File | Seed | Target | Result | Vessel (generated) |
 |---|---|---|---|---|
+| `feeder-1000teu-issues.edi` | 11 | feeder + 15 defects | 6 errors, 11 warnings (recommended preset, no refdata) | SYNTH FEEDER |
 | `feeder-1000teu.edi` | 11 | ~1 000 TEU | 587 units, 974 TEU, 40 reefers, 15 DG | SYNTH FEEDER |
 | `medium-8000teu.edi` | 12 | ~8 000 TEU | 4 791 units, 7 972 TEU, 328 reefers, 174 DG | SYNTH MEDIUM |
 | `large-20000teu.edi` | 13 | ~20 000 TEU | 11 971 units, 19 785 TEU, 720 reefers, 393 DG | SYNTH LARGE |
@@ -25,7 +27,34 @@ Regenerate (a test fails when the files differ from the generator output):
 pnpm synth --version 3.1 --seed 11 --teu 1000  --name "SYNTH FEEDER" --out fixtures/demo/feeder-1000teu.edi --no-truth
 pnpm synth --version 3.1 --seed 12 --teu 8000  --name "SYNTH MEDIUM" --out fixtures/demo/medium-8000teu.edi --no-truth
 pnpm synth --version 3.1 --seed 13 --teu 20000 --name "SYNTH LARGE"  --out fixtures/demo/large-20000teu.edi --no-truth
+pnpm --filter synth exec tsdown --log-level error && node tools/synth/dist/demo-issues-cli.js
 ```
 
 Drop `--no-truth` to also get `<out>.truth.json` (the ground truth: every unit with position,
 size, weight, ports, operator, reefer, DG and OOG data).
+
+## Defects in `feeder-1000teu-issues.edi`
+
+The feeder plan (seed 11) with one `tools/synth` mutator per rule applied in this order
+(`tools/synth/src/demo-issues.ts`). Two findings are knock-ons: the overlap mutator copies the
+unit that the `BPL-EQD-005` mutator had just changed, so the copy also has temperature data on a
+dry 45G1 (`BPL-EQD-005` at 0060208), and the odd tier unit also floats
+(`BPL-POS-006` at 0140209).
+
+| Rule | Defect | Position | Equipment |
+|---|---|---|---|
+| BPL-HDR-002 | IMO number check digit wrong | header | |
+| BPL-EQD-001 | ISO 6346 check digit flipped | 0280202 | KITU5217237 |
+| BPL-EQD-004 | size-type code malformed (three characters) | 0220284 | SYNU9152825 |
+| BPL-EQD-005 | temperature data on a dry (non-reefer) size-type | 0140704 | GENU8119590 |
+| BPL-POS-002 | two units declared in the same cell | 0220484 | |
+| BPL-POS-003 | 40' unit in an odd bay | 0130702 | SYNU7777222 |
+| BPL-POS-004 | 40' unit overlapping an occupied 20' position | 0060208 | SYNU8906704 |
+| BPL-POS-005 | odd tier number | 0140209 | SYNU8591823 |
+| BPL-POS-006 | floating unit (gap of one tier below it) | 0180410 | SYNU5834787 |
+| BPL-POS-007 | same equipment id at two positions | 0130202 | DMYU8436993 |
+| BPL-RFR-001 | active reefer without set temperature | 0140002 | DMYU4664763 |
+| BPL-RFR-002 | reefer set temperature of 85 CEL | 0140402 | TSTU2770903 |
+| BPL-WGT-002 | verified mass of 45 000 kg | 0140006 | DMYU5857690 |
+| BPL-WGT-003 | full export container without VGM (gross weight only) | 0280182 | TSTU6927267 |
+| BPL-DG-001 | IMDG class 99 | 0220302 | SYNU8322491 |
