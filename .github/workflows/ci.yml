@@ -47,11 +47,39 @@ jobs:
       - run: pnpm typecheck
 
   test:
-    # Stage 1: Ubuntu + Node 22 only. Stage 2 (after M2): add a matrix
-    # node: [20, 22] and os: [ubuntu-latest, windows-latest, macos-latest].
-    name: Test
-    runs-on: ubuntu-latest
+    # Stage 2: Node 20 + 22 on Linux, Node 22 on Windows and macOS (CRLF/encoding bugs).
+    name: Test (node ${{ matrix.node }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        node: [20, 22]
+        include:
+          - os: windows-latest
+            node: 22
+          - os: macos-latest
+            node: 22
+    steps:
+      # Keep line endings as committed so the CRLF fixtures stay byte-exact on Windows.
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+
+  # Informational: independent check against third-party samples. Never required, never fails
+  # the build because a third-party site is down.
+  third-party-samples:
+    name: Third-party samples (informational)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -60,7 +88,29 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm test
+      - name: Restore fetched samples
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: fixtures/public
+          key: public-fixtures-${{ hashFiles('data/sources.yaml') }}
+      - name: Fetch samples
+        id: fetch
+        if: steps.cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: pnpm data:fetch
+      - name: Warn when the fetch failed
+        if: steps.fetch.outcome == 'failure'
+        run: echo "::warning title=Third-party samples::pnpm data:fetch failed (site down or hash changed); public-sample tests are skipped"
+      # Save only a complete fetch, so a partial download is never cached.
+      - name: Save fetched samples
+        if: steps.fetch.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: fixtures/public
+          key: public-fixtures-${{ hashFiles('data/sources.yaml') }}
+      - name: Public-sample tests
+        run: pnpm vitest run packages/core/test/baplie/public.test.ts --reporter=dot
 
   build:
     name: Build
