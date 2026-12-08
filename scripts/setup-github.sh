@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Configure the GitHub repository like a mature open-source project.
-# Usage: ./scripts/setup-github.sh TON_PSEUDO/REPO
+# Usage: ./scripts/setup-github.sh Gappy7/REPO
 # Requires: gh CLI authenticated with admin rights on the repo.
 set -euo pipefail
 
-REPO="${1:?usage: $0 TON_PSEUDO/REPO}"
+REPO="${1:?usage: $0 Gappy7/REPO}"
 
 echo "→ Repository settings (squash-only, PR title as commit, auto-delete branches)"
 gh api -X PATCH "repos/$REPO" \
@@ -83,4 +83,4 @@ LABELS
 echo "✓ Done. Remaining manual steps:"
 echo "  - Settings → Pages → Source: GitHub Actions"
 echo "  - Settings → Secrets → Actions → add NPM_TOKEN (granular, publish rights on @baplie-kit)"
-echo "  - Replace TON_PSEUDO placeholders in .github/ and .changeset/"
+echo "  - Replace Gappy7 placeholders in .github/ and .changeset/"

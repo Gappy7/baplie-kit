@@ -23,5 +23,15 @@
   },
   "dependencies": {
     "@baplie-kit/core": "workspace:*"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gappy7/baplie-kit.git",
+    "directory": "packages/validate"
+  },
+  "author": "Gappy7",
+  "bugs": {
+    "url": "https://github.com/Gappy7/baplie-kit/issues"
+  },
+  "homepage": "https://github.com/Gappy7/baplie-kit#readme"
 }

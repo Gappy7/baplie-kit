@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/@changesets/config/schema.json",
-  "changelog": ["@changesets/changelog-github", { "repo": "TON_PSEUDO/baplie-kit" }],
+  "changelog": ["@changesets/changelog-github", { "repo": "Gappy7/baplie-kit" }],
   "commit": false,
   "fixed": [],
   "linked": [],
