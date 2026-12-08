@@ -710,7 +710,7 @@ Coverage target: ≥ 90 % for `edifact`, `core`, `validate`.
 
 ## 20. Tooling, conventions & CI
 
-- **Monorepo**: **pnpm workspaces** only (no Turborepo/Nx until builds get slow). Node ≥ 20; TypeScript `strict`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`.
+- **Monorepo**: **pnpm workspaces** only (no Turborepo/Nx until builds get slow). Node ≥ 22 (Node 20 is end-of-life); TypeScript `strict`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`.
 - **Build**: `tsdown` (Rolldown-based successor of tsup) for libraries — **verify its status at setup time**; fall back to `tsup` if needed. Vite for the viewer. `publint` checks package exports.
 - **Lint/format**: Biome.
 - **Tests**: Vitest (+ fast-check); Playwright for the viewer from M5.
@@ -721,7 +721,7 @@ Coverage target: ≥ 90 % for `edifact`, `core`, `validate`.
 | Stage | When | Checks |
 |---|---|---|
 | 1 | from M0 | lint, format, typecheck, test (Ubuntu, Node 22), build, publint, changeset present, Conventional PR title, CodeQL |
-| 2 | after M2 (parser exists) | Node 20 + 22, Windows + macOS (encoding/line-ending bugs), coverage report |
+| 2 | after M2 (parser exists) | Node 22 + 24, Windows + macOS (encoding/line-ending bugs), coverage report |
 | 3 | after M4 | performance budgets, Playwright viewer E2E |
 
 - **Release**: Changesets "Version Packages" PR → npm publish with provenance → GitHub release → viewer deploy to Pages.

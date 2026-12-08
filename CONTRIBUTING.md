@@ -18,7 +18,7 @@ pnpm lint && pnpm typecheck
 pnpm --filter viewer dev # viewer on localhost
 ```
 
-Requirements: Node ≥ 20 (see `.nvmrc`), pnpm via Corepack.
+Requirements: Node ≥ 22 (see `.nvmrc`), pnpm via Corepack.
 
 ## Workflow
 

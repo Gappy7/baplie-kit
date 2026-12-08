@@ -22,6 +22,9 @@
     "@baplie-kit/core": "workspace:*",
     "@baplie-kit/validate": "workspace:*"
   },
+  "engines": {
+    "node": ">=22"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Gappy7/baplie-kit.git",
