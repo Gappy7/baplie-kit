@@ -13,6 +13,7 @@ import { rule as bplpos006 } from "./pos/BPL-POS-006.js";
 import { rule as bplpos007 } from "./pos/BPL-POS-007.js";
 import { rule as bplpos008 } from "./pos/BPL-POS-008.js";
 import { rule as bplwgt001 } from "./wgt/BPL-WGT-001.js";
+import { rule as bplwgt002 } from "./wgt/BPL-WGT-002.js";
 import { rule as bplwgt003 } from "./wgt/BPL-WGT-003.js";
 
 /** Built-in rules, in id order. */
@@ -31,5 +32,6 @@ export const RULES: readonly AnyRule[] = [
   bplpos007,
   bplpos008,
   bplwgt001,
+  bplwgt002,
   bplwgt003,
 ];
