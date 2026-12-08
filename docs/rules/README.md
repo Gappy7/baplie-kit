@@ -7,6 +7,7 @@
 | [BPL-EQD-002](BPL-EQD-002.md) | ISO 6346 owner, category or serial format invalid | warning | v3 |
 | [BPL-EQD-003](BPL-EQD-003.md) | Equipment id missing on occupied full container | warning | v2, v3 |
 | [BPL-EQD-004](BPL-EQD-004.md) | Size-type code malformed | warning | v2, v3 |
+| [BPL-EQD-005](BPL-EQD-005.md) | Reefer data on a non-reefer size-type | warning | v2, v3 |
 | [BPL-POS-002](BPL-POS-002.md) | Two equipment in the same cell | error | v2, v3 |
 | [BPL-POS-003](BPL-POS-003.md) | Bay parity does not match unit length | warning | v2, v3 |
 | [BPL-POS-004](BPL-POS-004.md) | 40' position overlaps an occupied 20' position | warning | v2, v3 |
