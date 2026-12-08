@@ -1,0 +1,26 @@
+{
+  "pass-v3-classes.edi": [],
+  "pass-v2-classes.edi": [],
+  "fail-v3-unknown-class.edi": [
+    {
+      "ruleId": "BPL-DG-001",
+      "severity": "error",
+      "position": "0010282",
+      "equipmentId": "KITU0000015"
+    },
+    {
+      "ruleId": "BPL-DG-001",
+      "severity": "error",
+      "position": "0010482",
+      "equipmentId": "KITU0000020"
+    }
+  ],
+  "fail-v2-unknown-class.edi": [
+    {
+      "ruleId": "BPL-DG-001",
+      "severity": "error",
+      "position": "0010282",
+      "equipmentId": "KITU0000015"
+    }
+  ]
+}
