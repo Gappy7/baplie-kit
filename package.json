@@ -17,6 +17,8 @@
     "data:fetch": "node data/scripts/fetch-fixtures.ts && node data/scripts/fetch-refdata.ts",
     "data:build": "node data/scripts/build-refdata.ts",
     "prepare": "lefthook install",
+    "synth": "pnpm --filter synth exec tsdown --log-level error && node tools/synth/dist/cli.js",
+    "synth:bench": "pnpm --filter synth exec tsdown --log-level error && node tools/synth/dist/bench-cli.js",
     "data:fetch:refdata": "node data/scripts/fetch-refdata.ts"
   },
   "devDependencies": {
