@@ -1,5 +1,10 @@
 import { type Diagnostic, parseBaplie, type Severity, type StowagePlan } from "@baplie-kit/core";
-import { sortDiagnostics, type ValidationSummary, validate } from "@baplie-kit/validate";
+import {
+  sortDiagnostics,
+  type ValidateOptions,
+  type ValidationSummary,
+  validate,
+} from "@baplie-kit/validate";
 
 export interface Analysis {
   plan: StowagePlan;
@@ -9,9 +14,13 @@ export interface Analysis {
   rules: Pick<ValidationSummary, "rulesRun" | "rulesSkipped">;
 }
 
-export function analyze(bytes: Uint8Array, config: unknown): Analysis {
+export function analyze(
+  bytes: Uint8Array,
+  config: unknown,
+  refdata?: ValidateOptions["refdata"],
+): Analysis {
   const { plan, diagnostics: parseDiagnostics } = parseBaplie(bytes);
-  const result = validate(plan, { config });
+  const result = validate(plan, { config, ...(refdata ? { refdata } : {}) });
   return {
     plan,
     parseDiagnostics,
