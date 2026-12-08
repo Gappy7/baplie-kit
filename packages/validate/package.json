@@ -20,7 +20,8 @@
   "scripts": {
     "build": "tsdown",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "docs:rules": "UPDATE_RULE_DOCS=1 vitest run --root ../.. --project packages packages/validate/test/docs.test.ts"
   },
   "dependencies": {
     "@baplie-kit/core": "workspace:*"
