@@ -1,0 +1,512 @@
+{
+  "plan": {
+    "meta": {
+      "bapliVersion": "3.1",
+      "family": "v3",
+      "scope": "full",
+      "stage": "final",
+      "interchange": {
+        "charset": "UNOA",
+        "sender": "KITSENDER",
+        "recipient": "KITRECIPIENT",
+        "controlRef": "KITIC4",
+        "preparedAt": {
+          "raw": "2612080930",
+          "format": "YYMMDDHHMM"
+        }
+      },
+      "messageRef": "KITM4",
+      "directory": "D13B",
+      "associationCode": "SMDG31"
+    },
+    "voyage": {
+      "vessel": {
+        "operator": {
+          "code": "CMA",
+          "list": "LINES",
+          "agency": "306"
+        },
+        "name": "KIT TEST ONE",
+        "imo": "9999993"
+      },
+      "dates": {
+        "atd": {
+          "raw": "202612081000",
+          "format": "203",
+          "iso": "2026-12-08T10:00"
+        },
+        "eta": {
+          "raw": "202612100600",
+          "format": "203",
+          "iso": "2026-12-10T06:00"
+        }
+      },
+      "voyageNumber": "KV004W",
+      "loadingVoyage": "KV004E",
+      "portOfDeparture": {
+        "unlocode": "DEHAM"
+      },
+      "nextPortOfCall": {
+        "unlocode": "NLRTM"
+      }
+    },
+    "locations": [
+      {
+        "position": {
+          "raw": "0200682",
+          "scheme": "iso9711",
+          "bay": 20,
+          "row": 6,
+          "tier": 82,
+          "iso9711": "0200682",
+          "deck": "deck"
+        },
+        "status": "occupied",
+        "equipment": [
+          {
+            "idKind": "iso6346",
+            "kind": "CN",
+            "sizeTypePartial": false,
+            "weights": {
+              "grossKg": 22600
+            },
+            "ports": {
+              "other": [],
+              "loading": {
+                "unlocode": "DEHAM"
+              },
+              "discharge": {
+                "unlocode": "SGSIN"
+              }
+            },
+            "dangerousGoods": [],
+            "handling": [],
+            "attributes": [],
+            "bookingRefs": [],
+            "freeTexts": [],
+            "attached": [],
+            "source": {
+              "segmentIndex": 13,
+              "segmentCount": 7,
+              "line": 1,
+              "column": 333
+            },
+            "id": "DMYU2000087",
+            "idList": "6346",
+            "sizeType": "42U1",
+            "lengthFt": 40,
+            "heightCode": "2",
+            "typeGroup": "U",
+            "fullEmpty": "full",
+            "operator": {
+              "code": "CMA",
+              "list": "LINES",
+              "agency": "306"
+            },
+            "oog": {
+              "height": {
+                "value": 28,
+                "unit": "CMT"
+              },
+              "left": {
+                "value": 15,
+                "unit": "CMT"
+              }
+            }
+          }
+        ],
+        "source": {
+          "segmentIndex": 12,
+          "segmentCount": 9,
+          "line": 1,
+          "column": 310
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 12,
+            "segmentCount": 9,
+            "line": 1,
+            "column": 310
+          }
+        ],
+        "declaredCount": 1
+      },
+      {
+        "position": {
+          "raw": "0200684",
+          "scheme": "iso9711",
+          "bay": 20,
+          "row": 6,
+          "tier": 84,
+          "iso9711": "0200684",
+          "deck": "deck"
+        },
+        "status": "blocked",
+        "equipment": [],
+        "source": {
+          "segmentIndex": 21,
+          "segmentCount": 4,
+          "line": 1,
+          "column": 481
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 21,
+            "segmentCount": 4,
+            "line": 1,
+            "column": 481
+          }
+        ],
+        "blockReason": {
+          "code": "LOST",
+          "list": "BLOCKING"
+        },
+        "blockedBy": "DMYU2000087",
+        "declaredCount": 0
+      },
+      {
+        "position": {
+          "raw": "0200882",
+          "scheme": "iso9711",
+          "bay": 20,
+          "row": 8,
+          "tier": 82,
+          "iso9711": "0200882",
+          "deck": "deck"
+        },
+        "status": "occupied",
+        "equipment": [
+          {
+            "idKind": "iso6346",
+            "kind": "CN",
+            "sizeTypePartial": false,
+            "weights": {
+              "grossKg": 20100
+            },
+            "ports": {
+              "other": [],
+              "loading": {
+                "unlocode": "DEHAM"
+              },
+              "discharge": {
+                "unlocode": "CNSHA"
+              }
+            },
+            "dangerousGoods": [],
+            "handling": [],
+            "attributes": [],
+            "bookingRefs": [],
+            "freeTexts": [],
+            "attached": [],
+            "source": {
+              "segmentIndex": 26,
+              "segmentCount": 8,
+              "line": 1,
+              "column": 581
+            },
+            "id": "TSTU1000019",
+            "idList": "6346",
+            "sizeType": "42P1",
+            "lengthFt": 40,
+            "heightCode": "2",
+            "typeGroup": "P",
+            "fullEmpty": "full",
+            "operator": {
+              "code": "CMA",
+              "list": "LINES",
+              "agency": "306"
+            },
+            "oog": {
+              "front": {
+                "value": 30,
+                "unit": "CMT"
+              },
+              "back": {
+                "value": 30,
+                "unit": "CMT"
+              },
+              "height": {
+                "value": 50,
+                "unit": "CMT"
+              }
+            }
+          }
+        ],
+        "source": {
+          "segmentIndex": 25,
+          "segmentCount": 10,
+          "line": 1,
+          "column": 558
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 25,
+            "segmentCount": 10,
+            "line": 1,
+            "column": 558
+          }
+        ],
+        "declaredCount": 1
+      },
+      {
+        "position": {
+          "raw": "0200884",
+          "scheme": "iso9711",
+          "bay": 20,
+          "row": 8,
+          "tier": 84,
+          "iso9711": "0200884",
+          "deck": "deck"
+        },
+        "status": "blocked",
+        "equipment": [],
+        "source": {
+          "segmentIndex": 35,
+          "segmentCount": 4,
+          "line": 1,
+          "column": 741
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 35,
+            "segmentCount": 4,
+            "line": 1,
+            "column": 741
+          }
+        ],
+        "blockReason": {
+          "code": "LOST",
+          "list": "BLOCKING"
+        },
+        "blockedBy": "TSTU1000019",
+        "declaredCount": 0
+      },
+      {
+        "position": {
+          "raw": "0180482",
+          "scheme": "iso9711",
+          "bay": 18,
+          "row": 4,
+          "tier": 82,
+          "iso9711": "0180482",
+          "deck": "deck"
+        },
+        "status": "blocked",
+        "equipment": [],
+        "source": {
+          "segmentIndex": 39,
+          "segmentCount": 3,
+          "line": 1,
+          "column": 818
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 39,
+            "segmentCount": 3,
+            "line": 1,
+            "column": 818
+          }
+        ],
+        "blockReason": {
+          "code": "ACCESS",
+          "list": "BLOCKING"
+        },
+        "declaredCount": 0
+      },
+      {
+        "position": {
+          "raw": "0180682",
+          "scheme": "iso9711",
+          "bay": 18,
+          "row": 6,
+          "tier": 82,
+          "iso9711": "0180682",
+          "deck": "deck"
+        },
+        "status": "blocked",
+        "equipment": [],
+        "source": {
+          "segmentIndex": 42,
+          "segmentCount": 3,
+          "line": 1,
+          "column": 878
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 42,
+            "segmentCount": 3,
+            "line": 1,
+            "column": 878
+          }
+        ],
+        "blockReason": {
+          "code": "CONTAM",
+          "list": "BLOCKING",
+          "text": "CLEANED IN SGSIN"
+        },
+        "declaredCount": 0
+      },
+      {
+        "position": {
+          "raw": "0220282",
+          "scheme": "iso9711",
+          "bay": 22,
+          "row": 2,
+          "tier": 82,
+          "iso9711": "0220282",
+          "deck": "deck"
+        },
+        "status": "blocked",
+        "equipment": [],
+        "source": {
+          "segmentIndex": 45,
+          "segmentCount": 3,
+          "line": 1,
+          "column": 955
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 45,
+            "segmentCount": 3,
+            "line": 1,
+            "column": 955
+          }
+        ],
+        "blockReason": {
+          "code": "DAMAGE",
+          "list": "BLOCKING"
+        },
+        "declaredCount": 0
+      },
+      {
+        "position": {
+          "raw": "0220284",
+          "scheme": "iso9711",
+          "bay": 22,
+          "row": 2,
+          "tier": 84,
+          "iso9711": "0220284",
+          "deck": "deck"
+        },
+        "status": "blocked",
+        "equipment": [],
+        "source": {
+          "segmentIndex": 48,
+          "segmentCount": 3,
+          "line": 1,
+          "column": 1015
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 48,
+            "segmentCount": 3,
+            "line": 1,
+            "column": 1015
+          }
+        ],
+        "blockReason": {
+          "code": "RESRVD",
+          "list": "BLOCKING",
+          "text": "RESERVED FOR NLRTM"
+        },
+        "declaredCount": 0
+      },
+      {
+        "position": {
+          "raw": "0220482",
+          "scheme": "iso9711",
+          "bay": 22,
+          "row": 4,
+          "tier": 82,
+          "iso9711": "0220482",
+          "deck": "deck"
+        },
+        "status": "occupied",
+        "equipment": [
+          {
+            "idKind": "iso6346",
+            "kind": "CN",
+            "sizeTypePartial": false,
+            "weights": {
+              "vgmKg": 14100
+            },
+            "ports": {
+              "other": [],
+              "loading": {
+                "unlocode": "DEHAM"
+              },
+              "discharge": {
+                "unlocode": "NLRTM"
+              }
+            },
+            "dangerousGoods": [],
+            "handling": [],
+            "attributes": [],
+            "bookingRefs": [],
+            "freeTexts": [],
+            "attached": [],
+            "source": {
+              "segmentIndex": 52,
+              "segmentCount": 5,
+              "line": 1,
+              "column": 1117
+            },
+            "id": "TSTU1000024",
+            "idList": "6346",
+            "sizeType": "42G1",
+            "lengthFt": 40,
+            "heightCode": "2",
+            "typeGroup": "G",
+            "fullEmpty": "full",
+            "operator": {
+              "code": "CMA",
+              "list": "LINES",
+              "agency": "306"
+            }
+          }
+        ],
+        "source": {
+          "segmentIndex": 51,
+          "segmentCount": 7,
+          "line": 1,
+          "column": 1094
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 51,
+            "segmentCount": 7,
+            "line": 1,
+            "column": 1094
+          }
+        ],
+        "declaredCount": 1
+      }
+    ],
+    "source": {
+      "segmentIndex": 1,
+      "segmentCount": 58,
+      "line": 1,
+      "column": 54
+    },
+    "extensions": {
+      "documentNumber": "KITM4",
+      "messageDate": {
+        "raw": "202612080930",
+        "format": "203",
+        "iso": "2026-12-08T09:30"
+      },
+      "parties": [
+        {
+          "qualifier": "CA",
+          "party": {
+            "code": "CMA",
+            "list": "LINES",
+            "agency": "306"
+          },
+          "contacts": []
+        }
+      ]
+    }
+  },
+  "diagnostics": []
+}

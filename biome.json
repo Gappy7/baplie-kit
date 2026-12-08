@@ -10,7 +10,8 @@
       "!**/*.md",
       "!**/*.yml",
       "!**/*.yaml",
-      "!fixtures"
+      "!fixtures",
+      "!**/__snapshots__"
     ]
   },
   "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },

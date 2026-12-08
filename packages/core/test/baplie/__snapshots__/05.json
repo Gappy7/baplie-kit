@@ -1,0 +1,271 @@
+{
+  "plan": {
+    "meta": {
+      "bapliVersion": "3.1",
+      "family": "v3",
+      "scope": "partial",
+      "stage": "draft",
+      "interchange": {
+        "charset": "UNOA",
+        "sender": "KITSENDER",
+        "recipient": "KITRECIPIENT",
+        "controlRef": "KITIC5",
+        "preparedAt": {
+          "raw": "2612080930",
+          "format": "YYMMDDHHMM"
+        }
+      },
+      "messageRef": "KITM5",
+      "directory": "D13B",
+      "associationCode": "SMDG31",
+      "scopeDetail": "LOADONLY"
+    },
+    "voyage": {
+      "vessel": {
+        "operator": {
+          "code": "CMA",
+          "list": "LINES",
+          "agency": "306"
+        },
+        "name": "KIT TEST ONE",
+        "imo": "9999993"
+      },
+      "dates": {
+        "etd": {
+          "raw": "202612081000",
+          "format": "203",
+          "iso": "2026-12-08T10:00"
+        },
+        "eta": {
+          "raw": "202612100600",
+          "format": "203",
+          "iso": "2026-12-10T06:00"
+        }
+      },
+      "voyageNumber": "KV005W",
+      "loadingVoyage": "KV005E",
+      "portOfDeparture": {
+        "unlocode": "DEHAM"
+      },
+      "nextPortOfCall": {
+        "unlocode": "NLRTM"
+      }
+    },
+    "locations": [
+      {
+        "position": {
+          "raw": "0320282",
+          "scheme": "iso9711",
+          "bay": 32,
+          "row": 2,
+          "tier": 82,
+          "iso9711": "0320282",
+          "deck": "deck"
+        },
+        "status": "occupied",
+        "equipment": [
+          {
+            "idKind": "tbn",
+            "kind": "CN",
+            "sizeTypePartial": false,
+            "weights": {
+              "grossKg": 15000
+            },
+            "ports": {
+              "other": [],
+              "loading": {
+                "unlocode": "DEHAM"
+              },
+              "discharge": {
+                "unlocode": "NLRTM"
+              },
+              "onCarriage": {
+                "modeCode": "2",
+                "mode": "rail"
+              },
+              "finalDestination": {
+                "unlocode": "DEDUI"
+              }
+            },
+            "dangerousGoods": [],
+            "handling": [],
+            "attributes": [],
+            "bookingRefs": [
+              "KITBKG0001"
+            ],
+            "freeTexts": [],
+            "attached": [],
+            "source": {
+              "segmentIndex": 13,
+              "segmentCount": 11,
+              "line": 1,
+              "column": 344
+            },
+            "id": "TBN1",
+            "idList": "TBN",
+            "sizeType": "45G1",
+            "lengthFt": 40,
+            "heightCode": "5",
+            "typeGroup": "G",
+            "fullEmpty": "full",
+            "operator": {
+              "code": "CMA",
+              "list": "LINES",
+              "agency": "306"
+            },
+            "slotOwner": {
+              "code": "ONE",
+              "list": "LINES",
+              "agency": "306"
+            },
+            "extensions": {
+              "references": [
+                {
+                  "qualifier": "CN",
+                  "value": "KITSLOT0001"
+                }
+              ],
+              "transportPriorities": [
+                {
+                  "locQualifier": "11",
+                  "unlocode": "NLRTM",
+                  "priority": 1
+                }
+              ]
+            }
+          }
+        ],
+        "source": {
+          "segmentIndex": 12,
+          "segmentCount": 13,
+          "line": 1,
+          "column": 321
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 12,
+            "segmentCount": 13,
+            "line": 1,
+            "column": 321
+          }
+        ],
+        "declaredCount": 1
+      },
+      {
+        "position": {
+          "raw": "0310482",
+          "scheme": "iso9711",
+          "bay": 31,
+          "row": 4,
+          "tier": 82,
+          "iso9711": "0310482",
+          "deck": "deck"
+        },
+        "status": "occupied",
+        "equipment": [
+          {
+            "idKind": "non-iso",
+            "kind": "CN",
+            "sizeTypePartial": false,
+            "weights": {
+              "vgmKg": 11000
+            },
+            "ports": {
+              "other": [],
+              "loading": {
+                "unlocode": "DEHAM"
+              },
+              "discharge": {
+                "unlocode": "NLRTM"
+              }
+            },
+            "dangerousGoods": [],
+            "handling": [],
+            "attributes": [],
+            "bookingRefs": [],
+            "freeTexts": [],
+            "attached": [],
+            "source": {
+              "segmentIndex": 26,
+              "segmentCount": 7,
+              "line": 1,
+              "column": 572
+            },
+            "id": "NONE0000123",
+            "idList": "CNID",
+            "sizeType": "22G1",
+            "lengthFt": 20,
+            "heightCode": "2",
+            "typeGroup": "G",
+            "fullEmpty": "full",
+            "operator": {
+              "code": "CMA",
+              "list": "LINES",
+              "agency": "306"
+            },
+            "extensions": {
+              "maxStackWeight": {
+                "kg": 40000,
+                "significance": "5"
+              },
+              "vgmDocs": [
+                {
+                  "code": "SM1",
+                  "list": "VGM",
+                  "fields": [
+                    "202612080800UTC",
+                    "KIT TEST WEIGHING LTD, TESTSTRASSE 1, HAMBURG",
+                    "J DOE",
+                    "J DOE",
+                    "DE"
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "source": {
+          "segmentIndex": 25,
+          "segmentCount": 9,
+          "line": 1,
+          "column": 549
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 25,
+            "segmentCount": 9,
+            "line": 1,
+            "column": 549
+          }
+        ],
+        "declaredCount": 1
+      }
+    ],
+    "source": {
+      "segmentIndex": 1,
+      "segmentCount": 34,
+      "line": 1,
+      "column": 54
+    },
+    "extensions": {
+      "documentNumber": "KITM5",
+      "messageDate": {
+        "raw": "202612080930",
+        "format": "203",
+        "iso": "2026-12-08T09:30"
+      },
+      "parties": [
+        {
+          "qualifier": "CA",
+          "party": {
+            "code": "CMA",
+            "list": "LINES",
+            "agency": "306"
+          },
+          "contacts": []
+        }
+      ]
+    }
+  },
+  "diagnostics": []
+}
