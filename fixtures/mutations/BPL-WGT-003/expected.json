@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "rule": "BPL-WGT-003",
+  "description": "full export container without VGM (gross weight only)",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-WGT-003",
+          "position": "0050602",
+          "equipmentId": "SYNU6598599"
+        }
+      ]
+    }
+  ]
+}

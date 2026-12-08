@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "rule": "BPL-EQD-005",
+  "description": "temperature data on a dry (non-reefer) size-type",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-EQD-005",
+          "position": "0010602",
+          "equipmentId": "TSTU5950719"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-EQD-005",
+          "position": "0010602",
+          "equipmentId": "TSTU5950719"
+        }
+      ]
+    }
+  ]
+}

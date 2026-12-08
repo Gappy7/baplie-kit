@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "rule": "BPL-WGT-005",
+  "description": "empty container weighing 15 000 kg",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-WGT-005",
+          "position": "0020406",
+          "equipmentId": "DMYU6196316"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-WGT-005",
+          "position": "0020406",
+          "equipmentId": "DMYU6196316"
+        }
+      ]
+    }
+  ]
+}

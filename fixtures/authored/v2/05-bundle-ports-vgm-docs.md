@@ -15,3 +15,6 @@ Message: `BAPLIE:D:95B:UN:SMDG22`, original (`BGM++…+9`). Format: one segment 
 
 ## Notes
 - Bundle weight sent as `WT`, not `VGM` (Q-V2-MEA-2). Meaning of `LOC+11` depends on the example followed (Q-V2-LOC-1).
+
+## Intentional deviation
+- The bundle's total mass (11 600 kg for four empty `42P3` flats) exceeds the `BPL-WGT-005` empty-unit limit of 7 000 kg, so the file gives that one warning under every preset. The limit is a heuristic for single units; the MIG states the bundle total in one `MEA` (p. 13).

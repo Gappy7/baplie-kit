@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "rule": "BPL-EQD-004",
+  "description": "size-type code malformed (three characters)",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-EQD-004",
+          "position": "0040106",
+          "equipmentId": "SYNU8616937"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-EQD-004",
+          "position": "0040106",
+          "equipmentId": "SYNU8616937"
+        }
+      ]
+    }
+  ]
+}

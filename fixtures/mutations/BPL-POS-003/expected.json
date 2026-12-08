@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "rule": "BPL-POS-003",
+  "description": "40' unit in an odd bay",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-POS-003",
+          "position": "0050702",
+          "equipmentId": "SYNU5007290"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-POS-003",
+          "position": "0050702",
+          "equipmentId": "SYNU5007290"
+        }
+      ]
+    }
+  ]
+}

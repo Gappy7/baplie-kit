@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "rule": "BPL-RFR-001",
+  "description": "active reefer without set temperature",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-RFR-001",
+          "position": "0020302",
+          "equipmentId": "DMYU5919257"
+        }
+      ]
+    }
+  ]
+}

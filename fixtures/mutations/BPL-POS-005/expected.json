@@ -1,0 +1,35 @@
+{
+  "synthetic": true,
+  "rule": "BPL-POS-005",
+  "description": "odd tier number",
+  "requires": [],
+  "allowedKnockOn": [
+    "BPL-POS-006"
+  ],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-POS-005",
+          "position": "0050203",
+          "equipmentId": "TSTU0498490"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-POS-005",
+          "position": "0050203",
+          "equipmentId": "TSTU0498490"
+        }
+      ]
+    }
+  ]
+}

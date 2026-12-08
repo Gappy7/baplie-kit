@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "rule": "BPL-POS-004",
+  "description": "40' unit overlapping an occupied 20' position",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-POS-004",
+          "position": "0040502",
+          "equipmentId": "SYNU0364470"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-POS-004",
+          "position": "0040502",
+          "equipmentId": "SYNU0364470"
+        }
+      ]
+    }
+  ]
+}

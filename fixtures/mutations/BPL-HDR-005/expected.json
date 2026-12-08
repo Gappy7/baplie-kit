@@ -1,0 +1,29 @@
+{
+  "synthetic": true,
+  "rule": "BPL-HDR-005",
+  "description": "impossible date (month 13)",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-HDR-005"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-HDR-005"
+        }
+      ]
+    }
+  ]
+}

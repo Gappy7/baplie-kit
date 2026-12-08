@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "rule": "BPL-PRT-003",
+  "description": "port of discharge equals the current port",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-PRT-003",
+          "position": "0020306",
+          "equipmentId": "SYNU2208959"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-PRT-003",
+          "position": "0020306",
+          "equipmentId": "SYNU2208959"
+        }
+      ]
+    }
+  ]
+}

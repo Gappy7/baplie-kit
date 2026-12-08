@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "rule": "BPL-RFR-002",
+  "description": "reefer set temperature of 85 CEL",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-RFR-002",
+          "position": "0020302",
+          "equipmentId": "DMYU5919257"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-RFR-002",
+          "position": "0020302",
+          "equipmentId": "DMYU5919257"
+        }
+      ]
+    }
+  ]
+}

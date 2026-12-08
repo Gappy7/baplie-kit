@@ -1,0 +1,31 @@
+{
+  "synthetic": true,
+  "rule": "BPL-HDR-003",
+  "description": "next port of call is not a UN/LOCODE",
+  "requires": [
+    "unlocode"
+  ],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-HDR-003"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-HDR-003"
+        }
+      ]
+    }
+  ]
+}

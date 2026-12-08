@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "rule": "BPL-WGT-001",
+  "description": "full container with a tare mass only (MEA is mandatory, so the gross is not omitted)",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-WGT-001",
+          "position": "0010702",
+          "equipmentId": "GENU4339909"
+        }
+      ]
+    }
+  ]
+}

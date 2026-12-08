@@ -1,0 +1,31 @@
+{
+  "synthetic": true,
+  "rule": "BPL-EQD-003",
+  "description": "equipment id missing on an occupied full container",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-EQD-003",
+          "position": "0050602"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-EQD-003",
+          "position": "0050602"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "rule": "BPL-EQD-006",
+  "description": "full/empty indicator missing",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-EQD-006",
+          "position": "0020006",
+          "equipmentId": "KITU1476454"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-EQD-006",
+          "position": "0020006",
+          "equipmentId": "KITU1476454"
+        }
+      ]
+    }
+  ]
+}

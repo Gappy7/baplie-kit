@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "rule": "BPL-RFR-003",
+  "description": "-25 FAH where Celsius was meant",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-RFR-003",
+          "position": "0020402",
+          "equipmentId": "KITU4817220"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-RFR-003",
+          "position": "0020402",
+          "equipmentId": "KITU4817220"
+        }
+      ]
+    }
+  ]
+}

@@ -296,12 +296,12 @@
       },
       {
         "position": {
-          "raw": "0050006",
+          "raw": "0040006",
           "scheme": "iso9711",
-          "bay": 5,
+          "bay": 4,
           "row": 0,
           "tier": 6,
-          "iso9711": "0050006",
+          "iso9711": "0040006",
           "deck": "hold"
         },
         "status": "occupied",
@@ -365,12 +365,12 @@
       },
       {
         "position": {
-          "raw": "0060282",
+          "raw": "0050282",
           "scheme": "iso9711",
-          "bay": 6,
+          "bay": 5,
           "row": 2,
           "tier": 82,
-          "iso9711": "0060282",
+          "iso9711": "0050282",
           "deck": "deck"
         },
         "status": "occupied",

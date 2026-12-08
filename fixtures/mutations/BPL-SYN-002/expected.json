@@ -1,0 +1,29 @@
+{
+  "synthetic": true,
+  "rule": "BPL-SYN-002",
+  "description": "UNT segment count off by one",
+  "requires": [],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-SYN-002"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-SYN-002"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "synthetic": true,
+  "rule": "BPL-HDR-004",
+  "description": "departure terminal not in the SMDG Terminal Code List",
+  "requires": [
+    "terminals"
+  ],
+  "allowedKnockOn": [],
+  "cases": [
+    {
+      "file": "v3.edi",
+      "version": "3.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-HDR-004"
+        }
+      ]
+    },
+    {
+      "file": "v2.edi",
+      "version": "2.2.1",
+      "seed": 42,
+      "expected": [
+        {
+          "ruleId": "BPL-HDR-004"
+        }
+      ]
+    }
+  ]
+}
