@@ -165,6 +165,25 @@ Same policy as §9: unsupported README intents are adapted, lowered to `warning`
   info and reads the primary class only.
 - **WGT-006** (info) compares adjacent tiers of one stack and deck section, one container per cell.
 
+### 11. M3b-3 rules (HDR, PRT and EQD-007)
+
+Same policy as §9 and §10; open questions Q-V2-LOC-4, Q-DTM-2, Q-LOC-8, Q-LOC-9, Q-PRT-1,
+Q-V2-NAD-2.
+
+- **Reference data.** `ValidateOptions.refdata` is a `Partial<RefData>` (`lookupUnlocode`,
+  `lookupTerminal(unlocode, code)`, `lookupLiner`). Requirements `refdata:unlocode`,
+  `refdata:terminals`, `refdata:liners` are met by the matching lookup; otherwise the rule is
+  skipped with BPL-VAL-001. HDR-003, PRT-002 need unlocode, HDR-004 terminals, EQD-007 liners.
+  Tests use an in-test stub; real datasets arrive in M4.
+- **Current port** (PRT-003) is `voyage.portOfDeparture` (`LOC+5`) in v2 and v3: "sender's port"
+  (2.2.1 p. 9), "place of departure" (3.1.1 pos 00170). Skipped when absent.
+- **HDR-002** uses the IMO check digit (A.600(15)), not a MIG rule. **HDR-005** has a tolerance
+  option for local port times; v2 two-digit years are not ordered. **PRT-002** function-1 test is
+  an option, off by default. **PRT-001** is a warning (v3 does not require the ports).
+  **EQD-007** is v3 only. PRT-004 (overstow) stays out of scope (v0.2).
+- **WGT-002** default stays 30 480 kg, documented as the historical ISO 668 value (the 2020
+  edition's 36 000 kg rating could not be verified).
+
 ## Consequences
 
 - New rules are one file + fixtures + regenerated docs; the engine does not change.
