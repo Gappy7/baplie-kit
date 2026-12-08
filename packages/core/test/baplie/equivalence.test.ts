@@ -79,8 +79,8 @@ describe("cross-version equivalence: v2/08 and v3/06 describe the same stowage",
     ]);
     expect(eq.map((e) => e.weights)).toEqual([
       { vgmKg: 18450 },
-      { grossKg: 24800 },
-      { grossKg: 21300 },
+      { vgmKg: 24800 },
+      { vgmKg: 21300 },
       { vgmKg: 22600 },
       { grossKg: 2250 },
     ]);

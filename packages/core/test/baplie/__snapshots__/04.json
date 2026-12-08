@@ -68,7 +68,7 @@
             "kind": "CN",
             "sizeTypePartial": false,
             "weights": {
-              "grossKg": 22600
+              "vgmKg": 22600
             },
             "ports": {
               "other": [],
@@ -181,7 +181,7 @@
             "kind": "CN",
             "sizeTypePartial": false,
             "weights": {
-              "grossKg": 20100
+              "vgmKg": 20100
             },
             "ports": {
               "other": [],
