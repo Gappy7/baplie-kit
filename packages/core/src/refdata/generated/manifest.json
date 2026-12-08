@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "datasets": {
+    "unlocode": {
+      "version": "2026-10",
+      "count": 116291,
+      "retrievedAt": "2026-12-08",
+      "sha256": "387e0d18c574bc9114b525fc0315870ba8df32533861c695666f0f05ad3cd0bb",
+      "source": "unlocode",
+      "embedded": false,
+      "file": "unlocode.json"
+    },
+    "terminals": {
+      "version": "2026-12-01",
+      "count": 1332,
+      "retrievedAt": "2026-12-08",
+      "sha256": "dd71899fc36bee3f5db8587f17ef92482ffc5cd423a32b677ede9aa450a0bc66",
+      "source": "smdg-terminal-code-list",
+      "embedded": false,
+      "file": "terminals.json"
+    },
+    "liners": {
+      "version": "v20261028",
+      "count": 373,
+      "retrievedAt": "2026-12-08",
+      "sha256": "464c19a571026272a9c949472a0d614e6b79298bc5d938612a6deb76ef8c87da",
+      "source": "smdg-liner-code-list",
+      "embedded": false,
+      "file": "liners.json"
+    },
+    "imdg": {
+      "version": "undated",
+      "count": 20,
+      "retrievedAt": "2026-12-08",
+      "sha256": "793ae9e25995500dc1586a762d22639db8d59f93f369fac2f889062eb4f5f3ee",
+      "source": "imdg-classes",
+      "embedded": true,
+      "file": "imdg-classes.json"
+    }
+  }
+}

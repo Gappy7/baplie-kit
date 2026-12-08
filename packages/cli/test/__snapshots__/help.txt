@@ -7,12 +7,16 @@ Commands
   inspect <file>       Header, counts and anomalies
   summary <file>       Unit counts grouped by --by pod,pol,type,operator,status,bay,deck
   export <file>        One row per unit, --format json|csv [--fields id,pod,...]
+  refdata fetch        Download UN/LOCODE and SMDG lists into the user cache (not redistributable)
+  refdata info         Which reference data is available, and from where
 
 Options
-  --format <fmt>       validate: text|json|sarif · inspect, summary: text|json · export: json|csv
+  --format <fmt>       validate: text|json|sarif · inspect, summary, refdata info: text|json
+                       export: json|csv
   --config <path>      Config file (default: nearest .bapliekitrc.json from the current directory)
   --preset <name>      recommended (default) | strict
   --fail-on <level>    error (default) | warning | never
+  --no-refdata         validate: do not use embedded or cached reference data
   --verbose            Also show infos (text)
   --quiet              Only errors (text)
   --by <keys>          summary grouping keys, comma separated
@@ -22,3 +26,4 @@ Options
   -h, --help           Print this help
 
 Exit codes: 0 ok · 1 findings at/above --fail-on · 2 usage or config error · 3 unreadable input
+            4 reference data could not be fetched

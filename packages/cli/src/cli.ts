@@ -1,11 +1,13 @@
 import { parseArgs } from "node:util";
 import { exportCommand } from "./commands/export.js";
 import { inspectCommand } from "./commands/inspect.js";
+import { refdataFetchCommand, refdataInfoCommand } from "./commands/refdata.ts";
 import { BY, FIELDS } from "./commands/rows.js";
 import { parseKeys, summaryCommand } from "./commands/summary.js";
 import { type FailOn, validateCommand } from "./commands/validate.js";
-import { InputError, UsageError } from "./errors.js";
+import { InputError, RefdataError, UsageError } from "./errors.js";
 import { colorEnabled, type Io, paint } from "./io.js";
+import { loadRefData } from "./refdata/load.ts";
 import { loadSettings } from "./settings.js";
 import { VERSION } from "./version.js";
 
@@ -18,12 +20,16 @@ Commands
   inspect <file>       Header, counts and anomalies
   summary <file>       Unit counts grouped by --by pod,pol,type,operator,status,bay,deck
   export <file>        One row per unit, --format json|csv [--fields id,pod,...]
+  refdata fetch        Download UN/LOCODE and SMDG lists into the user cache (not redistributable)
+  refdata info         Which reference data is available, and from where
 
 Options
-  --format <fmt>       validate: text|json|sarif · inspect, summary: text|json · export: json|csv
+  --format <fmt>       validate: text|json|sarif · inspect, summary, refdata info: text|json
+                       export: json|csv
   --config <path>      Config file (default: nearest .bapliekitrc.json from the current directory)
   --preset <name>      recommended (default) | strict
   --fail-on <level>    error (default) | warning | never
+  --no-refdata         validate: do not use embedded or cached reference data
   --verbose            Also show infos (text)
   --quiet              Only errors (text)
   --by <keys>          summary grouping keys, comma separated
@@ -33,6 +39,7 @@ Options
   -h, --help           Print this help
 
 Exit codes: 0 ok · 1 findings at/above --fail-on · 2 usage or config error · 3 unreadable input
+            4 reference data could not be fetched
 `;
 
 const OPTIONS = {
@@ -42,6 +49,7 @@ const OPTIONS = {
   config: { type: "string" },
   preset: { type: "string" },
   "fail-on": { type: "string" },
+  "no-refdata": { type: "boolean" },
   verbose: { type: "boolean" },
   quiet: { type: "boolean" },
   by: { type: "string" },
@@ -53,7 +61,7 @@ const OPTIONS = {
 const COMMON = ["help", "version", "color", "no-color"];
 const COMMANDS: Record<string, { options: string[]; formats: string[]; many: boolean }> = {
   validate: {
-    options: ["format", "config", "preset", "fail-on", "verbose", "quiet"],
+    options: ["format", "config", "preset", "fail-on", "no-refdata", "verbose", "quiet"],
     formats: ["text", "json", "sarif"],
     many: true,
   },
@@ -75,6 +83,33 @@ function oneOf<T extends string>(
   return value as T;
 }
 
+async function runRefdata(
+  args: readonly string[],
+  values: { format?: string | undefined } & Record<string, unknown>,
+  io: Io,
+): Promise<number> {
+  const [sub, ...extra] = args;
+  if (sub !== "fetch" && sub !== "info") {
+    throw new UsageError("refdata: expected a subcommand, fetch or info (see --help)");
+  }
+  if (extra.length > 0) throw new UsageError(`refdata ${sub}: unexpected argument "${extra[0]}"`);
+  const allowed = sub === "info" ? ["format"] : [];
+  for (const key of Object.keys(values)) {
+    if (!COMMON.includes(key) && !allowed.includes(key)) {
+      throw new UsageError(`--${key} is not valid for refdata ${sub}`);
+    }
+  }
+  const c = paint(
+    colorEnabled(io, { color: values.color as boolean, noColor: values["no-color"] as boolean }),
+  );
+  if (sub === "fetch") return refdataFetchCommand(io, c);
+  return refdataInfoCommand(
+    { format: oneOf(values.format, ["text", "json"], "--format", "text") },
+    io,
+    c,
+  );
+}
+
 async function run(argv: readonly string[], io: Io): Promise<number> {
   let parsed: ReturnType<typeof parseArgs<{ options: typeof OPTIONS; allowPositionals: true }>>;
   try {
@@ -94,6 +129,7 @@ async function run(argv: readonly string[], io: Io): Promise<number> {
   const [command, ...files] = positionals;
   if (command === undefined) throw new UsageError("missing command (see --help)");
   if (command === "diff") throw new UsageError("diff is not available yet (planned for v0.2)");
+  if (command === "refdata") return runRefdata(files, values, io);
   const spec = COMMANDS[command];
   if (!spec) throw new UsageError(`unknown command "${command}" (see --help)`);
   for (const key of Object.keys(values)) {
@@ -119,6 +155,8 @@ async function run(argv: readonly string[], io: Io): Promise<number> {
         "error",
       );
       const { config } = await loadSettings(io, values);
+      const loaded = values["no-refdata"] ? undefined : await loadRefData(io);
+      for (const w of loaded?.warnings ?? []) io.stderr(`baplie-kit: ${w}\n`);
       return validateCommand(
         files,
         {
@@ -127,6 +165,7 @@ async function run(argv: readonly string[], io: Io): Promise<number> {
           verbose: !!values.verbose,
           quiet: !!values.quiet,
           config,
+          ...(loaded ? { refdata: loaded.refdata } : {}),
         },
         io,
         c,
@@ -165,6 +204,10 @@ export async function main(argv: readonly string[], io: Io): Promise<number> {
     if (err instanceof InputError) {
       io.stderr(`baplie-kit: ${err.message}\n`);
       return 3;
+    }
+    if (err instanceof RefdataError) {
+      io.stderr(`baplie-kit: ${err.message}\n`);
+      return 4;
     }
     io.stderr(
       `baplie-kit: unexpected error: ${err instanceof Error ? (err.stack ?? err.message) : String(err)}\n`,

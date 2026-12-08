@@ -15,7 +15,13 @@
       "@baplie-kit/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    }
+    },
+    "./refdata": {
+      "@baplie-kit/source": "./src/refdata/index.ts",
+      "types": "./dist/refdata.d.ts",
+      "import": "./dist/refdata.js"
+    },
+    "./package.json": "./package.json"
   },
   "scripts": {
     "build": "tsdown",

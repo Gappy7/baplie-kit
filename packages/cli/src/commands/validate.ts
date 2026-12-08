@@ -1,3 +1,4 @@
+import type { ValidateOptions as RuleOptions } from "@baplie-kit/validate";
 import { analyze, count } from "../analyze.js";
 import { InputError } from "../errors.js";
 import { type Io, type Paint, readInput } from "../io.js";
@@ -12,6 +13,8 @@ export interface ValidateOptions {
   verbose: boolean;
   quiet: boolean;
   config: unknown;
+  /** Lookups from embedded and cached reference data; absent with --no-refdata. */
+  refdata?: RuleOptions["refdata"];
 }
 
 /** Returns the exit code: 3 unreadable input, 1 findings at/above `failOn`, else 0. */
@@ -26,7 +29,7 @@ export async function validateCommand(
   for (const file of files) {
     try {
       const input = await readInput(file, io);
-      const a = analyze(input.bytes, opts.config);
+      const a = analyze(input.bytes, opts.config, opts.refdata);
       reports.push({
         path: input.label,
         diagnostics: a.diagnostics,

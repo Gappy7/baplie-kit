@@ -18,7 +18,8 @@ sources:
   # downloaded by data/scripts/fetch-fixtures.ts into the gitignored fixtures/public/.
   - id: edifabric-baplie-sample
     url: https://github.com/EdiFabric/EDIFACT-Examples
-    license: "none declared in repo (GitHub API: no license); EdiFabric docs page carries no reuse terms"
+    license: "none declared in repo (GitHub API: no license); EdiFabric docs page
+      carries no reuse terms"
     redistribute: false
     fetch:
       - url: https://raw.githubusercontent.com/EdiFabric/EDIFACT-Examples/master/Files/EDIFACT/Bayplan.txt
@@ -28,15 +29,17 @@ sources:
     url: https://edi.jobisez.com/edi/documents/set-id.aspx?transaction=BAPLIE
     license: "none stated; site is (c) Jobisez LLC"
     redistribute: false
-    status: no-sample-found  # reachable BAPLIE pages hold only the message directory, no sample message
+    status: no-sample-found # reachable BAPLIE pages hold only the message directory, no sample message
   - id: cpoint-baplie-barges
     url: https://www.c-point.be/file/downloads/mig_baplie_barges_en.pdf
-    license: "none stated; PDF (PSA Antwerp / C-point) now redirects to a Port of Antwerp-Bruges login page"
+    license: "none stated; PDF (PSA Antwerp / C-point) now redirects to a Port of
+      Antwerp-Bruges login page"
     redistribute: false
-    status: not-fetchable  # sample (UNH+13+BAPLIE:D:95B:UN:SMDG20) not extracted; retry with a manually saved PDF
+    status: not-fetchable # sample (UNH+13+BAPLIE:D:95B:UN:SMDG20) not extracted; retry with a manually saved PDF
   - id: exceledi-tests
     url: https://github.com/ggilluk/EXCELEDI
-    license: "none declared in repo; README says samples are illustrative messages written for its tests"
+    license: "none declared in repo; README says samples are illustrative messages
+      written for its tests"
     redistribute: false
     fetch:
       - url: https://raw.githubusercontent.com/ggilluk/EXCELEDI/HEAD/test/fixtures/BAPLIE_D95B.edi
@@ -58,18 +61,56 @@ sources:
         sha256: f95ccc6a232b4c3a7b0f6c957bda32d83b77782914ff98060d445ed5124d8668
 
   # Layer B — reference data
+  # Downloaded by data/scripts/fetch-refdata.ts into the gitignored data/raw/; sha256 and retrievedAt
+  # are written back by that script when the file changes. `dataset` names the generated file.
   - id: unlocode
-    url: https://datahub.io/core/un-locode
-    license: "verify"
-    redistribute: unknown
+    dataset: unlocode
+    url: https://unlocode.unece.org/publications
+    license: "UN Terms and Conditions (https://unlocode.unece.org/terms): personal,
+      non-commercial use, no right to resell, redistribute or create derivative
+      works. The site footer says 'All UN/CEFACT standards are free to use under
+      CC By 4.0', but the terms page does not extend that to the code list, and
+      the datahub.io mirror records the licence as unclear."
+    redistribute: false
+    reason: "UNECE terms forbid redistribution and derivative works; CC BY 4.0
+      footer is not tied to the code list. Built on the user's machine by
+      'baplie-kit refdata fetch'."
+    download:
+      - url: https://unlocode.unece.org/downloads/unlocode-latest.zip # Pre-Release (Latest), CSV parts
+        path: data/raw/unlocode-latest.zip
+    sha256: 387e0d18c574bc9114b525fc0315870ba8df32533861c695666f0f05ad3cd0bb
+    retrievedAt: 2026-12-08
   - id: smdg-terminal-code-list
-    url: https://github.com/smdg-org/Terminal-Code-List
-    license: "verify"
-    redistribute: unknown
+    dataset: terminals
+    url: https://smdg.org/documents/smdg-code-lists/smdg-terminal-code-list/
+    license: "none stated: smdg.org offers the list 'for free download' and says
+      SMDG maintains it; the smdg-org/Terminal-Code-List GitHub repo has no
+      LICENSE file (GitHub API: license null); legal notice is an imprint with a
+      liability disclaimer only"
+    redistribute: false
+    reason: "free to download is not a redistribution grant; no license text found.
+      Built on the user's machine by 'baplie-kit refdata fetch'."
+    download:
+      # SMDG's own GitHub repo, same release as the xlsx on smdg.org (TCL v20261201)
+      - url: https://raw.githubusercontent.com/smdg-org/Terminal-Code-List/master/SMDG%20Terminal%20Code%20List.csv
+        path: data/raw/smdg-terminal-code-list.csv
+    sha256: dd71899fc36bee3f5db8587f17ef92482ffc5cd423a32b677ede9aa450a0bc66
+    retrievedAt: 2026-12-08
   - id: smdg-liner-code-list
-    url: https://www.smdg.org/documents/smdg-code-lists/
-    license: "verify"
-    redistribute: unknown
+    dataset: liners
+    url: https://smdg.org/documents/smdg-code-lists/smdg-liner-code-list/
+    license: "none stated: smdg.org offers the xlsx as a download (version 20261028)
+      with no terms; legal notice is an imprint with a liability disclaimer
+      only"
+    redistribute: false
+    reason: "no license text found, so no redistribution grant. Built on the user's
+      machine by 'baplie-kit refdata fetch'."
+    download:
+      # The file name carries the version; it changes with each release (update here, then data:fetch)
+      - url: https://smdg.org/wp-content/uploads/Codelists/lines/SMDG-Liner-codes-list-20261028.xlsx
+        path: data/raw/smdg-liner-code-list.xlsx
+    sha256: 464c19a571026272a9c949472a0d614e6b79298bc5d938612a6deb76ef8c87da
+    retrievedAt: 2026-12-08
   - id: smdg-code-lists
     url: https://www.smdg.org/documents/smdg-code-lists/
     license: "verify"
@@ -79,9 +120,19 @@ sources:
     license: "verify"
     redistribute: unknown
   - id: imdg-classes
+    dataset: imdg
     url: https://datahub.io/core/imo-imdg-codes
-    license: "verify"
-    redistribute: unknown
+    license: "ODC-PDDL-1.0 (Open Data Commons Public Domain Dedication and License
+      v1.0), stated on the datahub.io dataset page; sources listed there: IMO
+      and gov.uk"
+    redistribute: true
+    reason: "PDDL permits copying and redistribution; the 20 class/division rows are
+      the IMDG Code hazard classes."
+    download:
+      - url: https://datahub.io/core/imo-imdg-codes/_r/-/data/data.csv
+        path: data/raw/imdg-classes.csv
+    sha256: 793ae9e25995500dc1586a762d22639db8d59f93f369fac2f889062eb4f5f3ee
+    retrievedAt: 2026-12-08
   - id: bic-boxtech
     url: https://www.bic-code.org
     license: "verify"

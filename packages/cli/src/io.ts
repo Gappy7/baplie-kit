@@ -10,6 +10,8 @@ export interface Io {
   stdout(text: string): void;
   stderr(text: string): void;
   readStdin(): Promise<Uint8Array>;
+  /** Network access for `refdata fetch`; tests inject a fake. Defaults to the global `fetch`. */
+  fetch?: typeof fetch;
 }
 
 export const STDIN = "-";

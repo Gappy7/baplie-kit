@@ -1,5 +1,7 @@
 /// <reference types="node" />
 import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const PKG = fileURLToPath(new URL("..", import.meta.url));
@@ -32,7 +34,13 @@ export function run(
   args: string[],
   opts: { cwd?: string; stdin?: string; env?: Record<string, string> } = {},
 ): Run {
-  const env: Record<string, string | undefined> = { ...process.env, NO_COLOR: "1", ...opts.env };
+  // An empty cache: the developer's real reference data must not change what the tests see.
+  const env: Record<string, string | undefined> = {
+    ...process.env,
+    BAPLIE_KIT_CACHE_DIR: join(tmpdir(), "baplie-kit-test-no-cache"),
+    NO_COLOR: "1",
+    ...opts.env,
+  };
   delete env.FORCE_COLOR;
   if (opts.env?.FORCE_COLOR) {
     env.FORCE_COLOR = opts.env.FORCE_COLOR;

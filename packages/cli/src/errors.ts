@@ -7,3 +7,8 @@ export class UsageError extends Error {
 export class InputError extends Error {
   override readonly name = "InputError";
 }
+
+/** Exit code 4: reference data could not be downloaded or built. */
+export class RefdataError extends Error {
+  override readonly name = "RefdataError";
+}
