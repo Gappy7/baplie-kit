@@ -1,0 +1,12 @@
+{
+  "pass-vgm-present-and-empty.edi": [],
+  "pass-v2-not-applicable.edi": [],
+  "fail-vgm-missing.edi": [
+    {
+      "ruleId": "BPL-WGT-003",
+      "severity": "error",
+      "position": "0010282",
+      "equipmentId": "KITU0000015"
+    }
+  ]
+}
