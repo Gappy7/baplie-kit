@@ -51,5 +51,5 @@ describe("fixtures/mutations showcase", () => {
           ).toBe(true);
       }
     }
-  });
+  }, 120_000);
 });

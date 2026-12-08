@@ -15,6 +15,9 @@ const describeCase = (c: {
 }) =>
   `${c.mutator} ${c.version} seed ${c.seed}: missed [${c.missed}] unexpected [${c.unexpected.join("; ")}]`;
 
+// Each run builds hundreds of plans: more than vitest's 5 s default on a slow runner.
+const SLOW = 120_000;
+
 describe("mutation benchmark", () => {
   it("has a mutator for each rule family and declares what it must trigger", () => {
     const ids = new Set(MUTATORS.map((m) => m.id));
@@ -46,15 +49,19 @@ describe("mutation benchmark", () => {
   });
 
   // The CI job "Third-party samples" fetches and builds the lists; locally: pnpm data:fetch && pnpm data:build
-  it.skipIf(!repoBuildDir())("recall 100 % with the real reference lists, nothing skipped", () => {
-    const refdata = loadRefdata([repoBuildDir()]);
-    expect(provided(refdata).size).toBe(4);
-    const { cases } = runBench(SEEDS, refdata);
-    expect(
-      cases
-        .filter((c) => c.status === "ok" && (c.missed.length || c.unexpected.length))
-        .map(describeCase),
-    ).toEqual([]);
-    expect(cases.filter((c) => c.status === "skipped")).toEqual([]);
-  });
+  it.skipIf(!repoBuildDir())(
+    "recall 100 % with the real reference lists, nothing skipped",
+    () => {
+      const refdata = loadRefdata([repoBuildDir()]);
+      expect(provided(refdata).size).toBe(4);
+      const { cases } = runBench(SEEDS, refdata);
+      expect(
+        cases
+          .filter((c) => c.status === "ok" && (c.missed.length || c.unexpected.length))
+          .map(describeCase),
+      ).toEqual([]);
+      expect(cases.filter((c) => c.status === "skipped")).toEqual([]);
+    },
+    SLOW,
+  );
 });
