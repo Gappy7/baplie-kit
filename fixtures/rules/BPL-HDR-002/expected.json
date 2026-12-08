@@ -1,0 +1,22 @@
+{
+  "pass-v3-valid-imo.edi": [],
+  "pass-v2-valid-imo.edi": [],
+  "fail-v3-bad-check-digit.edi": [
+    {
+      "ruleId": "BPL-HDR-002",
+      "severity": "error"
+    }
+  ],
+  "fail-v2-bad-check-digit.edi": [
+    {
+      "ruleId": "BPL-HDR-002",
+      "severity": "error"
+    }
+  ],
+  "fail-v3-six-digits.edi": [
+    {
+      "ruleId": "BPL-HDR-002",
+      "severity": "error"
+    }
+  ]
+}
