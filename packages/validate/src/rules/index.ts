@@ -4,6 +4,7 @@ import { rule as bpleqd002 } from "./eqd/BPL-EQD-002.js";
 import { rule as bpleqd003 } from "./eqd/BPL-EQD-003.js";
 import { rule as bpleqd004 } from "./eqd/BPL-EQD-004.js";
 import { rule as bpleqd005 } from "./eqd/BPL-EQD-005.js";
+import { rule as bpleqd006 } from "./eqd/BPL-EQD-006.js";
 import { rule as bplpos002 } from "./pos/BPL-POS-002.js";
 import { rule as bplpos003 } from "./pos/BPL-POS-003.js";
 import { rule as bplpos004 } from "./pos/BPL-POS-004.js";
@@ -20,6 +21,7 @@ export const RULES: readonly AnyRule[] = [
   bpleqd003,
   bpleqd004,
   bpleqd005,
+  bpleqd006,
   bplpos002,
   bplpos003,
   bplpos004,

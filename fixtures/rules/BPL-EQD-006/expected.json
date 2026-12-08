@@ -1,0 +1,20 @@
+{
+  "pass-v3-full-empty-and-breakbulk.edi": [],
+  "pass-v2-full-empty-and-breakbulk.edi": [],
+  "fail-v3-indicator-missing.edi": [
+    {
+      "ruleId": "BPL-EQD-006",
+      "severity": "warning",
+      "position": "0010282",
+      "equipmentId": "KITU0000015"
+    }
+  ],
+  "fail-v2-indicator-missing.edi": [
+    {
+      "ruleId": "BPL-EQD-006",
+      "severity": "warning",
+      "position": "0030282",
+      "equipmentId": "KITU0000015"
+    }
+  ]
+}
