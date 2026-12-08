@@ -115,6 +115,11 @@ describe("exit codes", () => {
     [["validate", "clean.edi", "--format", "xml"], "--format must be text, json, sarif"],
     [["validate", "clean.edi", "--fail-on", "x"], "--fail-on must be error, warning, never"],
     [["validate", "clean.edi", "--preset", "lax"], 'unknown preset "lax"'],
+    [["inspect", "clean.edi", "--preset", "strict"], "--preset is not valid for inspect"],
+    [["inspect", "clean.edi", "error.edi"], "expected exactly one file"],
+    [["summary", "clean.edi", "--by", "colour"], 'unknown --by value "colour"'],
+    [["export", "clean.edi", "--fields", "nope"], 'unknown --fields value "nope"'],
+    [["export", "clean.edi", "--format", "text"], "--format must be json, csv"],
     [["diff", "a.edi", "b.edi"], "diff is not available yet"],
   ])("2 for usage error: %j", (args, message) => {
     const r = run(args as string[]);
@@ -130,8 +135,9 @@ describe("stdin", () => {
     expect(r.code).toBe(1);
     expect(r.stdout.split("\n")[0]).toBe("<stdin>");
   });
-  it("stdin only once", () => {
+  it("inspect - reads stdin; stdin only once", () => {
     const text = readFileSync(join(FIXTURES, "clean.edi"), "utf8");
+    expect(run(["inspect", "-"], { stdin: text }).stdout).toContain("File         <stdin>");
     expect(run(["validate", "-", "-"], { stdin: text }).code).toBe(2);
   });
 });
@@ -183,5 +189,33 @@ describe("colors", () => {
       run(["validate", "error.edi", "--no-color"], { env: { FORCE_COLOR: "1" } }).stdout,
     ).not.toContain("\u001b[");
     expect(run(["validate", "error.edi", "--color"]).stdout).not.toContain("\u001b[");
+  });
+});
+
+describe("inspect, summary, export", () => {
+  it("inspect", async () => {
+    await expect(run(["inspect", "clean.edi"]).stdout).toMatchFileSnapshot(snap("inspect-clean"));
+    await expect(run(["inspect", "broken.edi", "--format", "json"]).stdout).toMatchFileSnapshot(
+      snap("inspect-broken-json"),
+    );
+  });
+  it("summary", async () => {
+    await expect(run(["summary", "clean.edi", "--by", "pod,type,deck"]).stdout).toMatchFileSnapshot(
+      snap("summary-text"),
+    );
+    await expect(
+      run(["summary", "clean.edi", "--by", "operator,status,bay", "--format", "json"]).stdout,
+    ).toMatchFileSnapshot(snap("summary-json"));
+    expect(run(["summary", "clean.edi"]).stdout.split("\n")[0]).toMatch(
+      /^pod\s+type\s+units\s+teu$/,
+    );
+  });
+  it("export", async () => {
+    await expect(run(["export", "clean.edi", "--format", "csv"]).stdout).toMatchFileSnapshot(
+      snap("export-csv"),
+    );
+    await expect(
+      run(["export", "clean.edi", "--fields", "id,pod,vgmKg,reefer"]).stdout,
+    ).toMatchFileSnapshot(snap("export-json"));
   });
 });

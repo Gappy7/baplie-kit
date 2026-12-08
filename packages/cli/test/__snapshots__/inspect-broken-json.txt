@@ -1,0 +1,48 @@
+{
+  "path": "broken.edi",
+  "version": "3.1",
+  "family": "v3",
+  "directory": "D13B",
+  "scope": "unknown",
+  "stage": "unknown",
+  "sender": "A",
+  "recipient": "B",
+  "prepared": "2612080930",
+  "vessel": {
+    "name": null,
+    "imo": null,
+    "callSign": null,
+    "operator": null
+  },
+  "voyage": null,
+  "portOfDeparture": null,
+  "nextPortOfCall": null,
+  "locations": {
+    "total": 0,
+    "occupied": 0,
+    "empty": 0,
+    "blocked": 0
+  },
+  "bays": 0,
+  "units": {
+    "total": 0,
+    "teu": 0,
+    "full": 0,
+    "empty": 0,
+    "reefer": 0,
+    "dangerousGoods": 0,
+    "outOfGauge": 0,
+    "unidentified": 0
+  },
+  "parse": {
+    "error": 8,
+    "warning": 0,
+    "info": 0,
+    "byRule": {
+      "BPL-SYN-004": 1,
+      "BPL-SYN-005": 6,
+      "BPL-SYN-003": 1
+    },
+    "unmapped": 0
+  }
+}

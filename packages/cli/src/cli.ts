@@ -1,24 +1,33 @@
 import { parseArgs } from "node:util";
+import { exportCommand } from "./commands/export.js";
+import { inspectCommand } from "./commands/inspect.js";
+import { BY, FIELDS } from "./commands/rows.js";
+import { parseKeys, summaryCommand } from "./commands/summary.js";
 import { type FailOn, validateCommand } from "./commands/validate.js";
 import { InputError, UsageError } from "./errors.js";
 import { colorEnabled, type Io, paint } from "./io.js";
 import { loadSettings } from "./settings.js";
 import { VERSION } from "./version.js";
 
-const HELP = `baplie-kit ${VERSION}: validate BAPLIE stowage plans
+const HELP = `baplie-kit ${VERSION}: validate and inspect BAPLIE stowage plans
 
 Usage: baplie-kit <command> [options]
 
 Commands
   validate <file...>   Parser and rule diagnostics ("-" reads stdin)
+  inspect <file>       Header, counts and anomalies
+  summary <file>       Unit counts grouped by --by pod,pol,type,operator,status,bay,deck
+  export <file>        One row per unit, --format json|csv [--fields id,pod,...]
 
 Options
-  --format <fmt>       text (default) | json | sarif
+  --format <fmt>       validate: text|json|sarif · inspect, summary: text|json · export: json|csv
   --config <path>      Config file (default: nearest .bapliekitrc.json from the current directory)
   --preset <name>      recommended (default) | strict
   --fail-on <level>    error (default) | warning | never
   --verbose            Also show infos (text)
   --quiet              Only errors (text)
+  --by <keys>          summary grouping keys, comma separated
+  --fields <names>     export columns, comma separated (${Object.keys(FIELDS).join(",")})
   --color, --no-color  Force or disable ANSI colors (NO_COLOR and non-TTY are honored)
   -V, --version        Print the version
   -h, --help           Print this help
@@ -35,6 +44,8 @@ const OPTIONS = {
   "fail-on": { type: "string" },
   verbose: { type: "boolean" },
   quiet: { type: "boolean" },
+  by: { type: "string" },
+  fields: { type: "string" },
   color: { type: "boolean" },
   "no-color": { type: "boolean" },
 } as const;
@@ -46,6 +57,9 @@ const COMMANDS: Record<string, { options: string[]; formats: string[]; many: boo
     formats: ["text", "json", "sarif"],
     many: true,
   },
+  inspect: { options: ["format"], formats: ["text", "json"], many: false },
+  summary: { options: ["format", "by"], formats: ["text", "json"], many: false },
+  export: { options: ["format", "fields"], formats: ["json", "csv"], many: false },
 };
 
 function oneOf<T extends string>(
@@ -94,6 +108,7 @@ async function run(argv: readonly string[], io: Io): Promise<number> {
 
   const c = paint(colorEnabled(io, { color: values.color, noColor: values["no-color"] }));
   const format = oneOf(values.format, spec.formats, "--format", spec.formats[0] as string);
+  const file = files[0] as string;
 
   switch (command) {
     case "validate": {
@@ -117,8 +132,24 @@ async function run(argv: readonly string[], io: Io): Promise<number> {
         c,
       );
     }
+    case "inspect":
+      return inspectCommand(file, { format: format as "text" }, io, c);
+    case "summary":
+      return summaryCommand(
+        file,
+        { by: parseKeys(values.by ?? "pod,type", BY, "--by"), format: format as "text" },
+        io,
+        c,
+      );
     default:
-      throw new UsageError(`unknown command "${command}"`);
+      return exportCommand(
+        file,
+        {
+          format: format as "json",
+          ...(values.fields !== undefined ? { fields: values.fields } : {}),
+        },
+        io,
+      );
   }
 }
 

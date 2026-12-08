@@ -1,0 +1,28 @@
+{
+  "path": "clean.edi",
+  "by": [
+    "operator",
+    "status",
+    "bay"
+  ],
+  "rows": [
+    {
+      "operator": "CMA",
+      "status": "empty",
+      "bay": "003",
+      "units": 1,
+      "teu": 1
+    },
+    {
+      "operator": "CMA",
+      "status": "full",
+      "bay": "001",
+      "units": 1,
+      "teu": 1
+    }
+  ],
+  "total": {
+    "units": 2,
+    "teu": 2
+  }
+}
