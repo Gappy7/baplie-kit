@@ -21,5 +21,6 @@
 | [BPL-WGT-003](BPL-WGT-003.md) | VGM missing on full export container | error | v3 |
 | [BPL-WGT-004](BPL-WGT-004.md) | VGM deviates from declared gross weight | warning | v2, v3 |
 | [BPL-WGT-005](BPL-WGT-005.md) | Weight inconsistent with full/empty indicator | warning | v2, v3 |
+| [BPL-WGT-006](BPL-WGT-006.md) | Heavy unit stowed over a much lighter one | info | v2, v3 |
 
 Engine diagnostics (not configurable): `BPL-VAL-001` (info) a rule was skipped because a requirement such as reference data was not provided; `BPL-VAL-002` (error) a rule threw while running.
