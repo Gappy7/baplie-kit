@@ -1,0 +1,27 @@
+{
+  "name": "@baplie-kit/validate",
+  "version": "0.0.0",
+  "description": "BAPLIE validation rules engine",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@baplie-kit/core": "workspace:*"
+  }
+}
