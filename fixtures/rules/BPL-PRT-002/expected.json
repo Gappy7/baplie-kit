@@ -1,0 +1,30 @@
+{
+  "pass-v3-known-ports.edi": [],
+  "pass-v2-known-ports.edi": [],
+  "pass-v2-census-code-not-checked.edi": [],
+  "pass-v3-inland-place-by-default.edi": [],
+  "fail-v3-unknown-loading-port.edi": [
+    {
+      "ruleId": "BPL-PRT-002",
+      "severity": "error",
+      "position": "0010282",
+      "equipmentId": "KITU0000015"
+    }
+  ],
+  "fail-v3-unknown-discharge-port.edi": [
+    {
+      "ruleId": "BPL-PRT-002",
+      "severity": "error",
+      "position": "0010282",
+      "equipmentId": "KITU0000015"
+    }
+  ],
+  "fail-v2-unknown-discharge-port.edi": [
+    {
+      "ruleId": "BPL-PRT-002",
+      "severity": "error",
+      "position": "0010282",
+      "equipmentId": "KITU0000015"
+    }
+  ]
+}

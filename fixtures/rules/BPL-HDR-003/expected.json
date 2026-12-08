@@ -1,0 +1,23 @@
+{
+  "pass-v3-known-ports.edi": [],
+  "pass-v2-known-ports.edi": [],
+  "pass-v2-census-code-not-checked.edi": [],
+  "fail-v3-unknown-departure.edi": [
+    {
+      "ruleId": "BPL-HDR-003",
+      "severity": "error"
+    }
+  ],
+  "fail-v3-unknown-next-port.edi": [
+    {
+      "ruleId": "BPL-HDR-003",
+      "severity": "error"
+    }
+  ],
+  "fail-v2-unknown-next-port.edi": [
+    {
+      "ruleId": "BPL-HDR-003",
+      "severity": "error"
+    }
+  ]
+}

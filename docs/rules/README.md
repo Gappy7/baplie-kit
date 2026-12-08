@@ -12,6 +12,12 @@
 | [BPL-EQD-004](BPL-EQD-004.md) | Size-type code malformed | warning | v2, v3 |
 | [BPL-EQD-005](BPL-EQD-005.md) | Reefer data on a non-reefer size-type | warning | v2, v3 |
 | [BPL-EQD-006](BPL-EQD-006.md) | Full/empty indicator missing | warning | v2, v3 |
+| [BPL-EQD-007](BPL-EQD-007.md) | Operator code not in the SMDG Liner Code List | warning | v3 |
+| [BPL-HDR-001](BPL-HDR-001.md) | Vessel identification missing | warning | v2, v3 |
+| [BPL-HDR-002](BPL-HDR-002.md) | IMO number check digit invalid | error | v2, v3 |
+| [BPL-HDR-003](BPL-HDR-003.md) | Port of departure or next port not a valid UN/LOCODE | error | v2, v3 |
+| [BPL-HDR-004](BPL-HDR-004.md) | Terminal code not in the SMDG Terminal Code List for that port | warning | v2, v3 |
+| [BPL-HDR-005](BPL-HDR-005.md) | Dates impossible or in a format the MIG does not allow | warning | v2, v3 |
 | [BPL-POS-002](BPL-POS-002.md) | Two equipment in the same cell | error | v2, v3 |
 | [BPL-POS-003](BPL-POS-003.md) | Bay parity does not match unit length | warning | v2, v3 |
 | [BPL-POS-004](BPL-POS-004.md) | 40' position overlaps an occupied 20' position | warning | v2, v3 |
@@ -19,6 +25,9 @@
 | [BPL-POS-006](BPL-POS-006.md) | Floating unit: nothing listed below it in the stack | warning | v2, v3 |
 | [BPL-POS-007](BPL-POS-007.md) | Same equipment id at two positions | error | v2, v3 |
 | [BPL-POS-008](BPL-POS-008.md) | Blocked location is occupied | warning | v3 |
+| [BPL-PRT-001](BPL-PRT-001.md) | Port of loading or discharge missing | warning | v2, v3 |
+| [BPL-PRT-002](BPL-PRT-002.md) | Port of loading or discharge not a valid UN/LOCODE | error | v2, v3 |
+| [BPL-PRT-003](BPL-PRT-003.md) | Port of discharge equals the current port | warning | v2, v3 |
 | [BPL-RFR-001](BPL-RFR-001.md) | Set temperature missing on active reefer | warning | v3 |
 | [BPL-RFR-002](BPL-RFR-002.md) | Reefer temperature outside plausible range | warning | v2, v3 |
 | [BPL-RFR-003](BPL-RFR-003.md) | Fahrenheit value that looks like Celsius | warning | v2, v3 |

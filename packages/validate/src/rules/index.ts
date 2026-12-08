@@ -8,6 +8,12 @@ import { rule as bpleqd003 } from "./eqd/BPL-EQD-003.js";
 import { rule as bpleqd004 } from "./eqd/BPL-EQD-004.js";
 import { rule as bpleqd005 } from "./eqd/BPL-EQD-005.js";
 import { rule as bpleqd006 } from "./eqd/BPL-EQD-006.js";
+import { rule as bpleqd007 } from "./eqd/BPL-EQD-007.js";
+import { rule as bplhdr001 } from "./hdr/BPL-HDR-001.js";
+import { rule as bplhdr002 } from "./hdr/BPL-HDR-002.js";
+import { rule as bplhdr003 } from "./hdr/BPL-HDR-003.js";
+import { rule as bplhdr004 } from "./hdr/BPL-HDR-004.js";
+import { rule as bplhdr005 } from "./hdr/BPL-HDR-005.js";
 import { rule as bplpos002 } from "./pos/BPL-POS-002.js";
 import { rule as bplpos003 } from "./pos/BPL-POS-003.js";
 import { rule as bplpos004 } from "./pos/BPL-POS-004.js";
@@ -15,6 +21,9 @@ import { rule as bplpos005 } from "./pos/BPL-POS-005.js";
 import { rule as bplpos006 } from "./pos/BPL-POS-006.js";
 import { rule as bplpos007 } from "./pos/BPL-POS-007.js";
 import { rule as bplpos008 } from "./pos/BPL-POS-008.js";
+import { rule as bplprt001 } from "./prt/BPL-PRT-001.js";
+import { rule as bplprt002 } from "./prt/BPL-PRT-002.js";
+import { rule as bplprt003 } from "./prt/BPL-PRT-003.js";
 import { rule as bplrfr001 } from "./rfr/BPL-RFR-001.js";
 import { rule as bplrfr002 } from "./rfr/BPL-RFR-002.js";
 import { rule as bplrfr003 } from "./rfr/BPL-RFR-003.js";
@@ -36,6 +45,12 @@ export const RULES: readonly AnyRule[] = [
   bpleqd004,
   bpleqd005,
   bpleqd006,
+  bpleqd007,
+  bplhdr001,
+  bplhdr002,
+  bplhdr003,
+  bplhdr004,
+  bplhdr005,
   bplpos002,
   bplpos003,
   bplpos004,
@@ -43,6 +58,9 @@ export const RULES: readonly AnyRule[] = [
   bplpos006,
   bplpos007,
   bplpos008,
+  bplprt001,
+  bplprt002,
+  bplprt003,
   bplrfr001,
   bplrfr002,
   bplrfr003,

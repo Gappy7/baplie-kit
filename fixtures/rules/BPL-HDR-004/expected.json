@@ -1,0 +1,29 @@
+{
+  "pass-v3-listed-terminals.edi": [],
+  "pass-v2-listed-terminal.edi": [],
+  "pass-v3-no-terminal.edi": [],
+  "fail-v3-unlisted-departure-terminal.edi": [
+    {
+      "ruleId": "BPL-HDR-004",
+      "severity": "warning"
+    }
+  ],
+  "fail-v3-terminal-of-other-port.edi": [
+    {
+      "ruleId": "BPL-HDR-004",
+      "severity": "warning"
+    }
+  ],
+  "fail-v3-unlisted-wz-operator.edi": [
+    {
+      "ruleId": "BPL-HDR-004",
+      "severity": "warning"
+    }
+  ],
+  "fail-v2-unlisted-terminal.edi": [
+    {
+      "ruleId": "BPL-HDR-004",
+      "severity": "warning"
+    }
+  ]
+}

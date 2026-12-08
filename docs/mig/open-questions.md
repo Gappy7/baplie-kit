@@ -30,6 +30,7 @@ Suggested resolution routes: SMDG secretariat (`secretariat@smdg.org`), the SMDG
 | Q-BGM-3 | pos 00020 | 1225 (message function) is O with no codes given; §5.1.2 uses `9`. Allowed values? | |
 | Q-TDT-1 | pos 00130, §5.8–5.12 | `TDT` examples have one `+` too few before C222 (`…HLC:LINES:306+++9501344::11:NAME` puts the IMO number in 7130). Also C222.1131 is **R** with value `IMO`/`CALLSIGN` but examples leave it empty (`9501344::11:…`). On-carriage example `TDT+30+VOY123+1++CMA:…+++9315886::11:…` has the same gap. | 4.4 element order: …C040, 8101, C401, 7130, C222. |
 | Q-DTM-1 | pos 00030/00060/00180/00400 | Format `303` (`CCYYMMDDHHMMZZZ`): is `ZZZ` a literal timezone abbreviation (`UTC`, `CEST` as in the VGM list) or a code? 205 uses `ZHHMM`. 4.4 recommends **UTC** for message date/time (00030) but **local** for port times (00180); time zone of 203 values is otherwise unspecified. | `201606211600UTC:303` (VGM FTX), `201605220830CEST` (VGM list). |
+| Q-DTM-2 | pos 00180, 2.2.1 p. 10 | Port times (ETA, ETD, ATD, ATA) are local to their port, but the two ports of a message may lie in different time zones and 102/203 carry no zone. `BPL-HDR-005` compares ATA with ATD (same port) strictly and the ETA at the next port with ETD/ATD with a configurable tolerance (default 24 h); values with and without a zone are not compared. | Needs the port time zones (not in the MIG) to compare exactly. |
 
 ## Locations and positions
 
@@ -42,6 +43,9 @@ Suggested resolution routes: SMDG secretariat (`secretariat@smdg.org`), the SMDG
 | Q-LOC-5 | pos 00210 | RoRo form `DDBBBRRTT` with `STOLOC`/87 is only sketched; how do deck numbers relate to `Position.deck`? Out of scope for container-vessel v0.1 but must not crash the parser. | |
 | Q-LOC-6 | §5.3, pos 00200 | A full BAPLIE lists every occupied and blocked location, but "a location not listed is not thereby free" (stowage instructions decide). May a receiver infer an empty slot from an unlisted one? `BPL-POS-006` (floating unit) only compares listed locations, skips partial messages and never flags the lowest listed unit of a stack, so raised tank tops and unlisted lower tiers cannot cause a report. | §5.3 location semantics. |
 | Q-LOC-7 | §5.3.1, README §8.1 | The MIG states that on-deck tiers start at 82 (or 72) and rise by 2, but not that every tier number is even. README §8.1 says even. `BPL-POS-005` follows the README and defaults to warning. | §5.3.1. |
+| Q-LOC-8 | pos 00330-00340, README §11.6 | README: missing POL/POD is an error. v2 states "at least POL and POD" (p. 22), but v3 makes SG8 conditional and never says that `LOC+9`/`LOC+11` are required. `BPL-PRT-001` is a warning. | pos 00330 is `C / O`. |
+| Q-LOC-9 | pos 00340, README §11.6 | README asks that POL/POD be UN/LOCODE function 1 (sea port). The MIG calls `LOC+9` and `LOC+11` a "place of loading/discharge" and `LOC+83` a place of delivery; an inland rail or river terminal is a legitimate place. `BPL-PRT-002` reports unknown codes by default and the function-1 test only with `requirePortFunction`. | pos 00340 text. |
+| Q-PRT-1 | pos 00170, 2.2.1 p. 9 | `LOC+5` is the "place of departure" (v2: "sender's port"), so the message is taken to describe the vessel as it leaves. Whether a stage-draft message (`BGM` 29) sent before the call completes shows the state before or after discharge is not stated. `BPL-PRT-003` takes `LOC+5` as the current port in v2 and v3 and reports a unit whose `LOC+11` is that port; it is a warning. | pos 00170 text. |
 
 ## Blocked locations
 
@@ -149,11 +153,13 @@ Source: SMDG User Manual "BAPLIE" 2.2.1 (06/2016), condensed in [`baplie-2.2.1.m
 | Q-V2-LOC-1 | p. 23 | Ports: examples #1–#3 encode the same route three ways. In #2, `LOC+11` = transshipment port (first POD) and `83` = final; in #1/#3, `11` = final POD. `ports.discharge` therefore cannot tell "port where the vessel unloads it" from "final POD". SMDG recommends #1. | |
 | Q-V2-LOC-2 | p. 22–23 | Terminal in C519 with 1131 `TER` and agency 306, "defined in D.02B and later" while the message is D.95B. Remark 1 says C519 is "only relevant if no UN-locodes are used", contradicting remark 4 (terminal code in C519 beside a UN/LOCODE). §5.2 examples send `LOC+11+CAVAN+VTM` (no `:TER:306`). | |
 | Q-V2-LOC-3 | p. 13 vs pp. 44–45 | `LOC+147` C517.3055 is R, but §5.2 examples send `LOC+147+0020082` without `::5`. | |
+| Q-V2-LOC-4 | p. 9, p. 22 | C517 3055 allows `6` (UN/ECE), `112` (US Census Schedule D/K) and `ZZZ` (agreed), but the model keeps only the code. `BPL-HDR-003` and `BPL-PRT-002` therefore never report a v2 port that is not shaped like a UN/LOCODE (`[A-Z]{2}[A-Z2-9]{3}`); a Schedule D code is four digits. | Needs the agency kept in `PortRef` to do better. |
 | Q-V2-EQD-1 | p. 26, p. 35 vs pp. 36–41 | Break-bulk reference: §5.1 prose `BB` + POL + 5 digits (`BBDEHAM00001`); `EQD` remark and every example `DEHAM00001`. Examples also reuse `DEHAM00004` for two different pieces (1c, 1e) and give `MEA` 10500 kg for a "105 tons" piece (1d). | Authored fixtures avoid break-bulk. |
 | Q-V2-EQD-2 | p. 25 vs pp. 27, 38–41 | Ids must be "one continuous string" but examples use `ECTU 4235876`, `ABCD 3223899` (space). Example ids mostly fail the ISO 6346 check digit (`ABCU1234567`, `DEFU1234567`, `SCXU2387653`, `ECTU4246733`); `HALO…` is not a U-category id. Size codes `4361`, `4960` are pre-1995 ISO codes. | Checked with the throwaway M1c script. |
 | Q-V2-EQD-3 | p. 25 | No way to declare an id as non-ISO (no C237.1131). The validator can only report "invalid ISO" vs v3's "declared non-ISO". | README §8.2. |
 | Q-V2-EQD-4 | p. 26 | EQD remark 3 refers to "chapter 3, paragraph 3.1 Break-bulk cargo" (it is ch. 5.1). §5.1 says break-bulk "is to be identified as B/B in segment FTX" but examples only use `FTX+AAA+++1 PIECE MACHINERY`; `EQD+BB` is the only machine marker. | |
 | Q-V2-NAD-1 | p. 28 | grp3 `NAD` allows only `CA` (carrier of the cargo). Samples send `NAD+CF`. Is v2 `CA` the same party as v3 `CF` (container operator)? Mapping keeps the qualifier. | EXCELEDI D95B. |
+| Q-V2-NAD-2 | p. 28 | v2 `NAD+CA` code lists are 1131 `172` with agency 20 (BIC), 166 (SCAC) or ZZZ (agreed); none is the SMDG Liner Code List of v3 (`LINES`, 306). `BPL-EQD-007` is v3 only and checks only codes sent with `LINES` or agency 306. | p. 28. |
 
 ## Weights, reefer, dimensions, DG, free text
 

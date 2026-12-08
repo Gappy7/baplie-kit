@@ -1,0 +1,21 @@
+{
+  "pass-v3-later-discharge-port.edi": [],
+  "pass-v2-later-discharge-port.edi": [],
+  "pass-v3-current-port-unknown.edi": [],
+  "fail-v3-discharge-at-current-port.edi": [
+    {
+      "ruleId": "BPL-PRT-003",
+      "severity": "warning",
+      "position": "0010282",
+      "equipmentId": "KITU0000015"
+    }
+  ],
+  "fail-v2-discharge-at-current-port.edi": [
+    {
+      "ruleId": "BPL-PRT-003",
+      "severity": "warning",
+      "position": "0010282",
+      "equipmentId": "KITU0000015"
+    }
+  ]
+}

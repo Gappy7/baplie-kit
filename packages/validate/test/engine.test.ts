@@ -88,8 +88,21 @@ describe("validate", () => {
       ["BPL-VAL-001", "info", "Requirement not provided: vessel (skipped: BPL-TST-002)"],
     ]);
     expect(r.summary.rulesRun).toEqual([]);
-    const ok = validate(plan, { rules: [a], refdata: { unlocode: new Set() } });
+    const ok = validate(plan, { rules: [a], refdata: { lookupUnlocode: () => undefined } });
     expect(ok.summary.rulesRun).toEqual(["BPL-TST-001"]);
+  });
+  it("maps each refdata requirement to its own lookup", () => {
+    const rules = [
+      stub({ id: "BPL-TST-001", requires: ["refdata:unlocode"] }),
+      stub({ id: "BPL-TST-002", requires: ["refdata:terminals"] }),
+      stub({ id: "BPL-TST-003", requires: ["refdata:liners"] }),
+    ];
+    const r = validate(plan, { rules, refdata: { lookupLiner: () => ({}) } });
+    expect(r.summary.rulesRun).toEqual(["BPL-TST-003"]);
+    expect(r.diagnostics.map((d) => d.message)).toEqual([
+      "Requirement not provided: refdata:terminals (skipped: BPL-TST-002)",
+      "Requirement not provided: refdata:unlocode (skipped: BPL-TST-001)",
+    ]);
   });
   it("turns a throwing rule into BPL-VAL-002", () => {
     const r = validate(plan, {
@@ -110,7 +123,7 @@ describe("validate", () => {
     expect(validate(plan)).toEqual(first);
     const idx = first.diagnostics.map((d) => d.location?.source?.segmentIndex ?? -1);
     expect(idx).toEqual([...idx].sort((x, y) => x - y));
-    const [d] = first.diagnostics;
+    const d = first.diagnostics.find((x) => !x.ruleId.startsWith("BPL-VAL-"));
     expect(d?.migRef).toBeDefined();
     expect(d?.explanation).toBeDefined();
   });

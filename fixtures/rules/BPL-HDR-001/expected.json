@@ -1,0 +1,17 @@
+{
+  "pass-v3-vessel-identified.edi": [],
+  "pass-v2-vessel-identified.edi": [],
+  "pass-v3-name-only.edi": [],
+  "fail-v3-vessel-missing.edi": [
+    {
+      "ruleId": "BPL-HDR-001",
+      "severity": "warning"
+    }
+  ],
+  "fail-v2-vessel-missing.edi": [
+    {
+      "ruleId": "BPL-HDR-001",
+      "severity": "warning"
+    }
+  ]
+}

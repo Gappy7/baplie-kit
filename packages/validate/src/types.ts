@@ -8,8 +8,31 @@ import type {
 
 export type Family = "v2" | "v3";
 
+/** Reference data lookups, injected by the caller (the real datasets arrive with M4). */
+export interface RefData {
+  /** `undefined` = unknown code. `code` is a 5-character UN/LOCODE, upper case. */
+  lookupUnlocode(code: string): UnlocodeEntry | undefined;
+  /** SMDG Terminal Code List: `undefined` = the terminal is not listed for that UN/LOCODE. */
+  lookupTerminal(unlocode: string, code: string): { name?: string } | undefined;
+  /** SMDG Liner Code List: `undefined` = unknown liner code. */
+  lookupLiner(code: string): { name?: string } | undefined;
+}
+
+export interface UnlocodeEntry {
+  name?: string;
+  /** UN/LOCODE function field, e.g. `1-3-----`; `1` in the first position = sea port. */
+  functions?: string;
+}
+
+/** Requirement name → the `RefData` lookup that provides it. */
+export const REFDATA_REQUIREMENTS = {
+  "refdata:unlocode": "lookupUnlocode",
+  "refdata:terminals": "lookupTerminal",
+  "refdata:liners": "lookupLiner",
+} as const satisfies Record<string, keyof RefData>;
+
 /** What a rule needs besides the plan; a rule is skipped when one is not provided. */
-export type Requirement = `refdata:${string}` | "vessel" | "rotation";
+export type Requirement = keyof typeof REFDATA_REQUIREMENTS | "vessel" | "rotation";
 
 export type RuleOptions = Record<string, string | number | boolean>;
 
@@ -71,8 +94,8 @@ export interface ValidationIndex {
 export interface ValidationContext {
   plan: StowagePlan;
   family: Family | "unknown";
-  /** Reference data by name, e.g. `unlocode`; empty until M4. */
-  refdata: Readonly<Record<string, unknown>>;
+  /** Injected lookups; a rule that `requires` one can rely on it being present. */
+  refdata: Readonly<Partial<RefData>>;
   vessel?: unknown;
   rotation?: readonly string[];
   /** Built lazily on first access, then shared by all rules. */
@@ -82,7 +105,8 @@ export interface ValidationContext {
 export interface ValidateOptions {
   /** Parsed `.bapliekitrc.json`; see `resolveConfig`. */
   config?: unknown;
-  refdata?: Record<string, unknown>;
+  /** Reference data lookups; a rule that requires a missing one is skipped (BPL-VAL-001). */
+  refdata?: Partial<RefData>;
   vessel?: unknown;
   rotation?: readonly string[];
   /** Replaces the built-in registry (tests, custom rule sets). */

@@ -2,19 +2,20 @@ import type { Diagnostic } from "@baplie-kit/core";
 import { type ResolvedRuleConfig, resolveConfig } from "./config.js";
 import { createContext } from "./context.js";
 import { RULES } from "./rules/index.js";
-import type {
-  AnyRule,
-  Requirement,
-  ValidateOptions,
-  ValidationContext,
-  ValidationResult,
-  ValidationSummary,
+import {
+  type AnyRule,
+  REFDATA_REQUIREMENTS,
+  type Requirement,
+  type ValidateOptions,
+  type ValidationContext,
+  type ValidationResult,
+  type ValidationSummary,
 } from "./types.js";
 
 function provided(req: Requirement, ctx: ValidationContext): boolean {
   if (req === "vessel") return ctx.vessel !== undefined;
   if (req === "rotation") return (ctx.rotation?.length ?? 0) > 0;
-  return ctx.refdata[req.slice("refdata:".length)] !== undefined;
+  return typeof ctx.refdata[REFDATA_REQUIREMENTS[req]] === "function";
 }
 
 const cmp = (a: string | undefined, b: string | undefined) => {
