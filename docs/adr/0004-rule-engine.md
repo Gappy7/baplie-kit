@@ -58,6 +58,7 @@ interface ValidationContext {
   vessel?: unknown; rotation?: string[]; // reserved for VSL-*/PRT-004
   index: {
     byPosition: ReadonlyMap<string, StowageLocation>;          // key iso9711 (else raw)
+    units: readonly UnitRef[];                                   // { location, equipment }, plan order
     byEquipmentId: ReadonlyMap<string, EquipmentRef[]>;          // { location, equipment }
     byStack: ReadonlyMap<string, readonly StowageLocation[]>;    // key "BBB:RR", tier ascending
     overlap: ReadonlyMap<string, { forty?: StowageLocation; twenties: StowageLocation[] }>;
@@ -125,6 +126,24 @@ no `pass` or no `fail` file. Synthetic data only (CLAUDE.md).
   shape; `non-iso`, `tbn`, `breakbulk`, `missing` are never checked (3.1.1 pos 00250).
 - **BPL-WGT-003** (v3 only): full container loaded at this port (`ports.loading` =
   `voyage.portOfDeparture`) without `vgmKg`. Option `scope: "loaded-here" | "all-full"`.
+
+### 9. M3b-1 rules (POS and EQD)
+
+Where the MIG does not support a README §11 intent the rule is adapted and its default severity
+lowered to `warning`; the reason is in the rule's `explanation` and in `docs/mig/open-questions.md`
+(Q-LOC-4, Q-LOC-6, Q-LOC-7, Q-BLK-3, Q-EQD-6, Q-EQD-7, Q-EQD-8).
+
+- **POS-003 / POS-004** rely on the odd = 20', even = 40' convention (Q-LOC-4). POS-004 reads
+  `index.overlap`; break-bulk, blocks and on-board equipment are skipped.
+- **POS-006** reports a gap only inside what the message lists (an unlisted location is not
+  thereby free, Q-LOC-6): own or neighbouring bay (`index.byStack`), same deck section, never the
+  lowest listed unit, never tiers 72-80, never partial messages.
+- **POS-007** skips break-bulk and blocks (v2 repeats the same `EQD+BB` per cell). **POS-008** is
+  v3 only (v2 has no blocked-location construct).
+- **EQD-002** is v3 only: v2 cannot declare an id non-ISO (Q-V2-EQD-3). **EQD-004** checks the
+  format only, the MIG has no size-type code list. **EQD-005** drops "reefer type without reefer
+  data": a dry or unplugged reefer legitimately has no `TMP` (2.2.1 p. 20, 3.1.1 pos 00370).
+- Shared helper `rules/locate.ts` builds `Finding.location` (position, equipment id, source).
 
 ## Consequences
 
