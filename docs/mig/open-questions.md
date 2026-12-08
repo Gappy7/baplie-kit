@@ -44,6 +44,7 @@ Suggested resolution routes: SMDG secretariat (`secretariat@smdg.org`), the SMDG
 | Q-LOC-6 | §5.3, pos 00200 | A full BAPLIE lists every occupied and blocked location, but "a location not listed is not thereby free" (stowage instructions decide). May a receiver infer an empty slot from an unlisted one? `BPL-POS-006` (floating unit) only compares listed locations, skips partial messages and never flags the lowest listed unit of a stack, so raised tank tops and unlisted lower tiers cannot cause a report. | §5.3 location semantics. |
 | Q-LOC-7 | §5.3.1, README §8.1 | The MIG states that on-deck tiers start at 82 (or 72) and rise by 2, but not that every tier number is even. README §8.1 says even. `BPL-POS-005` follows the README and defaults to warning. | §5.3.1. |
 | Q-LOC-8 | pos 00330-00340, README §11.6 | README: missing POL/POD is an error. v2 states "at least POL and POD" (p. 22), but v3 makes SG8 conditional and never says that `LOC+9`/`LOC+11` are required. `BPL-PRT-001` is a warning. | pos 00330 is `C / O`. |
+| Q-LOC-9 | pos 00340, README §11.6 | README asks that POL/POD be UN/LOCODE function 1 (sea port). The MIG calls `LOC+9` and `LOC+11` a "place of loading/discharge" and `LOC+83` a place of delivery; an inland rail or river terminal is a legitimate place. `BPL-PRT-002` reports unknown codes by default and the function-1 test only with `requirePortFunction`. | pos 00340 text. |
 
 ## Blocked locations
 

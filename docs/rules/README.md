@@ -25,6 +25,7 @@
 | [BPL-POS-007](BPL-POS-007.md) | Same equipment id at two positions | error | v2, v3 |
 | [BPL-POS-008](BPL-POS-008.md) | Blocked location is occupied | warning | v3 |
 | [BPL-PRT-001](BPL-PRT-001.md) | Port of loading or discharge missing | warning | v2, v3 |
+| [BPL-PRT-002](BPL-PRT-002.md) | Port of loading or discharge not a valid UN/LOCODE | error | v2, v3 |
 | [BPL-RFR-001](BPL-RFR-001.md) | Set temperature missing on active reefer | warning | v3 |
 | [BPL-RFR-002](BPL-RFR-002.md) | Reefer temperature outside plausible range | warning | v2, v3 |
 | [BPL-RFR-003](BPL-RFR-003.md) | Fahrenheit value that looks like Celsius | warning | v2, v3 |
