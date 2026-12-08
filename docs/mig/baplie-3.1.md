@@ -93,7 +93,7 @@ Parser-relevant structure facts:
 - A **stowage location** (SG6) is anchored by `LOC+147`; it should appear **once** per location (pos 00200). It contains 0..9 equipment groups (SG7). `CNT+8:n` states n = number of SG7 instances (0 for blocked locations). A bundle counts as **one** (§5.4.7).
 - Every `LOC` inside SG7 (pos 00340) is a **new SG8** instance; the segment sequence `LOC` → `TSR` → `TDT` belongs to the preceding `LOC`.
 - `TMP` starts a new SG9; `EQA` a new SG10; `DGS` a new SG11. Presence of SG9 means the unit is **connected to a power plug** (pos 00370).
-- The MIG tree page images (pp. 15–18) did not survive text extraction; the tree above is rebuilt from the §4.4 summary table, which has no indentation. Nesting follows the group titles and each group's own "Segment Summary". See Q-STR-1.
+- The tree above was rebuilt from the §4.4 summary table and then checked against the graphical tree on pp. 15–18 (rendered page images): nesting levels, groups and max repetitions match (Q-STR-1 resolved). The graphical tree shows directory status only (M/C), not MIG usage.
 
 ---
 
@@ -240,12 +240,12 @@ Several SG11 instances = several hazards of one unit; together they define its s
 
 | Code | 4440.1 | .2 | .3 | .4 | .5 |
 |---|---|---|---|---|---|
-| `SHP` | party name/address | responsible person | EDI signature | – | – |
+| `SHP` | party name/address | responsible person (incl. function, department) | EDI signature | verification method | verification date |
 | `DRF` | date/time (fmt 303) | party holding the documents | communication contact | document id | verification method |
 | `SM1` | date/time (fmt 303) | weighing party + contact address | responsible person | EDI signature | ISO 3166 state whose rules applied |
 | `SM2` | date/time (fmt 303) | party that calculated the mass + contact address | responsible person | EDI signature | ISO 3166 state |
 
-Source: MIG Table 1 (p. 136, a rotated image in the PDF; read visually). See Q-VGM-1.
+Source: MIG Table 1 (p. 136, a rotated image in the PDF), verified from the rendered page image. Format 303 = `CCYYMMDDHHMMZZZ` (e.g. `201606211600UTC`).
 
 ---
 

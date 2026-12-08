@@ -1,6 +1,6 @@
 # BAPLIE 3.1.1 — open questions
 
-Points the SMDG MIG v3.1.1 (2015-06-14) leaves unsettled, contradicts itself on, or that later SMDG code-list releases changed. **None is resolved here** (CLAUDE.md: MIG is the source of truth, never guess). Until answered, the parser maps the affected data to `extensions.unmapped` plus a diagnostic where the CLAUDE.md rule applies, and the authored fixtures avoid the point or state which reading they follow.
+Points the SMDG MIG v3.1.1 (2015-06-14) leaves unsettled, contradicts itself on, or that later SMDG code-list releases changed. **None is resolved here** unless marked *Resolved* (transcription checks only) (CLAUDE.md: MIG is the source of truth, never guess). Until answered, the parser maps the affected data to `extensions.unmapped` plus a diagnostic where the CLAUDE.md rule applies, and the authored fixtures avoid the point or state which reading they follow.
 
 `§` = MIG section; `pos` = §4.4 position number. "4.4" = the segment reference in §4.4; "ch.5" = §5 use cases/examples.
 
@@ -18,7 +18,7 @@ Suggested resolution routes: SMDG secretariat (`secretariat@smdg.org`), the SMDG
 
 | ID | Ref | Question | Evidence |
 |---|---|---|---|
-| Q-STR-1 | §4.4 pp. 15–18 | The graphical group tree pages carry no extractable text. Nesting in `baplie-3.1.md` §2 is rebuilt from the flat position table (pp. 13–14) and each group's own "Segment Summary". Verify against the PDF pages visually. | Needs a human check of pp. 15–18. |
+| Q-STR-1 | §4.4 pp. 15–18 | **Resolved (verified from page images, M1c).** Group tree in `baplie-3.1.md` §2 matches pp. 15–18: levels 0–4, SG1–SG12, repetitions; `CNT` is the last level-2 segment of SG6, `TDT` closes SG8. | Pages rendered with `pdftoppm -r 150`. |
 | Q-STR-2 | pos 00200 vs 00240 | "Per stowage location this group should be transmitted once only" (SG6) yet SG7 repeats up to 9. Is a second `LOC+147` for the same position (e.g. breakbulk plus support) an error or tolerated? "Should", not "shall". | pos 00200 note. |
 
 ## BGM / header
@@ -65,7 +65,7 @@ Suggested resolution routes: SMDG secretariat (`secretariat@smdg.org`), the SMDG
 |---|---|---|---|
 | Q-MEA-1 | pos 00270, §5.5 | Vertical centre of gravity: 4.4 code is **`BRJ`**; examples use **`VCG`** (`MEA+AAE+VCG+CMT:345`). | |
 | Q-MEA-2 | pos 00270, §5.7.2, §3.3.1 | CO₂: 4.4 lists **`BRL`**; §5.7.2 example uses **`ZC2`**; version history says the CO₂ code was "adjusted to directory" in 3.0.1. Which is final? Oxygen `ZO`, humidity `AAO`, air flow `AAS` units (P1/MQH) consistent. | |
-| Q-VGM-1 | §5.11, pos 00270, Table 1 | (a) `VGM` as 6313 is "introduced in directory D.15B" yet the message is D.13B: strict D.13B code validators reject it; accepted by the MIG. (b) Can `AET` and `VGM` appear together for one unit, or `T` plus `VGM`? (c) Table 1 (usage of C108 per VGM code) is only an image on p. 136 and was transcribed visually in `baplie-3.1.md` §3.8; verify. (d) VGM documentation is optional "by agreement": no way to tell from the message that the partner agreed. | |
+| Q-VGM-1 | §5.11, pos 00270, Table 1 | (a) `VGM` as 6313 is "introduced in directory D.15B" yet the message is D.13B: strict D.13B code validators reject it; accepted by the MIG. (b) Can `AET` and `VGM` appear together for one unit, or `T` plus `VGM`? (c) **Resolved (verified from page image, M1c):** Table 1 (p. 136) re-read; the `SHP` row was wrong (C108.4440.4 = verification method, .5 = verification date, had been left empty), fixed in `baplie-3.1.md` §3.8; `DRF`/`SM1`/`SM2` and the `VGM`/`AET` qualifiers were correct. (d) VGM documentation is optional "by agreement": no way to tell from the message that the partner agreed. | |
 | Q-DIM-1 | pos 00290, §5.3.2, §5.5 | Which component carries the value: 4.4 `DIM+21+MMT:::648` (height) vs §5.5 `DIM+21+MMT::648` (width position); `DIM+13+CMT+::68` (§5.3.2, plus instead of colon, value in width position); `DIM+7+CMT::15`; §5.4.5 says "code xx" for floor height (21 in 4.4); 4.4 example `DIM+20+MMT:::3220` is described as 3320 mm. | |
 | Q-DIM-2 | pos 00290 | `CMT` and `MMT` may differ per segment of one unit; no rounding/precision rule (cm integers vs mm). | |
 | Q-DIM-3 | pos 00290, §5.4.6 | Reference direction for **right/left** (7, 8) and **front/back** (5, 6): looking forward? Relation to row parity (odd = starboard in README §8.1, not in MIG). Needed to compute which neighbouring slot is lost. | |
