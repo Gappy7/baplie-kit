@@ -162,14 +162,13 @@ question id. Rule id: **`BPL-SYN-009`** (info, "known variant accepted"), distin
 | 21 | Header `RFF+AGO`, header `NAD+CA`, voyage-group `FTX` (X in ch. 4); one note each | v2 | `extensions.relatedMessages` / `parties` / `notes`; other qualifiers unmapped | Q-V2-STR-2 |
 | 22 | `RFF+BM:1` dummy (also `BN`, `ZZZ`) | v2 | ignored, no diag | Q-V2-STR-4 |
 | 23 | `NAD+CF` in grp3 (only `CA` defined) | v2 | `operator`; `CA` goes to `extensions.parties`, no diag | Q-V2-NAD-1 |
+| 24 | grp2 without `RFF` (M9 in ch. 4); one aggregated note with the cell count | v2 | nothing to map; no `BPL-SYN-005` | Q-V2-STR-4 |
 
 **v2 reference forms** (no diag, they are what the 2.2.1 manual defines): `RNG+4`, `DIM+9`,
 `MEA+VGM++KGM` (6311), `MEA+WT`, `LOC+147` with 3055 `5`/`87`/`ZZZ` (`ZZZ` = agreed non-ISO:
 `scheme: unknown`, raw kept, never normalised), `NAD+CA`. Rows 2–3 are symmetric: `DIM+13` and
 `MEA+AAE+VGM` (the v3 forms) in a v2 message are **not** accepted, they are unmapped like the v2
-forms in a v3 message. A missing `RFF` in grp2 (M9, Q-V2-STR-4 is still open) is **not**
-tolerated: `BPL-SYN-005` error per cell, so stowcheck-style samples report one per cell.
-
+forms in a v3 message.
 Example typos outside this list (`CNT+8+3`, `DIM+13+CMT+::68`, `MEA+AEE`) are **not** tolerated:
 unmapped + `BPL-SYN-007`.
 

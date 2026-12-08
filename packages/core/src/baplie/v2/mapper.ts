@@ -34,6 +34,8 @@ interface Cell {
   /** A `LOC+13` or `LOC+83` follows `LOC+11`: it may be the first, not the final, POD. */
   furtherPort: boolean;
   eqd: boolean;
+  trigger: Segment;
+  rff: boolean;
 }
 
 /**
@@ -74,6 +76,8 @@ export class V2Mapper extends MapperBase {
           rng: false,
           furtherPort: false,
           eqd: false,
+          trigger,
+          rff: false,
         };
         break;
       }
@@ -101,6 +105,7 @@ export class V2Mapper extends MapperBase {
         const c = this.cell;
         if (c) {
           this.closeReefer(c);
+          if (!c.rff) this.variant("v2-rff-missing", c.trigger);
           if (c.discharge && c.furtherPort) this.variant("v2-loc11-ambiguous", c.discharge);
           const end = this.lastIdx;
           c.group.segmentCount = end - c.group.segmentIndex + 1;
@@ -468,6 +473,7 @@ export class V2Mapper extends MapperBase {
 
   private cellRff(s: Segment, e: Equipment) {
     const [qual = "", value = ""] = el(s, 0);
+    if (this.cell) this.cell.rff = true;
     if (!Q.RFF_CELL.has(qual)) return this.reject(s, "unknown-qualifier", `RFF ${qual}`);
     if (value === "") return this.reject(s, "malformed", `RFF ${qual} without a value`);
     // The mandatory RFF carries a dummy where nothing is known (p. 24): no information, no diag.

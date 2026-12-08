@@ -72,6 +72,10 @@ export const VARIANTS = {
   "v2-header-rff": { desc: "Header RFF (marked X in chapter 4)", q: "Q-V2-STR-2" },
   "v2-header-nad": { desc: "Header NAD (marked X in chapter 4)", q: "Q-V2-STR-2" },
   "v2-grp1-ftx": { desc: "FTX in the voyage group (marked X in chapter 4)", q: "Q-V2-STR-2" },
+  "v2-rff-missing": {
+    desc: "grp2 without the mandatory RFF (the dummy RFF+BM:1 is normally sent)",
+    q: "Q-V2-STR-4",
+  },
   "v2-nad-cf": {
     desc: "NAD+CF (container operator) in an equipment group that only defines CA",
     q: "Q-V2-NAD-1",

@@ -120,7 +120,7 @@ Source: SMDG User Manual "BAPLIE" 2.2.1 (06/2016), condensed in [`baplie-2.2.1.m
 | Q-V2-STR-1 | p. 13 vs p. 48 | grp2 max repetition: ch. 4 `C99999`, ch. 7 diagram `C9999` (diagram captioned "BAPLIE 2.1"). Why-BAPLIE-3 says 2.x allows 9 999. | |
 | Q-V2-STR-2 | pp. 5–6, 12 vs p. 48 | Header `RFF`, header `NAD` and grp1 `FTX` are X ("not to be used") in ch. 4 but appear in the ch. 7 directory diagram (C1/C9/C1). Samples send `NAD+CA` and `RFF+AGO` in the header (EXCELEDI D95B). | Tolerate with info diagnostic (ADR 0002). |
 | Q-V2-STR-3 | p. 13, p. 27, p. 35 | Several grp2 with the same `LOC+147` (flats, half-heights, break-bulk, sandwich stow): no ordering rule (v3 has `RFF+SQ`). Must they be adjacent? Bundles: `EQA` form or duplicated `LOC` + `FTX` comment, both allowed; EQA order "may" give sequence by agreement. | |
-| Q-V2-STR-4 | p. 24, p. 18 | `RFF` (M9) and `MEA` (M9) are mandatory in every grp2, so dummies are sent (`RFF+BM:1`, `MEA+WT++KGM:0`). stowcheck samples omit `RFF`. Error or warning? | |
+| Q-V2-STR-4 | p. 24, p. 18 | `RFF` (M9) and `MEA` (M9) are mandatory in every grp2, so dummies are sent (`RFF+BM:1`, `MEA+WT++KGM:0`). stowcheck samples omit `RFF`. Error or warning? Parser: missing `RFF` tolerated, one `BPL-SYN-009` per message (ADR 0003 §7); missing `MEA` stays `BPL-SYN-005`. `validate` may later add a configurable rule for the missing `RFF`. |
 | Q-V2-SYN-1 | whole manual | No statement on `UNA`, release character, line breaks or character set beyond "always `UNOA`". ISO 9735 defaults assumed; `UNA` accepted (it is a syntax-level service string). | EXCELEDI sample has `UNA` + CR/LF. |
 
 ## Header

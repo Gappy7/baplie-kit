@@ -66,7 +66,8 @@ export const V2_GRAMMAR = group(
       "22",
       loc((c) => c !== "147"),
     ),
-    seg("RFF", "M", 9, "24"),
+    // M9 in chapter 4, but public samples omit it: tolerated, one BPL-SYN-009 (Q-V2-STR-4).
+    seg("RFF", "C", 9, "24"),
     group(
       "grp3",
       "C",

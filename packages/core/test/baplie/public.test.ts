@@ -177,25 +177,17 @@ describe.skipIf(!has("stowcheck-samples/broken-plan.edi"))("stowcheck broken-pla
   });
   it("reports exactly the reviewed diagnostics: the planted errors, no more", () => {
     const r = run();
-    const rff = "BPL-SYN-005 error BAPLIE 2.2.1 MIG ch. 4 p. 24"; // RFF is M9 in every cell
     expect(summary(r)).toEqual([
       "BPL-SYN-009 info Q-V2-DTM-1",
       "BPL-SYN-005 error BAPLIE 2.2.1 MIG ch. 4 p. 10", // no DTM in the voyage group
-      rff,
-      rff,
+      "BPL-SYN-009 info Q-V2-STR-4", // no RFF in any of the 11 cells
       "BPL-SYN-006 info BAPLIE 2.2.1 MIG ch. 4 p. 13 (Q-V2-STR-3)",
-      rff,
-      rff,
       "BPL-SYN-005 error BAPLIE 2.2.1 MIG ch. 4 p. 18", // 0030284: no MEA
-      rff,
-      rff,
-      rff,
-      rff,
-      rff,
-      rff,
-      rff,
       "BPL-SYN-002 error", // UNT says 99, the message has 62
     ]);
+    expect(r.diagnostics.find((d) => d.migRef === "Q-V2-STR-4")?.message).toContain(
+      "(11 occurrences)",
+    );
     expect(unmappedOf(r)).toEqual([]);
     expect(
       r.plan.locations.flatMap((l) => l.equipment).filter((e) => e.dangerousGoods.length),
@@ -224,11 +216,9 @@ describe.skipIf(!has("stowcheck-samples/ai-review-cases.edi"))(
       expect(summary(run())).toEqual([
         "BPL-SYN-005 error BAPLIE 2.2.1 MIG ch. 4 p. 4", // no DTM+137
         "BPL-SYN-005 error BAPLIE 2.2.1 MIG ch. 4 p. 10", // no DTM in the voyage group
+        "BPL-SYN-009 info Q-V2-STR-4", // no RFF in the 3 cells
         "BPL-SYN-006 error BAPLIE 2.2.1 MIG ch. 4", // FTX+AAI after MEA
-        "BPL-SYN-005 error BAPLIE 2.2.1 MIG ch. 4 p. 24", // no RFF
-        "BPL-SYN-005 error BAPLIE 2.2.1 MIG ch. 4 p. 24",
         "BPL-SYN-006 error BAPLIE 2.2.1 MIG ch. 4",
-        "BPL-SYN-005 error BAPLIE 2.2.1 MIG ch. 4 p. 24",
       ]);
     });
   },

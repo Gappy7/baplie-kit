@@ -371,6 +371,15 @@ describe("mapping facts", () => {
     const bad = parse2(cell2("0010282::5", [], [], ["FTX+HAN+++XX"]));
     expect(unmapped(bad).map((u) => u.tag)).toEqual(["FTX"]);
   });
+  it("a cell without RFF is tolerated: one aggregated note (Q-V2-STR-4)", () => {
+    const noRff = (pos: string) => cell2(pos).filter((l) => !l.startsWith("RFF"));
+    const r = parse2([...noRff("0010282::5"), ...noRff("0030282::5"), ...cell2("0050282::5")]);
+    expect(ids(r)).not.toContain("BPL-SYN-005");
+    expect(variants(r)).toEqual(["Q-V2-DTM-1", "Q-V2-STR-4"]);
+    expect(r.diagnostics.find((d) => d.migRef === "Q-V2-STR-4")?.message).toContain(
+      "2 occurrences",
+    );
+  });
   it("a missing mandatory MEA is BPL-SYN-005", () => {
     const r = parse2(cell2().filter((l) => !l.startsWith("MEA")));
     expect(ids(r)).toContain("BPL-SYN-005");
