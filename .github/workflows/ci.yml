@@ -135,7 +135,7 @@ jobs:
         env:
           BAPLIE_KIT_CACHE_DIR: ${{ github.workspace }}/data/build
         run: |
-          pnpm --filter baplie-kit build
+          pnpm --filter "baplie-kit..." build
           node packages/cli/dist/bin.js refdata fetch
       - name: Warn when the reference-data fetch failed
         if: steps.refdata-fetch.outcome == 'failure'
