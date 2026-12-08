@@ -32,6 +32,18 @@ jobs:
       - run: pnpm format:check
       - run: pnpm lint
 
+  actionlint:
+    name: Actionlint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      # Pinned release, and the download script of the same tag; shellcheck is on the runner.
+      - name: Install actionlint
+        run: bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.12/scripts/download-actionlint.bash) 1.7.12
+      - name: Lint workflows
+        run: ./actionlint -color
+
   typecheck:
     name: Typecheck
     runs-on: ubuntu-latest
@@ -153,11 +165,11 @@ jobs:
   ci-ok:
     name: CI OK
     if: always()
-    needs: [lint, typecheck, test, build, changeset]
+    needs: [lint, actionlint, typecheck, test, build, changeset]
     runs-on: ubuntu-latest
     steps:
       - name: All required jobs passed
         run: |
           results='${{ toJSON(needs.*.result) }}'
           echo "$results"
-          if echo "$results" | grep -Eq '"(failure|cancelled)"'; then exit 1; fi
+          if grep -Eq '"(failure|cancelled)"' <<< "$results"; then exit 1; fi
