@@ -45,6 +45,7 @@ Suggested resolution routes: SMDG secretariat (`secretariat@smdg.org`), the SMDG
 | Q-LOC-7 | §5.3.1, README §8.1 | The MIG states that on-deck tiers start at 82 (or 72) and rise by 2, but not that every tier number is even. README §8.1 says even. `BPL-POS-005` follows the README and defaults to warning. | §5.3.1. |
 | Q-LOC-8 | pos 00330-00340, README §11.6 | README: missing POL/POD is an error. v2 states "at least POL and POD" (p. 22), but v3 makes SG8 conditional and never says that `LOC+9`/`LOC+11` are required. `BPL-PRT-001` is a warning. | pos 00330 is `C / O`. |
 | Q-LOC-9 | pos 00340, README §11.6 | README asks that POL/POD be UN/LOCODE function 1 (sea port). The MIG calls `LOC+9` and `LOC+11` a "place of loading/discharge" and `LOC+83` a place of delivery; an inland rail or river terminal is a legitimate place. `BPL-PRT-002` reports unknown codes by default and the function-1 test only with `requirePortFunction`. | pos 00340 text. |
+| Q-PRT-1 | pos 00170, 2.2.1 p. 9 | `LOC+5` is the "place of departure" (v2: "sender's port"), so the message is taken to describe the vessel as it leaves. Whether a stage-draft message (`BGM` 29) sent before the call completes shows the state before or after discharge is not stated. `BPL-PRT-003` takes `LOC+5` as the current port in v2 and v3 and reports a unit whose `LOC+11` is that port; it is a warning. | pos 00170 text. |
 
 ## Blocked locations
 
