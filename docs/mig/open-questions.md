@@ -10,7 +10,7 @@ Suggested resolution routes: SMDG secretariat (`secretariat@smdg.org`), the SMDG
 
 | ID | Ref | Question | Evidence |
 |---|---|---|---|
-| Q-GEN-1 | §4.2, §5 intro | **Which wins when ch.5 examples and §4.4 disagree? §5 says use cases "shall be implemented in the way as specified here"; §4.2 calls §4.4 the comprehensive reference. The MIG has many mismatches (all listed below). | See Q-BGM-*, Q-TDT-1, Q-DIM-1, Q-ATT-1, Q-RFF-1, Q-EXM-1. |
+| Q-GEN-1 | §4.2, §5 intro | **Policy decided in [ADR 0002](../adr/0002-spec-precedence.md): §4.4 wins, deviations recorded, parser tolerant on known variants.** Original question: which wins when ch.5 examples and §4.4 disagree? §5 says use cases "shall be implemented in the way as specified here"; §4.2 calls §4.4 the comprehensive reference. The MIG has many mismatches (all listed below). | See Q-BGM-*, Q-TDT-1, Q-DIM-1, Q-ATT-1, Q-RFF-1, Q-EXM-1. |
 | Q-EXM-1 | §5.12 and ch.5 examples | Typos that make examples invalid against §4.4: `UNT+21` while the example has 22 segments; `EQD+CN+SUDU1234569:6346:5+42U0+6346:5+++5` (`+` instead of `:`); `RFF+EQ:SUDU123459` (id one digit short); `MEA+AEE+T` (§5.5); `CNT+8+3` (plus instead of colon, §5.5); `DTM+171+199912281415UTC:303` (§4.4 pos 00060); container ids with invalid ISO check digits (e.g. `SMDU1234567`). | Are examples non-normative illustrations? Needed to decide how tolerant the parser must be. |
 | Q-UNB-1 | pos 00005, §5.12 | `UNB` S004 date is `n6` (`YYMMDD`) but §5.12 uses 8 digits (`20130430:1159`); §4.4 example uses `991231:2359`. | Accept both? |
 
