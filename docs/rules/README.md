@@ -3,5 +3,6 @@
 
 | Rule | Title | Severity | Applies to |
 |---|---|---|---|
+| [BPL-EQD-001](BPL-EQD-001.md) | ISO 6346 check digit invalid | error | v2, v3 |
 
 Engine diagnostics (not configurable): `BPL-VAL-001` (info) a rule was skipped because a requirement such as reference data was not provided; `BPL-VAL-002` (error) a rule threw while running.

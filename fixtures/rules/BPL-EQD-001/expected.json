@@ -1,0 +1,19 @@
+{
+  "pass-valid-and-non-iso.edi": [],
+  "fail-bad-check-digit.edi": [
+    {
+      "ruleId": "BPL-EQD-001",
+      "severity": "error",
+      "position": "0010282",
+      "equipmentId": "KITU0000016"
+    }
+  ],
+  "fail-bad-check-digit-v2.edi": [
+    {
+      "ruleId": "BPL-EQD-001",
+      "severity": "error",
+      "position": "0010282",
+      "equipmentId": "KITU2100014"
+    }
+  ]
+}
