@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseBaplie } from "../../src/index.js";
 
@@ -6,13 +6,22 @@ const root = new URL("../../../../fixtures/authored/v3/", import.meta.url).pathn
 const snap = (n: string) => new URL(`./__snapshots__/${n}.json`, import.meta.url).pathname;
 const run = (n: string) => parseBaplie(new Uint8Array(readFileSync(`${root}${n}.edi`)));
 
-describe("golden: authored v3 fixtures end to end", () => {
-  for (const n of ["04-full-final-oog-blocked", "05-partial-draft-tbn-nonISO-vgm-docs"]) {
-    it(n, async () => {
-      const r = run(n);
-      await expect(`${JSON.stringify(r, null, 2)}\n`).toMatchFileSnapshot(snap(n.slice(0, 2)));
-    });
-  }
+// One snapshot per authored fixture. Existing names are kept: v3 `NN.json`, v2 `v2-NN.json`.
+const v2root = new URL("../../../../fixtures/authored/v2/", import.meta.url).pathname;
+const fixtures = (dir: string) =>
+  readdirSync(dir)
+    .filter((f) => f.endsWith(".edi"))
+    .map((f) => f.slice(0, -4))
+    .sort();
+
+describe("golden: authored fixtures end to end", () => {
+  it.each(fixtures(root).map((n) => [n, n.slice(0, 2)]))("v3 %s", async (n, id) => {
+    await expect(`${JSON.stringify(run(n), null, 2)}\n`).toMatchFileSnapshot(snap(id as string));
+  });
+  it.each(fixtures(v2root).map((n) => [n, `v2-${n.slice(0, 2)}`]))("v2 %s", async (n, id) => {
+    const r = parseBaplie(new Uint8Array(readFileSync(`${v2root}${n}.edi`)));
+    await expect(`${JSON.stringify(r, null, 2)}\n`).toMatchFileSnapshot(snap(id as string));
+  });
 });
 
 describe("authored v3 fixtures follow the reference", () => {

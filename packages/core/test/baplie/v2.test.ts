@@ -4,7 +4,6 @@ import { parseBaplie } from "../../src/index.js";
 import { cell2, HEAD2, ids, parse2, swap, variants } from "./helpers.js";
 
 const dir = new URL("../../../../fixtures/authored/v2/", import.meta.url).pathname;
-const snap = (n: string) => new URL(`./__snapshots__/${n}.json`, import.meta.url).pathname;
 const names = readdirSync(dir)
   .filter((f) => f.endsWith(".edi"))
   .map((f) => f.slice(0, -4));
@@ -168,16 +167,6 @@ describe("authored v2 fixtures follow the reference", () => {
     expect(r.plan.locations.map((l) => l.position.raw)).toEqual(["0010282", "0020482"]);
     expect(r.plan.voyage.portOfDeparture?.unlocode).toBe("SGSIN");
   });
-});
-
-describe("golden: authored v2 fixtures end to end", () => {
-  for (const n of ["03-dangerous-goods", "05-bundle-ports-vgm-docs"]) {
-    it(n, async () => {
-      await expect(`${JSON.stringify(run(n), null, 2)}\n`).toMatchFileSnapshot(
-        snap(`v2-${n.slice(0, 2)}`),
-      );
-    });
-  }
 });
 
 describe("ADR 0003 §7: v2 variants are mapped with one BPL-SYN-009 each", () => {
