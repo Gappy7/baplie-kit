@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+# EDIFACT fixtures: never normalize line endings or encoding
+*.edi -text
+*.baplie -text
+fixtures/** -text
+
+pnpm-lock.yaml linguist-generated=true -diff
+packages/core/src/refdata/generated/** linguist-generated=true

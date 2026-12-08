@@ -1,0 +1,28 @@
+name: Unsupported segment / qualifier
+description: The parser reports something as "unmapped"
+labels: [parser, enhancement]
+body:
+  - type: input
+    id: segment
+    attributes:
+      label: Segment and qualifier
+      placeholder: "FTX+HAN, MEA+AAE+VGM, …"
+    validations:
+      required: true
+  - type: dropdown
+    id: baplie
+    attributes:
+      label: BAPLIE version
+      options: ["2.x (D.95B)", "3.x (D.13B)"]
+    validations:
+      required: true
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Anonymized example
+      render: text
+  - type: textarea
+    id: spec
+    attributes:
+      label: Where is it defined?
+      description: MIG version + section, or UN/EDIFACT code list (DE number).
