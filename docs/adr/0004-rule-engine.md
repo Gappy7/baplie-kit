@@ -145,6 +145,26 @@ lowered to `warning`; the reason is in the rule's `explanation` and in `docs/mig
   data": a dry or unplugged reefer legitimately has no `TMP` (2.2.1 p. 20, 3.1.1 pos 00370).
 - Shared helper `rules/locate.ts` builds `Finding.location` (position, equipment id, source).
 
+### 10. M3b-2 rules (WGT, RFR and DG)
+
+Same policy as §9: unsupported README intents are adapted, lowered to `warning` and recorded in
+`docs/mig/open-questions.md` (Q-WGT-1..3, Q-RFR-1, Q-RFR-2, Q-DG-1).
+
+- **Thresholds are options.** Each one has a documented default and source in the rule's options
+  table: WGT-002 `maxGrossKg` 30 480 (ISO 668), `minKg20` 1 500 and `minKg40` 2 500; WGT-004
+  `maxDeviationPct` 5; WGT-005 `emptyMaxKg` 7 000 and `tareToleranceKg` 100; WGT-006 `ratio` 1.5
+  and `minExcessKg` 5 000; RFR-002 -70 to +40 CEL (README bounds); RFR-003 `fahFloor` -15. All but
+  the ISO 668 bound are "configurable heuristic", no normative source.
+- **Units.** `core` converts KGM, LBR and TNE to kilograms, so weight rules compare kilograms.
+  Temperatures keep their unit in the model; RFR-002 converts FAH to CEL before comparing.
+- **WGT-002, RFR-001** default to warning (README: error). **RFR-001** is v3 only: in v2 a bare
+  `TMP` maps to no reefer. It accepts a range, `-999 CEL` and a first time-dependent instance
+  without C239 (Q-TMP-1, Q-TMP-2).
+- **DG-001** accepts the MIG class list (1.1-1.6, 2.1-2.3, 3, 4.1-4.3, 5.1-5.2, 6.1-6.2, 7, 8,
+  9) and tolerates a class 1 compatibility group (Q-DG-1); CFR goods are skipped. **DG-005** is
+  info and reads the primary class only.
+- **WGT-006** (info) compares adjacent tiers of one stack and deck section, one container per cell.
+
 ## Consequences
 
 - New rules are one file + fixtures + regenerated docs; the engine does not change.

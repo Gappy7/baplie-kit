@@ -3,6 +3,9 @@
 
 | Rule | Title | Severity | Applies to |
 |---|---|---|---|
+| [BPL-DG-001](BPL-DG-001.md) | Invalid IMDG class | error | v2, v3 |
+| [BPL-DG-002](BPL-DG-002.md) | Invalid UN number format | error | v2, v3 |
+| [BPL-DG-005](BPL-DG-005.md) | Explosives or radioactive material on board | info | v2, v3 |
 | [BPL-EQD-001](BPL-EQD-001.md) | ISO 6346 check digit invalid | error | v2, v3 |
 | [BPL-EQD-002](BPL-EQD-002.md) | ISO 6346 owner, category or serial format invalid | warning | v3 |
 | [BPL-EQD-003](BPL-EQD-003.md) | Equipment id missing on occupied full container | warning | v2, v3 |
@@ -16,6 +19,14 @@
 | [BPL-POS-006](BPL-POS-006.md) | Floating unit: nothing listed below it in the stack | warning | v2, v3 |
 | [BPL-POS-007](BPL-POS-007.md) | Same equipment id at two positions | error | v2, v3 |
 | [BPL-POS-008](BPL-POS-008.md) | Blocked location is occupied | warning | v3 |
+| [BPL-RFR-001](BPL-RFR-001.md) | Set temperature missing on active reefer | warning | v3 |
+| [BPL-RFR-002](BPL-RFR-002.md) | Reefer temperature outside plausible range | warning | v2, v3 |
+| [BPL-RFR-003](BPL-RFR-003.md) | Fahrenheit value that looks like Celsius | warning | v2, v3 |
+| [BPL-WGT-001](BPL-WGT-001.md) | Gross weight missing on full container | error | v2, v3 |
+| [BPL-WGT-002](BPL-WGT-002.md) | Weight out of plausible range | warning | v2, v3 |
 | [BPL-WGT-003](BPL-WGT-003.md) | VGM missing on full export container | error | v3 |
+| [BPL-WGT-004](BPL-WGT-004.md) | VGM deviates from declared gross weight | warning | v2, v3 |
+| [BPL-WGT-005](BPL-WGT-005.md) | Weight inconsistent with full/empty indicator | warning | v2, v3 |
+| [BPL-WGT-006](BPL-WGT-006.md) | Heavy unit stowed over a much lighter one | info | v2, v3 |
 
 Engine diagnostics (not configurable): `BPL-VAL-001` (info) a rule was skipped because a requirement such as reference data was not provided; `BPL-VAL-002` (error) a rule threw while running.

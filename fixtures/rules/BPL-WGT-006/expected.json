@@ -1,0 +1,20 @@
+{
+  "pass-v3-heavy-below.edi": [],
+  "pass-v2-heavy-below.edi": [],
+  "fail-v3-heavy-over-light.edi": [
+    {
+      "ruleId": "BPL-WGT-006",
+      "severity": "info",
+      "position": "0010204",
+      "equipmentId": "KITU0000020"
+    }
+  ],
+  "fail-v2-heavy-over-light.edi": [
+    {
+      "ruleId": "BPL-WGT-006",
+      "severity": "info",
+      "position": "0010284",
+      "equipmentId": "KITU0000020"
+    }
+  ]
+}
