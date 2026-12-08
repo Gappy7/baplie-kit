@@ -5,6 +5,7 @@
 |---|---|---|---|
 | [BPL-EQD-001](BPL-EQD-001.md) | ISO 6346 check digit invalid | error | v2, v3 |
 | [BPL-POS-002](BPL-POS-002.md) | Two equipment in the same cell | error | v2, v3 |
+| [BPL-POS-003](BPL-POS-003.md) | Bay parity does not match unit length | warning | v2, v3 |
 | [BPL-WGT-003](BPL-WGT-003.md) | VGM missing on full export container | error | v3 |
 
 Engine diagnostics (not configurable): `BPL-VAL-001` (info) a rule was skipped because a requirement such as reference data was not provided; `BPL-VAL-002` (error) a rule threw while running.
