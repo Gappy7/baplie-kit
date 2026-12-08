@@ -59,7 +59,7 @@ jobs:
       - run: pnpm typecheck
 
   test:
-    # Stage 2: Node 20 + 22 on Linux, Node 22 on Windows and macOS (CRLF/encoding bugs).
+    # Stage 2: Node 22 + 24 on Linux, Node 22 on Windows and macOS (CRLF/encoding bugs).
     name: Test (node ${{ matrix.node }}, ${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
@@ -67,7 +67,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        node: [20, 22]
+        node: [22, 24]
         include:
           - os: windows-latest
             node: 22

@@ -1,0 +1,7 @@
+v2.edi
+  -      info     BPL-VAL-001  Requirement not provided: refdata:terminals (skipped: BPL-HDR-004)
+  -      info     BPL-VAL-001  Requirement not provided: refdata:unlocode (skipped: BPL-HDR-003, BPL-PRT-002)
+  1:111  info     BPL-SYN-009  Known variant accepted: DTM format 101/201/301 with a 2-digit year: no century assumed, no ISO value (3 occurrences)
+  1:290  info     BPL-SYN-009  Known variant accepted: grp2 without the mandatory RFF (the dummy RFF+BM:1 is normally sent)
+
+4 infos in 1 file

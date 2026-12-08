@@ -1,0 +1,14 @@
+[
+  {
+    "id": "KITU0000015",
+    "pod": "NLRTM",
+    "vgmKg": 18450,
+    "reefer": false
+  },
+  {
+    "id": "KITU0000020",
+    "pod": "NLRTM",
+    "vgmKg": null,
+    "reefer": false
+  }
+]

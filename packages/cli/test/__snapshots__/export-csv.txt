@@ -1,0 +1,3 @@
+position,id,kind,sizeType,fullEmpty,operator,pol,pod,grossKg,vgmKg,reefer,dg
+0010282,KITU0000015,CN,22G1,full,CMA,DEHAM,NLRTM,,18450,false,false
+0030102,KITU0000020,CN,22G1,empty,CMA,DEHAM,NLRTM,2250,,false,false

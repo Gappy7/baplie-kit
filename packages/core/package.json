@@ -24,6 +24,9 @@
     "bench": "tsdown && node bench/tokenize.mjs",
     "bench:parse": "tsdown && node bench/parse.mjs"
   },
+  "engines": {
+    "node": ">=22"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Gappy7/baplie-kit.git",

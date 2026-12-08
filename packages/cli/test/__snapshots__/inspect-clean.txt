@@ -1,0 +1,9 @@
+File         clean.edi
+Version      3.1 (v3, D13B) full final
+Interchange  KITSENDER -> KITRECIPIENT, prepared 2612080930
+Vessel       KIT TEST ONE  IMO 9999993  call sign -  operator CMA
+Voyage       KV001W  DEHAM -> NLRTM
+Locations    2 (2 occupied, 0 empty, 0 blocked) in 2 bays
+Units        2 (2 TEU): 1 full, 1 empty
+Special      0 reefer, 0 dangerous goods, 0 out-of-gauge, 0 without container id
+Anomalies    0 errors, 0 warnings, 0 infos from the parser; 0 unmapped segments
