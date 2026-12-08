@@ -2,9 +2,11 @@ import { iterSegments } from "../edifact/tokenizer.js";
 import type { Segment, SyntaxDiagnostic, TokenizeOptions } from "../edifact/types.js";
 import { parseInterchangeDate } from "./dates.js";
 import { type Detection, detectFromSegments, detectFromUnh, forced } from "./detect.js";
+import type { MessageMapper } from "./mapper-base.js";
 import type { Diagnostic, SourceSpan, StowagePlan } from "./model.js";
 import { VariantTracker } from "./tolerance.js";
 import { cv, el, opt } from "./util.js";
+import { V2Mapper } from "./v2/mapper.js";
 import { V3Mapper } from "./v3/mapper.js";
 
 export interface ParseOptions extends TokenizeOptions {
@@ -90,7 +92,7 @@ function runInterchange(
   type Mode = "idle" | "deciding" | "mapping" | "skipping";
   let mode = "idle" as Mode;
   let buffer: Segment[] = [];
-  let mapper: V3Mapper | undefined;
+  let mapper: MessageMapper | undefined;
   let det: Detection | undefined;
   let mapped = 0;
 
@@ -106,31 +108,17 @@ function runInterchange(
         migRef: "BAPLIE MIG §4.4 pos 00010",
       });
     }
-    if (det.family === "v3") {
-      mapper = new V3Mapper({
-        detection: det,
-        interchange: { ...meta },
-        separators: stream.separators,
-        tracker,
-        emit,
-        keepRaw,
-      });
-      for (const b of buffer) mapper.push(b);
-      mode = "mapping";
-    } else {
-      const plan = emptyPlan();
-      plan.meta.family = det.family;
-      plan.meta.bapliVersion = det.version;
-      plan.meta.interchange = { ...meta };
-      plans.push(plan);
-      emit({
-        ruleId: "BPL-SYN-001",
-        severity: "warning",
-        message: "BAPLIE 2.x message found: the v2 mapper is not available yet, message not mapped",
-        ...(unh && { location: { source: spanOf(unh) } }),
-      });
-      mode = "skipping";
-    }
+    const Mapper = det.family === "v3" ? V3Mapper : V2Mapper;
+    mapper = new Mapper({
+      detection: det,
+      interchange: { ...meta },
+      separators: stream.separators,
+      tracker,
+      emit,
+      keepRaw,
+    });
+    for (const b of buffer) mapper.push(b);
+    mode = "mapping";
     buffer = [];
   };
 
@@ -152,6 +140,7 @@ function runInterchange(
         opt("sender", cv(s, 1, 0)),
         opt("recipient", cv(s, 2, 0)),
         opt("controlRef", cv(s, 4, 0)),
+        opt("communicationsAgreementId", cv(s, 9, 0)),
       );
       const p = parseInterchangeDate(cv(s, 3, 0), cv(s, 3, 1));
       if (p) {

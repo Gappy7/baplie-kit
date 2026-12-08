@@ -115,6 +115,8 @@ export interface PlanExtensions {
   documentNumber?: string;
   /** DTM+137. */
   messageDate?: DateValue;
+  /** BGM 1225 of a v2 message (9 original, 22 final in series, …); v3 has no such element. */
+  messageFunction?: string;
   parties?: PlanParty[];
   relatedMessages?: RelatedMessage[];
   /** FTX in the voyage group. */
@@ -140,11 +142,20 @@ export interface StowagePlan {
       preparedAt?: DateValue;
       controlRef?: string;
       charset?: string;
+      /** UNB 0032: line code the receiver routes on (BAPLIE 2.2.1 p. 1). */
+      communicationsAgreementId?: string;
     };
     messageRef?: string;
   };
   voyage: {
-    vessel: { name?: string; imo?: string; callSign?: string; operator?: PartyRef };
+    vessel: {
+      name?: string;
+      imo?: string;
+      callSign?: string;
+      operator?: PartyRef;
+      /** TDT C222.8453, ISO 3166 (v2). */
+      nationality?: string;
+    };
     /** TDT 8028, discharge voyage. */
     voyageNumber?: string;
     /** RFF+VON. */
@@ -258,6 +269,8 @@ export interface EquipmentExtensions {
   /** RFF EQ / AWN / CN / ALF and other references. */
   references?: { qualifier: string; value: string }[];
   hsCodes?: string[];
+  /** `GID` (v2): non-containerised cargo, number and type of packages. */
+  packages?: { count?: number; type?: string };
   /** `FTX+AAY` VGM evidence. */
   vgmDocs?: { code: string; list?: string; fields: string[] }[];
   transportPriorities?: { locQualifier: string; unlocode?: string; priority: number }[];
@@ -288,4 +301,15 @@ export interface DangerousGood {
   measurements: { qualifier: string; unit?: string; value?: number; min?: number; max?: number }[];
   additionalInfo?: string;
   contacts: Contact[];
+  /** v2 `DGS` 8078: IMDG Code page number (edition-dependent, Q-V2-DGS-1). */
+  imdgPage?: string;
+  /** v2 `DGS` C235: hazard identification number / substance number. */
+  hazardIdNumber?: string;
+  substanceNumber?: string;
+  /** v2 `DGS` C236 as sent: whether the primary class is repeated is not stated (Q-V2-DGS-1). */
+  labelMarkings?: string[];
+  /** v2 `FTX` C108.4440.2: net weight in kg. */
+  netWeightKg?: number;
+  /** v2 `FTX` C108.4440.3: DG reference of the central planner. */
+  plannerRef?: string;
 }

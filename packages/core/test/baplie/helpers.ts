@@ -53,3 +53,41 @@ export const ids = (r: ReturnType<typeof parseBaplie>): string[] =>
   r.diagnostics.map((d) => d.ruleId);
 export const variants = (r: ReturnType<typeof parseBaplie>): string[] =>
   r.diagnostics.filter((d) => d.ruleId === "BPL-SYN-009").map((d) => d.migRef ?? "");
+
+/** BAPLIE 2.2.1 header (UNH…grp1). */
+export const HEAD2 = [
+  "UNH+M1+BAPLIE:D:95B:UN:SMDG22",
+  "BGM++M1+9",
+  "DTM+137:2612080930:201",
+  "TDT+20+V1+++CMA:172:20+++9999993:146:11:SHIP",
+  "LOC+5+DEHAM:139:6",
+  "LOC+61+NLRTM:139:6",
+  "DTM+136:2612081000:201",
+  "RFF+VON:V1E",
+];
+
+/**
+ * A well-formed v2 cell. `extra` goes between MEA and the ports (DIM, TMP, RNG), `after` after
+ * the EQD (EQA, NAD, DGS…); `before` goes between `LOC+147` and `MEA` (GID, GDS, FTX).
+ */
+export function cell2(
+  pos = "0010282::5",
+  extra: string[] = [],
+  after: string[] = [],
+  before: string[] = [],
+): string[] {
+  return [
+    `LOC+147+${pos}`,
+    ...before,
+    "MEA+WT++KGM:9800",
+    ...extra,
+    "LOC+9+DEHAM",
+    "LOC+11+NLRTM",
+    "RFF+BM:1",
+    "EQD+CN+KITU0000015+22G1+++5",
+    ...after,
+  ];
+}
+
+export const parse2 = (body: string[], head: string[] = HEAD2, unb?: string) =>
+  parseBaplie(msg(body, head, unb));

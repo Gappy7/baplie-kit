@@ -108,19 +108,22 @@ describe("version detection", () => {
     expect(r.diagnostics[0]).toMatchObject({ ruleId: "BPL-SYN-008" });
     expect(r.diagnostics[0]?.message).toContain("guessed v3");
   });
-  it("structure without UNS/CNT and MEA before EQD is guessed v2 and not mapped", () => {
+  it("structure without UNS/CNT and MEA before EQD is guessed v2 and mapped", () => {
     const text =
-      "UNB+UNOA:2+S+R+261208:0930+IC1'UNH+M1+BAPLIE:D:99Z:UN'BGM+++9'LOC+147+0010282'MEA+WT++KGM:1000'EQD+CN+X'UNT+6+M1'UNZ+1+IC1'";
+      "UNB+UNOA:2+S+R+261208:0930+IC1'UNH+M1+BAPLIE:D:99Z:UN'BGM++M1+9'LOC+147+0010282::5'MEA+WT++KGM:1000'RFF+BM:1'EQD+CN+X'UNT+7+M1'UNZ+1+IC1'";
     const r = parseBaplie(text);
     expect(r.plan.meta.family).toBe("v2");
-    expect(ids(r)).toContain("BPL-SYN-001");
+    expect(r.plan.locations).toHaveLength(1);
+    expect(r.plan.locations[0]?.equipment[0]?.weights).toEqual({ grossKg: 1000 });
+    expect(ids(r)).toContain("BPL-SYN-008");
+    expect(ids(r)).not.toContain("BPL-SYN-001");
   });
-  it("v2 messages (SMDG22) are recognised and reported, not mapped (M2c)", () => {
+  it("v2 messages (SMDG22) are recognised and mapped (M2c)", () => {
     const d = new URL("../../../../fixtures/authored/v2/", import.meta.url).pathname;
     const r = parseBaplie(readFileSync(`${d}01-sizes-vgm-empty.edi`));
     expect(r.plan.meta).toMatchObject({ family: "v2", bapliVersion: "2.2" });
-    expect(r.plan.locations).toEqual([]);
-    expect(r.diagnostics.map((x) => x.ruleId)).toEqual(["BPL-SYN-001"]);
+    expect(r.plan.locations).toHaveLength(7);
+    expect(r.diagnostics.map((x) => x.ruleId)).toEqual(["BPL-SYN-009"]);
   });
   it("options.version overrides a missing identifier", () => {
     const r = parseBaplie(msg(cell(), head("UNH+M1+FOO:D:00A:UN")), { version: "v3" });

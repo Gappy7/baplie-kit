@@ -63,6 +63,11 @@ export abstract class MapperBase implements GrammarEvents, MessageMapper {
   /** Used in "not in the … structure" messages. */
   protected abstract readonly label: string;
 
+  /** Citation of a MIG position/page, e.g. `… pos 00270` (v3) or `… p. 13` (v2). */
+  protected posRef(pos: string): string {
+    return `${this.mig} pos ${pos}`;
+  }
+
   constructor(
     protected readonly o: MapperOptions,
     grammar: GroupRule,
@@ -126,7 +131,7 @@ export abstract class MapperBase implements GrammarEvents, MessageMapper {
       ruleId: i.ruleId,
       severity: "error",
       message: i.message,
-      migRef: i.pos ? `${this.mig} pos ${i.pos}` : this.mig,
+      migRef: i.pos ? this.posRef(i.pos) : this.mig,
     };
     if (i.seg) d.location = this.where(i.seg);
     this.o.emit(d);

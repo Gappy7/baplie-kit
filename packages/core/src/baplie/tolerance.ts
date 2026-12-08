@@ -57,6 +57,25 @@ export const VARIANTS = {
   "dgs-flashpoint": { desc: "DGS flashpoint not n3 (decimal or negative)", q: "Q-DGS-1" },
   "att-layout": { desc: "ATT PSN/TNM/BNR value not in the C956 position of §4.4", q: "Q-ATT-1" },
   "loc-sg8-list": { desc: "Equipment LOC with C517 list/agency (marked X)", q: "Q-LOC-3" },
+  "v2-rng-5": {
+    desc: "RNG+5 (temperature range, as in v3) instead of RNG+4 (quantity range)",
+    q: "Q-V2-TMP-1",
+  },
+  "v2-loc11-ambiguous": {
+    desc: "LOC+11 sent with LOC+13/LOC+83: the discharge port may be the first or the final POD; kept as sent",
+    q: "Q-V2-LOC-1",
+  },
+  "v2-loc147-no-agency": {
+    desc: "LOC+147 position without code list agency (3055: 5, 87 or ZZZ)",
+    q: "Q-V2-LOC-3",
+  },
+  "v2-header-rff": { desc: "Header RFF (marked X in chapter 4)", q: "Q-V2-STR-2" },
+  "v2-header-nad": { desc: "Header NAD (marked X in chapter 4)", q: "Q-V2-STR-2" },
+  "v2-grp1-ftx": { desc: "FTX in the voyage group (marked X in chapter 4)", q: "Q-V2-STR-2" },
+  "v2-nad-cf": {
+    desc: "NAD+CF (container operator) in an equipment group that only defines CA",
+    q: "Q-V2-NAD-1",
+  },
 } as const satisfies Record<string, { desc: string; q: string }>;
 
 export type VariantId = keyof typeof VARIANTS;
