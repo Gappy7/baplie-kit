@@ -16,6 +16,7 @@ import { rule as bplwgt001 } from "./wgt/BPL-WGT-001.js";
 import { rule as bplwgt002 } from "./wgt/BPL-WGT-002.js";
 import { rule as bplwgt003 } from "./wgt/BPL-WGT-003.js";
 import { rule as bplwgt004 } from "./wgt/BPL-WGT-004.js";
+import { rule as bplwgt005 } from "./wgt/BPL-WGT-005.js";
 
 /** Built-in rules, in id order. */
 export const RULES: readonly AnyRule[] = [
@@ -36,4 +37,5 @@ export const RULES: readonly AnyRule[] = [
   bplwgt002,
   bplwgt003,
   bplwgt004,
+  bplwgt005,
 ];
