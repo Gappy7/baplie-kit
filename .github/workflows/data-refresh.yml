@@ -21,15 +21,19 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm data:fetch
+      # data/raw/ and data/build/ are gitignored: only sources.yaml and generated/ can change.
+      - name: Keep the current manifest for the diff summary
+        run: cp packages/core/src/refdata/generated/manifest.json "$RUNNER_TEMP/manifest-before.json"
+      - run: pnpm data:fetch:refdata
       - run: pnpm data:build
-      - run: pnpm --filter @baplie-kit/core test
+      - name: Test the generated data (size budget, manifest, builders)
+        run: pnpm exec vitest run packages/core packages/cli/test/refdata-build.test.ts packages/cli/test/refdata-sources.test.ts
+      - name: Summarize the manifest diff
+        run: node data/scripts/diff-manifest.ts "$RUNNER_TEMP/manifest-before.json" packages/core/src/refdata/generated/manifest.json > "$RUNNER_TEMP/pr-body.md"
       - uses: peter-evans/create-pull-request@v7
         with:
           branch: chore/refdata-refresh
-          commit-message: "chore(refdata): refresh reference datasets"
-          title: "chore(refdata): refresh reference datasets"
-          body: |
-            Automated monthly refresh of external reference datasets (see `data/sources.yaml`).
-            Review the diff and the license fields before merging.
+          commit-message: "chore(data): refresh reference datasets"
+          title: "chore(data): refresh reference datasets"
+          body-path: ${{ runner.temp }}/pr-body.md
           labels: data, automated
