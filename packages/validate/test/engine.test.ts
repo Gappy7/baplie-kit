@@ -65,7 +65,10 @@ describe("validate", () => {
   });
   it("reports disabled and version-skipped rules in the summary only", () => {
     const v2 = parse(readFixture("BPL-WGT-003", "pass-v2-not-applicable.edi"));
-    const r = validate(v2, { config: { rules: { "BPL-POS-002": "off" } } });
+    const r = validate(v2, {
+      rules: RULES.filter((x) => x.id === "BPL-POS-002" || x.id === "BPL-WGT-003"),
+      config: { rules: { "BPL-POS-002": "off" } },
+    });
     expect(r.summary.rulesSkipped).toEqual([
       { id: "BPL-POS-002", reason: "disabled" },
       { id: "BPL-WGT-003", reason: "version" },

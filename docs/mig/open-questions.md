@@ -49,7 +49,7 @@ Suggested resolution routes: SMDG secretariat (`secretariat@smdg.org`), the SMDG
 |---|---|---|---|
 | Q-BLK-1 | pos 00220, §5.2.2, §5.12 | **`BLOCKING` list vs `STOWLOC`.** 4.4 defines list `BLOCKING` with `ACCESS`, `CONTAM`, `DAMAGE`, `LOST`, `RESRVD`. §5.12 (same MIG) shows `FTX+AGW++LOST:STOWLOC:306`. The SMDG workbook `STOWLOC` (v2021-06-25) uses `LST`, `ACC`, `CTM`, `DMD`, `RVD`, … and states codes were "deleted from former code list BLOCKING". Real files (e.g. `fixtures/public/edifabric-baplie-sample`) use `STOWLOC`. Parser must accept both; mapping table old→new is not published. | STOWLOC change log row 44372. |
 | Q-BLK-2 | pos 00220, §5.3.2 | `RESRVD`: the target port exists only in free text (`BB IN KRPUS`, `KRPUS`); no structured field. `CONTAM` text likewise. | |
-| Q-BLK-3 | §5.3, pos 00200 | Can one location be both occupied and blocked (e.g. reserved space on top of a container)? Presumably not (blocked = `CNT+8:0`), not stated. | |
+| Q-BLK-3 | §5.3, pos 00200 | Can one location be both occupied and blocked (e.g. reserved space on top of a container)? Presumably not (blocked = `CNT+8:0`), not stated. `BPL-POS-008` reports it as a warning, not an error. | §5.3.2 (`CNT+8:0`). |
 
 ## Equipment
 
