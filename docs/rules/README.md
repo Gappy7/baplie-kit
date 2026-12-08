@@ -14,6 +14,7 @@
 | [BPL-EQD-006](BPL-EQD-006.md) | Full/empty indicator missing | warning | v2, v3 |
 | [BPL-HDR-001](BPL-HDR-001.md) | Vessel identification missing | warning | v2, v3 |
 | [BPL-HDR-002](BPL-HDR-002.md) | IMO number check digit invalid | error | v2, v3 |
+| [BPL-HDR-003](BPL-HDR-003.md) | Port of departure or next port not a valid UN/LOCODE | error | v2, v3 |
 | [BPL-POS-002](BPL-POS-002.md) | Two equipment in the same cell | error | v2, v3 |
 | [BPL-POS-003](BPL-POS-003.md) | Bay parity does not match unit length | warning | v2, v3 |
 | [BPL-POS-004](BPL-POS-004.md) | 40' position overlaps an occupied 20' position | warning | v2, v3 |

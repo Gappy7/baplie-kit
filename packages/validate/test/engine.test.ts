@@ -123,7 +123,7 @@ describe("validate", () => {
     expect(validate(plan)).toEqual(first);
     const idx = first.diagnostics.map((d) => d.location?.source?.segmentIndex ?? -1);
     expect(idx).toEqual([...idx].sort((x, y) => x - y));
-    const [d] = first.diagnostics;
+    const d = first.diagnostics.find((x) => !x.ruleId.startsWith("BPL-VAL-"));
     expect(d?.migRef).toBeDefined();
     expect(d?.explanation).toBeDefined();
   });

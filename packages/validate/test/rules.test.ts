@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { RULES, validate } from "../src/index.js";
-import { FIXTURES, fixtureFiles, fixtureRules, parse, readFixture } from "./helpers.js";
+import { FIXTURES, fixtureFiles, fixtureRules, parse, REFDATA, readFixture } from "./helpers.js";
 
 describe("rule fixtures", () => {
   it("every registered rule has a pass and a fail fixture", () => {
@@ -34,6 +34,7 @@ describe("rule fixtures", () => {
         it(file, () => {
           const { diagnostics } = validate(parse(readFixture(id, file)), {
             rules: rule ? [rule] : [],
+            refdata: REFDATA,
           });
           const got = diagnostics.map((d) => ({
             ruleId: d.ruleId,
