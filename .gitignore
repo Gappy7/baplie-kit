@@ -10,3 +10,6 @@ data/raw/
 # fetched public fixtures (not redistributable); see fixtures/public/README.md
 fixtures/public/*
 !fixtures/public/README.md
+
+# SMDG MIG PDFs are copyrighted, never commit
+docs/mig/src/
