@@ -10,7 +10,7 @@ Suggested resolution routes: SMDG secretariat (`secretariat@smdg.org`), the SMDG
 
 | ID | Ref | Question | Evidence |
 |---|---|---|---|
-| Q-GEN-1 | §4.2, §5 intro | **Which wins when ch.5 examples and §4.4 disagree?** §5 says use cases "shall be implemented in the way as specified here"; §4.2 calls §4.4 the comprehensive reference. The MIG has many mismatches (all listed below). | See Q-BGM-*, Q-TDT-1, Q-DIM-1, Q-ATT-1, Q-RFF-1, Q-EXM-1. |
+| Q-GEN-1 | §4.2, §5 intro | **Policy decided in [ADR 0002](../adr/0002-spec-precedence.md): §4.4 wins, deviations recorded, parser tolerant on known variants.** Original question: which wins when ch.5 examples and §4.4 disagree? §5 says use cases "shall be implemented in the way as specified here"; §4.2 calls §4.4 the comprehensive reference. The MIG has many mismatches (all listed below). | See Q-BGM-*, Q-TDT-1, Q-DIM-1, Q-ATT-1, Q-RFF-1, Q-EXM-1. |
 | Q-EXM-1 | §5.12 and ch.5 examples | Typos that make examples invalid against §4.4: `UNT+21` while the example has 22 segments; `EQD+CN+SUDU1234569:6346:5+42U0+6346:5+++5` (`+` instead of `:`); `RFF+EQ:SUDU123459` (id one digit short); `MEA+AEE+T` (§5.5); `CNT+8+3` (plus instead of colon, §5.5); `DTM+171+199912281415UTC:303` (§4.4 pos 00060); container ids with invalid ISO check digits (e.g. `SMDU1234567`). | Are examples non-normative illustrations? Needed to decide how tolerant the parser must be. |
 | Q-UNB-1 | pos 00005, §5.12 | `UNB` S004 date is `n6` (`YYMMDD`) but §5.12 uses 8 digits (`20130430:1159`); §4.4 example uses `991231:2359`. | Accept both? |
 
@@ -104,3 +104,54 @@ Suggested resolution routes: SMDG secretariat (`secretariat@smdg.org`), the SMDG
 |---|---|---|---|
 | Q-CL-1 | §5.2.2 | `LINES` and `TERMINALS` lists are referenced but not fetched in M1b (not part of the downloaded workbooks). Versions needed for refdata (M3). | |
 | Q-CL-2 | §5.2.2 | Which version of each code-list workbook applies to a given message? Messages carry no list version; lists changed after 2015 (BLOCKING→STOWLOC, DGATT +`RZD`, HANDLING growth). | Workbook change logs. |
+
+---
+
+# BAPLIE 2.2.1 — open questions
+
+Source: SMDG User Manual "BAPLIE" 2.2.1 (06/2016), condensed in [`baplie-2.2.1.md`](baplie-2.2.1.md). `p. n` = printed page; ch. 4 = per-segment description (the normative reference, see ADR 0002), ch. 5 = guidelines and examples, ch. 7 = structure diagram. Same rule as above: nothing is resolved here.
+
+## Versions and structure
+
+| ID | Ref | Question | Evidence |
+|---|---|---|---|
+| Q-V2-VER-1 | p. 2, ch. 3 | `SMDG22` is the association code for both 2.2 and 2.2.1 (segment pages are even headed "2.2"). Report `bapliVersion` as `"2.2"`? Codes for 2.0.x / 2.1 / 2.1.1 are not given in this manual. | Public samples: stowcheck = `SMDG22`, EXCELEDI = no 0057. |
+| Q-V2-VER-2 | ch. 3, p. vii vs p. 11, p. 24 | Version note says 2.1.1 allows booking/B/L numbers "in the RFF-segment of group grp1"; grp1 `RFF` only allows `VON`; BM/BN are in grp2 `RFF`. Editorial slip? | |
+| Q-V2-STR-1 | p. 13 vs p. 48 | grp2 max repetition: ch. 4 `C99999`, ch. 7 diagram `C9999` (diagram captioned "BAPLIE 2.1"). Why-BAPLIE-3 says 2.x allows 9 999. | |
+| Q-V2-STR-2 | pp. 5–6, 12 vs p. 48 | Header `RFF`, header `NAD` and grp1 `FTX` are X ("not to be used") in ch. 4 but appear in the ch. 7 directory diagram (C1/C9/C1). Samples send `NAD+CA` and `RFF+AGO` in the header (EXCELEDI D95B). | Tolerate with info diagnostic (ADR 0002). |
+| Q-V2-STR-3 | p. 13, p. 27, p. 35 | Several grp2 with the same `LOC+147` (flats, half-heights, break-bulk, sandwich stow): no ordering rule (v3 has `RFF+SQ`). Must they be adjacent? Bundles: `EQA` form or duplicated `LOC` + `FTX` comment, both allowed; EQA order "may" give sequence by agreement. | |
+| Q-V2-STR-4 | p. 24, p. 18 | `RFF` (M9) and `MEA` (M9) are mandatory in every grp2, so dummies are sent (`RFF+BM:1`, `MEA+WT++KGM:0`). stowcheck samples omit `RFF`. Error or warning? | |
+| Q-V2-SYN-1 | whole manual | No statement on `UNA`, release character, line breaks or character set beyond "always `UNOA`". ISO 9735 defaults assumed; `UNA` accepted (it is a syntax-level service string). | EXCELEDI sample has `UNA` + CR/LF. |
+
+## Header
+
+| ID | Ref | Question | Evidence |
+|---|---|---|---|
+| Q-V2-BGM-1 | p. 3, ch. 2 | No full/partial or draft/final indicator. ch. 2 says "in general only complete messages"; "exports only" by agreement. 1225 `22` = "final message in a series" is not the v3 stage "final". `meta.messageType` = `unknown`? | |
+| Q-V2-DTM-1 | p. 4, p. 10 | Formats 101/201/301 have 2-digit years; no century rule. 301 time zone "GMT or other" is free text. `FTX+AAY` dates use 303 (`CCYY`). | |
+| Q-V2-TDT-1 | p. 7–8 | C222.1131 `ZZZ` = "mutually defined **or** IMO number": an IMO number can arrive under `ZZZ`/`ZZZ`, indistinguishable from other codes. 8213 is an..9. C040 agencies 20 (BIC) / 166 (SCAC): BIC does not issue carrier codes; what do partners send? | Samples: `MSCU:172:20`, `CRX:172:20`. |
+
+## Stowage cell, equipment, ports
+
+| ID | Ref | Question | Evidence |
+|---|---|---|---|
+| Q-V2-LOC-1 | p. 23 | Ports: examples #1–#3 encode the same route three ways. In #2, `LOC+11` = transshipment port (first POD) and `83` = final; in #1/#3, `11` = final POD. `ports.discharge` therefore cannot tell "port where the vessel unloads it" from "final POD". SMDG recommends #1. | |
+| Q-V2-LOC-2 | p. 22–23 | Terminal in C519 with 1131 `TER` and agency 306, "defined in D.02B and later" while the message is D.95B. Remark 1 says C519 is "only relevant if no UN-locodes are used", contradicting remark 4 (terminal code in C519 beside a UN/LOCODE). §5.2 examples send `LOC+11+CAVAN+VTM` (no `:TER:306`). | |
+| Q-V2-LOC-3 | p. 13 vs pp. 44–45 | `LOC+147` C517.3055 is R, but §5.2 examples send `LOC+147+0020082` without `::5`. | |
+| Q-V2-EQD-1 | p. 26, p. 35 vs pp. 36–41 | Break-bulk reference: §5.1 prose `BB` + POL + 5 digits (`BBDEHAM00001`); `EQD` remark and every example `DEHAM00001`. Examples also reuse `DEHAM00004` for two different pieces (1c, 1e) and give `MEA` 10500 kg for a "105 tons" piece (1d). | Authored fixtures avoid break-bulk. |
+| Q-V2-EQD-2 | p. 25 vs pp. 27, 38–41 | Ids must be "one continuous string" but examples use `ECTU 4235876`, `ABCD 3223899` (space). Example ids mostly fail the ISO 6346 check digit (`ABCU1234567`, `DEFU1234567`, `SCXU2387653`, `ECTU4246733`); `HALO…` is not a U-category id. Size codes `4361`, `4960` are pre-1995 ISO codes. | Checked with the throwaway M1c script. |
+| Q-V2-EQD-3 | p. 25 | No way to declare an id as non-ISO (no C237.1131). The validator can only report "invalid ISO" vs v3's "declared non-ISO". | README §8.2. |
+| Q-V2-EQD-4 | p. 26 | EQD remark 3 refers to "chapter 3, paragraph 3.1 Break-bulk cargo" (it is ch. 5.1). §5.1 says break-bulk "is to be identified as B/B in segment FTX" but examples only use `FTX+AAA+++1 PIECE MACHINERY`; `EQD+BB` is the only machine marker. | |
+| Q-V2-NAD-1 | p. 28 | grp3 `NAD` allows only `CA` (carrier of the cargo). Samples send `NAD+CF`. Is v2 `CA` the same party as v3 `CF` (container operator)? Mapping keeps the qualifier. | EXCELEDI D95B. |
+
+## Weights, reefer, dimensions, DG, free text
+
+| ID | Ref | Question | Evidence |
+|---|---|---|---|
+| Q-V2-MEA-1 | p. 18, p. 42 | `VGM` is placed in **6311** (measurement application qualifier, `MEA+VGM++KGM:n`), but the manual's own note says code VGM was introduced in D.15B for **6313**. Strict D.95B validators reject 6311 = `VGM`. May a unit carry both `WT` and `VGM`? §5.2 implies exactly one. | stowcheck samples use `MEA+VGM`. |
+| Q-V2-MEA-2 | p. 42, p. 27 | VGM with several containers in one cell "needs bilateral agreement"; a bundle's `MEA` is the total of all units: can it be `VGM`? | |
+| Q-V2-TMP-1 | pp. 20–21 | `RNG` 6167 = `4` ("quantity range") while v3 and the samples use `5` (temperature range). Accept 5 in v2? `TMP` n3 with sign and decimals (`-02.5`, `004`): leading zeros and tenths are allowed, so `-18.0` and `-018` are both valid. | EXCELEDI: `RNG+5`. |
+| Q-V2-DIM-1 | p. 19 | Over-height is `DIM+9` (v3 uses 13, and v3 9 is undefined). Reference for left/right and front/back is not given (same as Q-DIM-3). `DIM+10` = all external dimensions of non-ISO equipment vs v3 10 = length only. | |
+| Q-V2-DGS-1 | pp. 29–31 | C236: three "label markings" for subsidiary labels, but not whether the primary class is repeated first (v3 repeats it). 8078 = IMDG Code page number (edition-dependent, meaningless today). EmS an..6 cannot hold `F-E,S-E`. One `FTX` per `DGS`; `NIL` when only net weight / reference is sent. | |
+| Q-V2-FTX-1 | pp. 16–17 | `FTX+HAN`/`CLR`/`SIN` code tables have no list qualifier and no relation to the SMDG `HANDLING` list used by v3; codes overlap in shape only (v2 `OD` vs v3 `OND`). `AAA` is limited to 20 characters although 4440 is an..70. | Kept untranslated with a v2 list marker. |
+| Q-V2-EXM-1 | pp. 24, 36–45 | Example typos: `RFF+ET+0120106` (plus instead of colon, p. 24); §5.2 examples use the typographic apostrophe `’` as segment terminator; `LOC+147` without agency (Q-V2-LOC-3). | Examples are not normative (ADR 0002). |
