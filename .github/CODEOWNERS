@@ -1,0 +1,8 @@
+# Default owner for everything. Replace TON_PSEUDO with your GitHub username.
+*                       @TON_PSEUDO
+
+# Critical areas
+/packages/core/         @TON_PSEUDO
+/packages/validate/     @TON_PSEUDO
+/data/                  @TON_PSEUDO
+/.github/               @TON_PSEUDO

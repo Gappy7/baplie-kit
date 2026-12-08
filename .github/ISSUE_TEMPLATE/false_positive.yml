@@ -1,0 +1,30 @@
+name: Validation false positive / false negative
+description: A rule fires when it shouldn't (or doesn't fire when it should)
+labels: [validator, triage]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Rule ID
+      placeholder: "BPL-POS-003"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [False positive, False negative]
+    validations:
+      required: true
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Minimal anonymized snippet
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference
+      description: MIG section, SMDG recommendation or industry practice supporting your expectation.

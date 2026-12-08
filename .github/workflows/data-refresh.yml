@@ -1,0 +1,35 @@
+name: Refresh reference data
+
+on:
+  schedule:
+    - cron: "23 4 1 * *"   # monthly
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm data:fetch
+      - run: pnpm data:build
+      - run: pnpm --filter @baplie-kit/core test
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/refdata-refresh
+          commit-message: "chore(refdata): refresh reference datasets"
+          title: "chore(refdata): refresh reference datasets"
+          body: |
+            Automated monthly refresh of external reference datasets (see `data/sources.yaml`).
+            Review the diff and the license fields before merging.
+          labels: data, automated

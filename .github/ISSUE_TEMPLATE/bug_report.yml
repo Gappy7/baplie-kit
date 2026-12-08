@@ -1,0 +1,44 @@
+name: Bug report
+description: Something parses, validates or renders incorrectly
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Never attach real operational BAPLIE files.**
+        Reduce the problem to a minimal, anonymized snippet (fake container numbers, generic ports).
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options: [edifact, core, validate, diff, query, refdata, vessel, synth, cli, mcp, viewer, skill, other]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "0.3.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: baplie
+    attributes:
+      label: BAPLIE version
+      options: ["2.x (D.95B)", "3.x (D.13B)", "unknown", "n/a"]
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Minimal anonymized EDIFACT snippet
+      render: text
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "OS, Node version, browser (for viewer)"
