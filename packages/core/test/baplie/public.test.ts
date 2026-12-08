@@ -1,11 +1,12 @@
 /// <reference types="node" />
 import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { parseBaplie } from "../../src/index.js";
 
 // Third-party samples: independent check of the mapper (docs/testing-strategy.md). Not
 // redistributable, so they are fetched by `pnpm data:fetch`; absent locally → skipped.
-const root = new URL("../../../../fixtures/public/", import.meta.url).pathname;
+const root = fileURLToPath(new URL("../../../../fixtures/public/", import.meta.url));
 const load = (p: string) => new Uint8Array(readFileSync(`${root}${p}`));
 const has = (p: string) => existsSync(`${root}${p}`);
 

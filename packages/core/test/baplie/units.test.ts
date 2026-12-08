@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { parseDateValue, parseInterchangeDate } from "../../src/baplie/dates.js";
 import {
@@ -25,7 +26,7 @@ describe("iso6346", () => {
     expect(checkDigit("short")).toBeUndefined();
   });
   it("accepts every id of the authored v3 fixtures declared as 6346", () => {
-    const d = new URL("../../../../fixtures/authored/v3/", import.meta.url).pathname;
+    const d = fileURLToPath(new URL("../../../../fixtures/authored/v3/", import.meta.url));
     const bad: string[] = [];
     for (const f of readdirSync(d).filter((x) => x.endsWith(".edi"))) {
       for (const m of readFileSync(d + f, "latin1").matchAll(/EQD\+CN\+([A-Z0-9]+):6346/g)) {

@@ -1,0 +1,458 @@
+{
+  "plan": {
+    "meta": {
+      "bapliVersion": "3.1",
+      "family": "v3",
+      "scope": "full",
+      "stage": "final",
+      "interchange": {
+        "charset": "UNOA",
+        "sender": "KITSENDER",
+        "recipient": "KITRECIPIENT",
+        "controlRef": "KITIC6",
+        "preparedAt": {
+          "raw": "2612080930",
+          "format": "YYMMDDHHMM"
+        }
+      },
+      "messageRef": "KITM6",
+      "directory": "D13B",
+      "associationCode": "SMDG31"
+    },
+    "voyage": {
+      "vessel": {
+        "operator": {
+          "code": "CMA",
+          "list": "LINES",
+          "agency": "306"
+        },
+        "name": "KIT TEST TWO",
+        "imo": "9999993"
+      },
+      "dates": {
+        "atd": {
+          "raw": "202612081000",
+          "format": "203",
+          "iso": "2026-12-08T10:00"
+        },
+        "eta": {
+          "raw": "202612100600",
+          "format": "203",
+          "iso": "2026-12-10T06:00"
+        }
+      },
+      "voyageNumber": "KV028W",
+      "loadingVoyage": "KV028E",
+      "portOfDeparture": {
+        "unlocode": "DEHAM"
+      },
+      "nextPortOfCall": {
+        "unlocode": "NLRTM"
+      }
+    },
+    "locations": [
+      {
+        "position": {
+          "raw": "0010282",
+          "scheme": "iso9711",
+          "bay": 1,
+          "row": 2,
+          "tier": 82,
+          "iso9711": "0010282",
+          "deck": "deck"
+        },
+        "status": "occupied",
+        "equipment": [
+          {
+            "idKind": "iso6346",
+            "kind": "CN",
+            "sizeTypePartial": false,
+            "weights": {
+              "vgmKg": 18450
+            },
+            "ports": {
+              "other": [],
+              "loading": {
+                "unlocode": "DEHAM"
+              },
+              "discharge": {
+                "unlocode": "NLRTM",
+                "terminal": "RWG"
+              }
+            },
+            "dangerousGoods": [],
+            "handling": [],
+            "attributes": [],
+            "bookingRefs": [
+              "BKG6001"
+            ],
+            "freeTexts": [
+              {
+                "qualifier": "AAA",
+                "text": "KIT TEST GOODS"
+              }
+            ],
+            "attached": [],
+            "source": {
+              "segmentIndex": 12,
+              "segmentCount": 6,
+              "line": 1,
+              "column": 312
+            },
+            "id": "KITU6000012",
+            "idList": "6346",
+            "sizeType": "22G1",
+            "lengthFt": 20,
+            "heightCode": "2",
+            "typeGroup": "G",
+            "fullEmpty": "full"
+          }
+        ],
+        "source": {
+          "segmentIndex": 11,
+          "segmentCount": 8,
+          "line": 1,
+          "column": 289
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 11,
+            "segmentCount": 8,
+            "line": 1,
+            "column": 289
+          }
+        ],
+        "declaredCount": 1
+      },
+      {
+        "position": {
+          "raw": "0020484",
+          "scheme": "iso9711",
+          "bay": 2,
+          "row": 4,
+          "tier": 84,
+          "iso9711": "0020484",
+          "deck": "deck"
+        },
+        "status": "occupied",
+        "equipment": [
+          {
+            "idKind": "iso6346",
+            "kind": "CN",
+            "sizeTypePartial": false,
+            "weights": {
+              "grossKg": 24800
+            },
+            "ports": {
+              "other": [],
+              "loading": {
+                "unlocode": "DEHAM"
+              },
+              "discharge": {
+                "unlocode": "BEANR"
+              },
+              "finalDestination": {
+                "unlocode": "FRPAR"
+              }
+            },
+            "dangerousGoods": [],
+            "handling": [],
+            "attributes": [],
+            "bookingRefs": [],
+            "freeTexts": [],
+            "attached": [],
+            "source": {
+              "segmentIndex": 20,
+              "segmentCount": 7,
+              "line": 1,
+              "column": 484
+            },
+            "id": "KITU6000028",
+            "idList": "6346",
+            "sizeType": "45R1",
+            "lengthFt": 40,
+            "heightCode": "5",
+            "typeGroup": "R",
+            "fullEmpty": "full",
+            "reefer": {
+              "active": true,
+              "schedule": [
+                {
+                  "setTemp": {
+                    "value": -18.5,
+                    "unit": "CEL"
+                  },
+                  "range": {
+                    "unit": "CEL",
+                    "min": -20,
+                    "max": -16
+                  }
+                }
+              ],
+              "setTemp": {
+                "value": -18.5,
+                "unit": "CEL"
+              },
+              "range": {
+                "unit": "CEL",
+                "min": -20,
+                "max": -16
+              }
+            }
+          }
+        ],
+        "source": {
+          "segmentIndex": 19,
+          "segmentCount": 9,
+          "line": 1,
+          "column": 461
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 19,
+            "segmentCount": 9,
+            "line": 1,
+            "column": 461
+          }
+        ],
+        "declaredCount": 1
+      },
+      {
+        "position": {
+          "raw": "0030304",
+          "scheme": "iso9711",
+          "bay": 3,
+          "row": 3,
+          "tier": 4,
+          "iso9711": "0030304",
+          "deck": "hold"
+        },
+        "status": "occupied",
+        "equipment": [
+          {
+            "idKind": "iso6346",
+            "kind": "CN",
+            "sizeTypePartial": false,
+            "weights": {
+              "grossKg": 21300
+            },
+            "ports": {
+              "other": [],
+              "loading": {
+                "unlocode": "DEHAM"
+              },
+              "discharge": {
+                "unlocode": "NLRTM"
+              }
+            },
+            "dangerousGoods": [
+              {
+                "regulation": "IMD",
+                "subsidiaryRisks": [],
+                "segregationGroups": [],
+                "specialHazards": [],
+                "measurements": [],
+                "contacts": [],
+                "imdgClass": "3",
+                "amendment": "36-12",
+                "unNumber": "1263",
+                "flashpoint": {
+                  "value": 23,
+                  "unit": "CEL"
+                },
+                "packingGroup": "3",
+                "emsNumber": "F-E",
+                "mfag": "310",
+                "properShippingName": "PAINT"
+              }
+            ],
+            "handling": [],
+            "attributes": [],
+            "bookingRefs": [],
+            "freeTexts": [],
+            "attached": [],
+            "source": {
+              "segmentIndex": 29,
+              "segmentCount": 6,
+              "line": 1,
+              "column": 651
+            },
+            "id": "KITU6000033",
+            "idList": "6346",
+            "sizeType": "22G1",
+            "lengthFt": 20,
+            "heightCode": "2",
+            "typeGroup": "G",
+            "fullEmpty": "full"
+          }
+        ],
+        "source": {
+          "segmentIndex": 28,
+          "segmentCount": 8,
+          "line": 1,
+          "column": 628
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 28,
+            "segmentCount": 8,
+            "line": 1,
+            "column": 628
+          }
+        ],
+        "declaredCount": 1
+      },
+      {
+        "position": {
+          "raw": "0050006",
+          "scheme": "iso9711",
+          "bay": 5,
+          "row": 0,
+          "tier": 6,
+          "iso9711": "0050006",
+          "deck": "hold"
+        },
+        "status": "occupied",
+        "equipment": [
+          {
+            "idKind": "iso6346",
+            "kind": "CN",
+            "sizeTypePartial": false,
+            "weights": {
+              "vgmKg": 22600
+            },
+            "ports": {
+              "other": [],
+              "loading": {
+                "unlocode": "DEHAM"
+              },
+              "discharge": {
+                "unlocode": "NLRTM"
+              }
+            },
+            "dangerousGoods": [],
+            "handling": [],
+            "attributes": [],
+            "bookingRefs": [],
+            "freeTexts": [],
+            "attached": [],
+            "source": {
+              "segmentIndex": 37,
+              "segmentCount": 5,
+              "line": 1,
+              "column": 844
+            },
+            "id": "KITU6000049",
+            "idList": "6346",
+            "sizeType": "42U1",
+            "lengthFt": 40,
+            "heightCode": "2",
+            "typeGroup": "U",
+            "fullEmpty": "full",
+            "oog": {
+              "height": {
+                "value": 25,
+                "unit": "CMT"
+              }
+            }
+          }
+        ],
+        "source": {
+          "segmentIndex": 36,
+          "segmentCount": 7,
+          "line": 1,
+          "column": 821
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 36,
+            "segmentCount": 7,
+            "line": 1,
+            "column": 821
+          }
+        ],
+        "declaredCount": 1
+      },
+      {
+        "position": {
+          "raw": "0060282",
+          "scheme": "iso9711",
+          "bay": 6,
+          "row": 2,
+          "tier": 82,
+          "iso9711": "0060282",
+          "deck": "deck"
+        },
+        "status": "occupied",
+        "equipment": [
+          {
+            "idKind": "iso6346",
+            "kind": "CN",
+            "sizeTypePartial": false,
+            "weights": {
+              "grossKg": 2250
+            },
+            "ports": {
+              "other": [],
+              "loading": {
+                "unlocode": "DEHAM"
+              },
+              "discharge": {
+                "unlocode": "NLRTM"
+              }
+            },
+            "dangerousGoods": [],
+            "handling": [],
+            "attributes": [],
+            "bookingRefs": [],
+            "freeTexts": [],
+            "attached": [],
+            "source": {
+              "segmentIndex": 44,
+              "segmentCount": 4,
+              "line": 1,
+              "column": 980
+            },
+            "id": "KITU6000054",
+            "idList": "6346",
+            "sizeType": "22G1",
+            "lengthFt": 20,
+            "heightCode": "2",
+            "typeGroup": "G",
+            "fullEmpty": "empty"
+          }
+        ],
+        "source": {
+          "segmentIndex": 43,
+          "segmentCount": 6,
+          "line": 1,
+          "column": 957
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 43,
+            "segmentCount": 6,
+            "line": 1,
+            "column": 957
+          }
+        ],
+        "declaredCount": 1
+      }
+    ],
+    "source": {
+      "segmentIndex": 1,
+      "segmentCount": 49,
+      "line": 1,
+      "column": 54
+    },
+    "extensions": {
+      "documentNumber": "KITM6",
+      "messageDate": {
+        "raw": "202612080930",
+        "format": "203",
+        "iso": "2026-12-08T09:30"
+      }
+    }
+  },
+  "diagnostics": []
+}

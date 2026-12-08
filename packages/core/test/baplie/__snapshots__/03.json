@@ -1,0 +1,412 @@
+{
+  "plan": {
+    "meta": {
+      "bapliVersion": "3.1",
+      "family": "v3",
+      "scope": "full",
+      "stage": "final",
+      "interchange": {
+        "charset": "UNOA",
+        "sender": "KITSENDER",
+        "recipient": "KITRECIPIENT",
+        "controlRef": "KITIC3",
+        "preparedAt": {
+          "raw": "2612080930",
+          "format": "YYMMDDHHMM"
+        }
+      },
+      "messageRef": "KITM3",
+      "directory": "D13B",
+      "associationCode": "SMDG31"
+    },
+    "voyage": {
+      "vessel": {
+        "operator": {
+          "code": "CMA",
+          "list": "LINES",
+          "agency": "306"
+        },
+        "name": "KIT TEST ONE",
+        "imo": "9999993"
+      },
+      "dates": {
+        "atd": {
+          "raw": "202612081000",
+          "format": "203",
+          "iso": "2026-12-08T10:00"
+        },
+        "eta": {
+          "raw": "202612100600",
+          "format": "203",
+          "iso": "2026-12-10T06:00"
+        }
+      },
+      "voyageNumber": "KV003W",
+      "loadingVoyage": "KV003E",
+      "portOfDeparture": {
+        "unlocode": "DEHAM"
+      },
+      "nextPortOfCall": {
+        "unlocode": "NLRTM"
+      }
+    },
+    "locations": [
+      {
+        "position": {
+          "raw": "0140182",
+          "scheme": "iso9711",
+          "bay": 14,
+          "row": 1,
+          "tier": 82,
+          "iso9711": "0140182",
+          "deck": "deck"
+        },
+        "status": "occupied",
+        "equipment": [
+          {
+            "idKind": "iso6346",
+            "kind": "CN",
+            "sizeTypePartial": false,
+            "weights": {
+              "vgmKg": 9200
+            },
+            "ports": {
+              "other": [],
+              "loading": {
+                "unlocode": "DEHAM"
+              },
+              "discharge": {
+                "unlocode": "NLRTM"
+              }
+            },
+            "dangerousGoods": [
+              {
+                "regulation": "IMD",
+                "subsidiaryRisks": [],
+                "segregationGroups": [],
+                "specialHazards": [
+                  "FLVAP"
+                ],
+                "measurements": [
+                  {
+                    "qualifier": "AAA",
+                    "unit": "KGM",
+                    "value": 3
+                  }
+                ],
+                "contacts": [
+                  {
+                    "function": "HE",
+                    "name": "KIT TEST SAFETY DESK",
+                    "comms": [
+                      {
+                        "means": "EM",
+                        "value": "DG.DESK(A)EXAMPLE.INVALID"
+                      },
+                      {
+                        "means": "TE",
+                        "value": "+00000000"
+                      }
+                    ]
+                  }
+                ],
+                "imdgClass": "3",
+                "amendment": "36-12",
+                "unNumber": "1263",
+                "flashpoint": {
+                  "value": 17,
+                  "unit": "CEL"
+                },
+                "packingGroup": "2",
+                "emsNumber": "F-E,S-E",
+                "aggregateState": "L",
+                "properShippingName": "PAINT",
+                "specialQuantity": "TLQ",
+                "bookingRef": "KIT001/ANS"
+              }
+            ],
+            "handling": [
+              {
+                "code": "OND",
+                "list": "HANDLING"
+              }
+            ],
+            "attributes": [],
+            "bookingRefs": [],
+            "freeTexts": [],
+            "attached": [],
+            "source": {
+              "segmentIndex": 13,
+              "segmentCount": 17,
+              "line": 1,
+              "column": 333
+            },
+            "id": "DMYU2000050",
+            "idList": "6346",
+            "sizeType": "42G1",
+            "lengthFt": 40,
+            "heightCode": "2",
+            "typeGroup": "G",
+            "fullEmpty": "full",
+            "operator": {
+              "code": "CMA",
+              "list": "LINES",
+              "agency": "306"
+            },
+            "extensions": {
+              "hsCodes": [
+                "32"
+              ]
+            }
+          }
+        ],
+        "source": {
+          "segmentIndex": 12,
+          "segmentCount": 19,
+          "line": 1,
+          "column": 310
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 12,
+            "segmentCount": 19,
+            "line": 1,
+            "column": 310
+          }
+        ],
+        "declaredCount": 1
+      },
+      {
+        "position": {
+          "raw": "0140482",
+          "scheme": "iso9711",
+          "bay": 14,
+          "row": 4,
+          "tier": 82,
+          "iso9711": "0140482",
+          "deck": "deck"
+        },
+        "status": "occupied",
+        "equipment": [
+          {
+            "idKind": "iso6346",
+            "kind": "CN",
+            "sizeTypePartial": false,
+            "weights": {
+              "grossKg": 23400
+            },
+            "ports": {
+              "other": [],
+              "loading": {
+                "unlocode": "DEHAM"
+              },
+              "discharge": {
+                "unlocode": "BEANR"
+              }
+            },
+            "dangerousGoods": [
+              {
+                "regulation": "IMD",
+                "subsidiaryRisks": [],
+                "segregationGroups": [
+                  ".1"
+                ],
+                "specialHazards": [],
+                "measurements": [
+                  {
+                    "qualifier": "AAA",
+                    "unit": "KGM",
+                    "value": 15000
+                  }
+                ],
+                "contacts": [
+                  {
+                    "function": "HE",
+                    "name": "KIT TEST SAFETY DESK",
+                    "comms": [
+                      {
+                        "means": "EM",
+                        "value": "DG.DESK(A)EXAMPLE.INVALID"
+                      },
+                      {
+                        "means": "TE",
+                        "value": "+00000000"
+                      }
+                    ]
+                  }
+                ],
+                "imdgClass": "8",
+                "amendment": "36-12",
+                "unNumber": "1789",
+                "packingGroup": "2",
+                "emsNumber": "F-A,S-B",
+                "aggregateState": "L",
+                "properShippingName": "HYDROCHLORIC ACID",
+                "bookingRef": "KIT002/ANS"
+              },
+              {
+                "regulation": "IMD",
+                "subsidiaryRisks": [],
+                "segregationGroups": [],
+                "specialHazards": [
+                  "P"
+                ],
+                "measurements": [
+                  {
+                    "qualifier": "AAA",
+                    "unit": "KGM",
+                    "value": 1800
+                  }
+                ],
+                "contacts": [],
+                "imdgClass": "9",
+                "amendment": "36-12",
+                "unNumber": "3082",
+                "packingGroup": "3",
+                "emsNumber": "F-A,S-F",
+                "aggregateState": "L",
+                "properShippingName": "ENVIRONMENTALLY HAZARDOUS SUBSTANCE, LIQUID, N.O.S.",
+                "technicalName": "KIT TEST SOLVENT",
+                "bookingRef": "KIT003/ANS"
+              }
+            ],
+            "handling": [],
+            "attributes": [],
+            "bookingRefs": [],
+            "freeTexts": [],
+            "attached": [],
+            "source": {
+              "segmentIndex": 32,
+              "segmentCount": 21,
+              "line": 1,
+              "column": 818
+            },
+            "id": "DMYU2000066",
+            "idList": "6346",
+            "sizeType": "42G1",
+            "lengthFt": 40,
+            "heightCode": "2",
+            "typeGroup": "G",
+            "fullEmpty": "full",
+            "operator": {
+              "code": "CMA",
+              "list": "LINES",
+              "agency": "306"
+            }
+          }
+        ],
+        "source": {
+          "segmentIndex": 31,
+          "segmentCount": 23,
+          "line": 1,
+          "column": 795
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 31,
+            "segmentCount": 23,
+            "line": 1,
+            "column": 795
+          }
+        ],
+        "declaredCount": 1
+      },
+      {
+        "position": {
+          "raw": "0140282",
+          "scheme": "iso9711",
+          "bay": 14,
+          "row": 2,
+          "tier": 82,
+          "iso9711": "0140282",
+          "deck": "deck"
+        },
+        "status": "occupied",
+        "equipment": [
+          {
+            "idKind": "iso6346",
+            "kind": "CN",
+            "sizeTypePartial": false,
+            "weights": {
+              "vgmKg": 19800
+            },
+            "ports": {
+              "other": [],
+              "loading": {
+                "unlocode": "DEHAM"
+              },
+              "discharge": {
+                "unlocode": "NLRTM"
+              }
+            },
+            "dangerousGoods": [],
+            "handling": [],
+            "attributes": [],
+            "bookingRefs": [],
+            "freeTexts": [],
+            "attached": [],
+            "source": {
+              "segmentIndex": 55,
+              "segmentCount": 5,
+              "line": 1,
+              "column": 1525
+            },
+            "id": "DMYU2000071",
+            "idList": "6346",
+            "sizeType": "42G1",
+            "lengthFt": 40,
+            "heightCode": "2",
+            "typeGroup": "G",
+            "fullEmpty": "full",
+            "operator": {
+              "code": "CMA",
+              "list": "LINES",
+              "agency": "306"
+            }
+          }
+        ],
+        "source": {
+          "segmentIndex": 54,
+          "segmentCount": 7,
+          "line": 1,
+          "column": 1502
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 54,
+            "segmentCount": 7,
+            "line": 1,
+            "column": 1502
+          }
+        ],
+        "declaredCount": 1
+      }
+    ],
+    "source": {
+      "segmentIndex": 1,
+      "segmentCount": 61,
+      "line": 1,
+      "column": 54
+    },
+    "extensions": {
+      "documentNumber": "KITM3",
+      "messageDate": {
+        "raw": "202612080930",
+        "format": "203",
+        "iso": "2026-12-08T09:30"
+      },
+      "parties": [
+        {
+          "qualifier": "CA",
+          "party": {
+            "code": "CMA",
+            "list": "LINES",
+            "agency": "306"
+          },
+          "contacts": []
+        }
+      ]
+    }
+  },
+  "diagnostics": []
+}

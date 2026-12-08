@@ -1,0 +1,237 @@
+{
+  "plan": {
+    "meta": {
+      "bapliVersion": "2.2",
+      "family": "v2",
+      "scope": "unknown",
+      "stage": "unknown",
+      "interchange": {
+        "charset": "UNOA",
+        "sender": "KITSENDER",
+        "recipient": "KITRECIPIENT",
+        "controlRef": "KITIC27",
+        "communicationsAgreementId": "CMA",
+        "preparedAt": {
+          "raw": "2612080930",
+          "format": "YYMMDDHHMM"
+        }
+      },
+      "messageRef": "KITM27",
+      "directory": "D95B",
+      "associationCode": "SMDG22"
+    },
+    "voyage": {
+      "vessel": {
+        "operator": {
+          "code": "CMA",
+          "list": "172",
+          "agency": "ZZZ"
+        },
+        "name": "KIT TEST TWO",
+        "imo": "9999993"
+      },
+      "dates": {
+        "atd": {
+          "raw": "2612081000",
+          "format": "201"
+        },
+        "eta": {
+          "raw": "2612100600",
+          "format": "201"
+        }
+      },
+      "voyageNumber": "KV027W",
+      "portOfDeparture": {
+        "unlocode": "SGSIN"
+      },
+      "nextPortOfCall": {
+        "unlocode": "CNSHA"
+      },
+      "loadingVoyage": "KV027E"
+    },
+    "locations": [
+      {
+        "position": {
+          "raw": "0010282",
+          "scheme": "iso9711",
+          "bay": 1,
+          "row": 2,
+          "tier": 82,
+          "iso9711": "0010282",
+          "deck": "deck"
+        },
+        "status": "occupied",
+        "equipment": [
+          {
+            "idKind": "iso6346",
+            "kind": "CN",
+            "sizeTypePartial": false,
+            "weights": {
+              "vgmKg": 14500
+            },
+            "ports": {
+              "other": [],
+              "loading": {
+                "unlocode": "SGSIN"
+              },
+              "discharge": {
+                "unlocode": "CNSHA"
+              }
+            },
+            "dangerousGoods": [],
+            "handling": [],
+            "attributes": [],
+            "bookingRefs": [],
+            "freeTexts": [],
+            "attached": [],
+            "source": {
+              "segmentIndex": 10,
+              "segmentCount": 7,
+              "line": 11,
+              "column": 1
+            },
+            "id": "TSTU2700017",
+            "sizeType": "22G1",
+            "lengthFt": 20,
+            "heightCode": "2",
+            "typeGroup": "G",
+            "fullEmpty": "full",
+            "extensions": {
+              "parties": [
+                {
+                  "qualifier": "CA",
+                  "party": {
+                    "code": "CMA",
+                    "list": "172",
+                    "agency": "ZZZ"
+                  },
+                  "contacts": []
+                }
+              ]
+            }
+          }
+        ],
+        "source": {
+          "segmentIndex": 10,
+          "segmentCount": 7,
+          "line": 11,
+          "column": 1
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 10,
+            "segmentCount": 7,
+            "line": 11,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "position": {
+          "raw": "0020482",
+          "scheme": "iso9711",
+          "bay": 2,
+          "row": 4,
+          "tier": 82,
+          "iso9711": "0020482",
+          "deck": "deck"
+        },
+        "status": "occupied",
+        "equipment": [
+          {
+            "idKind": "iso6346",
+            "kind": "CN",
+            "sizeTypePartial": false,
+            "weights": {
+              "grossKg": 3900
+            },
+            "ports": {
+              "other": [],
+              "loading": {
+                "unlocode": "SGSIN"
+              },
+              "discharge": {
+                "unlocode": "CNSHA"
+              }
+            },
+            "dangerousGoods": [],
+            "handling": [],
+            "attributes": [],
+            "bookingRefs": [],
+            "freeTexts": [],
+            "attached": [],
+            "source": {
+              "segmentIndex": 17,
+              "segmentCount": 7,
+              "line": 18,
+              "column": 1
+            },
+            "id": "TSTU2700022",
+            "sizeType": "45G1",
+            "lengthFt": 40,
+            "heightCode": "5",
+            "typeGroup": "G",
+            "fullEmpty": "empty",
+            "extensions": {
+              "parties": [
+                {
+                  "qualifier": "CA",
+                  "party": {
+                    "code": "CMA",
+                    "list": "172",
+                    "agency": "ZZZ"
+                  },
+                  "contacts": []
+                }
+              ]
+            }
+          }
+        ],
+        "source": {
+          "segmentIndex": 17,
+          "segmentCount": 7,
+          "line": 18,
+          "column": 1
+        },
+        "sourceGroups": [
+          {
+            "segmentIndex": 17,
+            "segmentCount": 7,
+            "line": 18,
+            "column": 1
+          }
+        ]
+      }
+    ],
+    "source": {
+      "segmentIndex": 1,
+      "segmentCount": 24,
+      "line": 2,
+      "column": 1
+    },
+    "extensions": {
+      "documentNumber": "KITM27",
+      "messageFunction": "9",
+      "messageDate": {
+        "raw": "2612080930",
+        "format": "201"
+      }
+    }
+  },
+  "diagnostics": [
+    {
+      "ruleId": "BPL-SYN-009",
+      "severity": "info",
+      "message": "Known variant accepted: DTM format 101/201/301 with a 2-digit year: no century assumed, no ISO value (3 occurrences)",
+      "migRef": "Q-V2-DTM-1",
+      "location": {
+        "source": {
+          "segmentIndex": 3,
+          "segmentCount": 1,
+          "line": 4,
+          "column": 1
+        }
+      }
+    }
+  ]
+}

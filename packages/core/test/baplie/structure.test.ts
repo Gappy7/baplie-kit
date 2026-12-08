@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { parseBaplie } from "../../src/index.js";
@@ -119,7 +120,7 @@ describe("version detection", () => {
     expect(ids(r)).not.toContain("BPL-SYN-001");
   });
   it("v2 messages (SMDG22) are recognised and mapped (M2c)", () => {
-    const d = new URL("../../../../fixtures/authored/v2/", import.meta.url).pathname;
+    const d = fileURLToPath(new URL("../../../../fixtures/authored/v2/", import.meta.url));
     const r = parseBaplie(readFileSync(`${d}01-sizes-vgm-empty.edi`));
     expect(r.plan.meta).toMatchObject({ family: "v2", bapliVersion: "2.2" });
     expect(r.plan.locations).toHaveLength(7);
