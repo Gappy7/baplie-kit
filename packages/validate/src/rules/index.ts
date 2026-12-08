@@ -1,5 +1,6 @@
 import type { AnyRule } from "../types.js";
 import { rule as bpleqd001 } from "./eqd/BPL-EQD-001.js";
+import { rule as bpleqd002 } from "./eqd/BPL-EQD-002.js";
 import { rule as bplpos002 } from "./pos/BPL-POS-002.js";
 import { rule as bplpos003 } from "./pos/BPL-POS-003.js";
 import { rule as bplpos004 } from "./pos/BPL-POS-004.js";
@@ -12,6 +13,7 @@ import { rule as bplwgt003 } from "./wgt/BPL-WGT-003.js";
 /** Built-in rules, in id order. */
 export const RULES: readonly AnyRule[] = [
   bpleqd001,
+  bpleqd002,
   bplpos002,
   bplpos003,
   bplpos004,

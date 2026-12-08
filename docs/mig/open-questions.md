@@ -60,6 +60,7 @@ Suggested resolution routes: SMDG secretariat (`secretariat@smdg.org`), the SMDG
 | Q-EQD-3 | pos 00270/00260 | Empty containers: must they carry a gross-mass `MEA` (R) and an operator `NAD+CF`? Weight of an empty = tare, but whether `AET` or `T` is expected is not stated. | pos 00270 note: "Required for specification of equipment's weight". |
 | Q-EQD-4 | pos 00250 | `%` placeholders in size/type: allowed only in chars 3–4? A fully unknown size is not allowed (first two chars required). Is `L5%%`/`22%%` accepted by ISO-based validation of bay parity? | pos 00250 note. |
 | Q-EQD-5 | §5.4.8 | `NONE`-prefix rules (`NONE9000122`, `NONE001`) vs `CNID` marking `U9000122` (valid-looking ISO prefix, no check digit): is an id with 4-letter prefix and no valid check digit `CNID` or invalid ISO? Distinguishing "declared non-ISO" from "invalid ISO" depends on 1131. | §5.4.8, SMDG Rec. #2 (not in repo). |
+| Q-EQD-6 | pos 00250 | The MIG says "ISO 6346 id" but lists no category letters. README §11.4 allows `U`, `J`, `Z`, `R`; `core` accepts `U`, `J`, `Z` for the ISO shape. Is `R` valid, and is an id with another category a keying error or non-ISO? `BPL-EQD-002` follows the README and defaults to warning. | SMDG Rec. #2, ISO 6346 (not in repo). |
 
 ## Measurements, dimensions
 
