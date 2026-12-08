@@ -20,7 +20,8 @@
   "scripts": {
     "build": "tsdown",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "bench": "tsdown && node bench/tokenize.mjs"
   },
   "repository": {
     "type": "git",
@@ -31,5 +32,8 @@
   "bugs": {
     "url": "https://github.com/Gappy7/baplie-kit/issues"
   },
-  "homepage": "https://github.com/Gappy7/baplie-kit#readme"
+  "homepage": "https://github.com/Gappy7/baplie-kit#readme",
+  "devDependencies": {
+    "fast-check": "^4.11.0"
+  }
 }
