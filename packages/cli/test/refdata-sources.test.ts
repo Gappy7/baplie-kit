@@ -24,7 +24,10 @@ describe("data/sources.yaml and the builders' source table", () => {
     it(`${dataset}: url, raw file and redistribute flag agree`, () => {
       const s = yaml.sources.find((x) => x.id === src.source);
       expect(s?.dataset).toBe(dataset);
-      expect(s?.download?.[0]?.url).toBe(src.url);
+      const url = s?.download?.[0]?.url as string;
+      // A versioned file name is found on the publisher's page: the manifest holds the last one.
+      if (src.resolve) expect(url).toMatch(new RegExp(src.resolve.pattern.slice(6, -1)));
+      else expect(url).toBe(src.url);
       expect(s?.download?.[0]?.path).toBe(`data/raw/${src.raw}`);
       expect(s?.redistribute).toBe(src.redistribute);
       expect(s?.reason).toBeTruthy();
