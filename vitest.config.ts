@@ -7,10 +7,17 @@ const src = (pkg: string) =>
 export default defineConfig({
   // Resolve workspace packages to source so tests need no prior build.
   resolve: {
-    alias: {
-      "@baplie-kit/core": src("core"),
-      "@baplie-kit/validate": src("validate"),
-    },
+    // Most specific first: a string key also matches as a prefix.
+    alias: [
+      {
+        find: "@baplie-kit/core/refdata",
+        replacement: fileURLToPath(
+          new URL("./packages/core/src/refdata/index.ts", import.meta.url),
+        ),
+      },
+      { find: "@baplie-kit/core", replacement: src("core") },
+      { find: "@baplie-kit/validate", replacement: src("validate") },
+    ],
   },
   test: {
     projects: [
