@@ -1,0 +1,20 @@
+{
+  "pass-v3-close-or-single.edi": [],
+  "pass-v2-single-mass.edi": [],
+  "fail-v3-vgm-deviates.edi": [
+    {
+      "ruleId": "BPL-WGT-004",
+      "severity": "warning",
+      "position": "0010282",
+      "equipmentId": "KITU0000015"
+    }
+  ],
+  "fail-v2-wt-and-vgm-deviate.edi": [
+    {
+      "ruleId": "BPL-WGT-004",
+      "severity": "warning",
+      "position": "0010282",
+      "equipmentId": "KITU0000015"
+    }
+  ]
+}
