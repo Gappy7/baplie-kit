@@ -1,3 +1,4 @@
+export { type Detection, detectFromSegments, detectFromUnh } from "./detect.js";
 export {
   checkDigit,
   hasIso6346Shape,
@@ -30,5 +31,6 @@ export type {
   UnmappedReason,
   UnmappedSegment,
 } from "./model.js";
+export { type ParseOptions, type ParseResult, parseBaplie } from "./parse.js";
 export { deckOfTier, type ParsedPosition, parsePosition } from "./position.js";
 export { decodeSizeType, type SizeTypeInfo } from "./sizetype.js";
