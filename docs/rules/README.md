@@ -12,6 +12,7 @@
 | [BPL-EQD-004](BPL-EQD-004.md) | Size-type code malformed | warning | v2, v3 |
 | [BPL-EQD-005](BPL-EQD-005.md) | Reefer data on a non-reefer size-type | warning | v2, v3 |
 | [BPL-EQD-006](BPL-EQD-006.md) | Full/empty indicator missing | warning | v2, v3 |
+| [BPL-EQD-007](BPL-EQD-007.md) | Operator code not in the SMDG Liner Code List | warning | v3 |
 | [BPL-HDR-001](BPL-HDR-001.md) | Vessel identification missing | warning | v2, v3 |
 | [BPL-HDR-002](BPL-HDR-002.md) | IMO number check digit invalid | error | v2, v3 |
 | [BPL-HDR-003](BPL-HDR-003.md) | Port of departure or next port not a valid UN/LOCODE | error | v2, v3 |

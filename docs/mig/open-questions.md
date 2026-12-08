@@ -159,6 +159,7 @@ Source: SMDG User Manual "BAPLIE" 2.2.1 (06/2016), condensed in [`baplie-2.2.1.m
 | Q-V2-EQD-3 | p. 25 | No way to declare an id as non-ISO (no C237.1131). The validator can only report "invalid ISO" vs v3's "declared non-ISO". | README §8.2. |
 | Q-V2-EQD-4 | p. 26 | EQD remark 3 refers to "chapter 3, paragraph 3.1 Break-bulk cargo" (it is ch. 5.1). §5.1 says break-bulk "is to be identified as B/B in segment FTX" but examples only use `FTX+AAA+++1 PIECE MACHINERY`; `EQD+BB` is the only machine marker. | |
 | Q-V2-NAD-1 | p. 28 | grp3 `NAD` allows only `CA` (carrier of the cargo). Samples send `NAD+CF`. Is v2 `CA` the same party as v3 `CF` (container operator)? Mapping keeps the qualifier. | EXCELEDI D95B. |
+| Q-V2-NAD-2 | p. 28 | v2 `NAD+CA` code lists are 1131 `172` with agency 20 (BIC), 166 (SCAC) or ZZZ (agreed); none is the SMDG Liner Code List of v3 (`LINES`, 306). `BPL-EQD-007` is v3 only and checks only codes sent with `LINES` or agency 306. | p. 28. |
 
 ## Weights, reefer, dimensions, DG, free text
 

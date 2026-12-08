@@ -1,0 +1,20 @@
+{
+  "pass-v3-listed-operator.edi": [],
+  "pass-v3-operator-list-absent-not-checked.edi": [],
+  "fail-v3-unlisted-operator.edi": [
+    {
+      "ruleId": "BPL-EQD-007",
+      "severity": "warning",
+      "position": "0010282",
+      "equipmentId": "KITU0000015"
+    }
+  ],
+  "fail-v3-unlisted-operator-second-unit.edi": [
+    {
+      "ruleId": "BPL-EQD-007",
+      "severity": "warning",
+      "position": "0010482",
+      "equipmentId": "KITU0000020"
+    }
+  ]
+}
