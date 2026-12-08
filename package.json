@@ -14,7 +14,7 @@
     "typecheck": "pnpm -r --if-present typecheck",
     "test": "vitest run",
     "build": "pnpm -r --if-present build",
-    "data:fetch": "node data/scripts/stub.mjs fetch",
+    "data:fetch": "node data/scripts/fetch-fixtures.ts",
     "data:build": "node data/scripts/stub.mjs build",
     "prepare": "lefthook install"
   },
@@ -29,7 +29,8 @@
     "publint": "^0.3.25",
     "tsdown": "^0.23.9",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
   },
   "repository": {
     "type": "git",

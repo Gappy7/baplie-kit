@@ -14,26 +14,48 @@ sources:
     url: https://unece.org/trade/uncefact/unedifact/download
     license: "verify"
     redistribute: unknown
+  # Fetch-only: no explicit redistribution license found (2026-12-08), so files are
+  # downloaded by data/scripts/fetch-fixtures.ts into the gitignored fixtures/public/.
   - id: edifabric-baplie-sample
     url: https://github.com/EdiFabric/EDIFACT-Examples
-    license: "verify"
-    redistribute: unknown
+    license: "none declared in repo (GitHub API: no license); EdiFabric docs page carries no reuse terms"
+    redistribute: false
+    fetch:
+      - url: https://raw.githubusercontent.com/EdiFabric/EDIFACT-Examples/master/Files/EDIFACT/Bayplan.txt
+        path: fixtures/public/edifabric-baplie-sample/Bayplan.edi
+        sha256: b5b70bd6f2e70c5969ceef4d6ad1f4e464f9c4f8efc01e152b437426ac2df691
   - id: jobisez-baplie-sample
-    url: https://edi.jobisez.com
-    license: "verify"
-    redistribute: unknown
+    url: https://edi.jobisez.com/edi/documents/set-id.aspx?transaction=BAPLIE
+    license: "none stated; site is (c) Jobisez LLC"
+    redistribute: false
+    status: no-sample-found  # reachable BAPLIE pages hold only the message directory, no sample message
   - id: cpoint-baplie-barges
-    url: https://www.c-point.be
-    license: "verify"
-    redistribute: unknown
+    url: https://www.c-point.be/file/downloads/mig_baplie_barges_en.pdf
+    license: "none stated; PDF (PSA Antwerp / C-point) now redirects to a Port of Antwerp-Bruges login page"
+    redistribute: false
+    status: not-fetchable  # sample (UNH+13+BAPLIE:D:95B:UN:SMDG20) not extracted; retry with a manually saved PDF
   - id: exceledi-tests
     url: https://github.com/ggilluk/EXCELEDI
-    license: "verify"
-    redistribute: unknown
+    license: "none declared in repo; README says samples are illustrative messages written for its tests"
+    redistribute: false
+    fetch:
+      - url: https://raw.githubusercontent.com/ggilluk/EXCELEDI/HEAD/test/fixtures/BAPLIE_D95B.edi
+        path: fixtures/public/exceledi-tests/BAPLIE_D95B.edi
+        sha256: 0df99c7042b4064f0b066271d60970878f086a711e4880873f19135e22a2d5ae
+      - url: https://raw.githubusercontent.com/ggilluk/EXCELEDI/HEAD/test/fixtures/BAPLIE_D21B.edi
+        path: fixtures/public/exceledi-tests/BAPLIE_D21B.edi
+        sha256: 00347032425c309b476eede590982d7177dbddbb284d0145eca25be1b27e7de0
   - id: stowcheck-samples
     url: https://github.com/VijayPuttarevaiah/stowcheck
-    license: "verify"
-    redistribute: unknown
+    license: "none declared in repo; README says all data is synthetic"
+    redistribute: false
+    fetch:
+      - url: https://raw.githubusercontent.com/VijayPuttarevaiah/stowcheck/HEAD/samples/broken-plan.edi
+        path: fixtures/public/stowcheck-samples/broken-plan.edi
+        sha256: 0a452dd21c9da11e5a80c71edad3fc26fde1c29a772c394f1c50b6f3024f2c36
+      - url: https://raw.githubusercontent.com/VijayPuttarevaiah/stowcheck/HEAD/samples/ai-review-cases.edi
+        path: fixtures/public/stowcheck-samples/ai-review-cases.edi
+        sha256: f95ccc6a232b4c3a7b0f6c957bda32d83b77782914ff98060d445ed5124d8668
 
   # Layer B — reference data
   - id: unlocode

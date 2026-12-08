@@ -6,3 +6,7 @@ coverage
 data/raw/
 .env
 .env.*
+
+# fetched public fixtures (not redistributable); see fixtures/public/README.md
+fixtures/public/*
+!fixtures/public/README.md
