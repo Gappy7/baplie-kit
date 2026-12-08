@@ -419,6 +419,7 @@ export function generate(options: GenerateOptions = {}): Generated {
     buildVessel({
       ...vesselForTeu(r.teu, r.fill),
       imo: imoFromStem(`9999${pad(r.seed % 100, 2)}`),
+      ...(options.vesselName ? { name: options.vesselName } : {}),
     });
   const cands = makeCandidates(r, rng);
   const placed = stow(vessel, cands, rng);

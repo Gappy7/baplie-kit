@@ -19,7 +19,8 @@ const HELP = `Usage: pnpm synth [options] > plan.edi
   --reefer F --dg F --empties F --oog F   fractions of units (defaults 0.08 0.04 0.07 0.005)
   --ports builtin|cache|auto   where candidate ports come from (default builtin)
   --truth FILE            write the ground-truth JSON here
-  --out FILE              write the EDI here instead of stdout
+  --no-truth              with --out: do not write <out>.truth.json
+  --out FILE              write the EDI here instead of stdout (and <out>.truth.json)
 `;
 
 const { values: v } = parseArgs({
@@ -40,6 +41,7 @@ const { values: v } = parseArgs({
     ports: { type: "string" },
     truth: { type: "string" },
     out: { type: "string" },
+    "no-truth": { type: "boolean" },
     help: { type: "boolean", short: "h" },
   },
 });
@@ -94,7 +96,7 @@ function main(): void {
   const text = writeBaplie(g.plan);
   if (v.out) writeFileSync(v.out, text);
   else process.stdout.write(text);
-  const truthPath = v.truth ?? (v.out ? `${v.out}.truth.json` : undefined);
+  const truthPath = v.truth ?? (v.out && !v["no-truth"] ? `${v.out}.truth.json` : undefined);
   if (truthPath) writeFileSync(truthPath, `${JSON.stringify(g.truth)}\n`);
   const t = g.truth.totals;
   process.stderr.write(
