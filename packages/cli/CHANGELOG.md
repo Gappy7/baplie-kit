@@ -1,5 +1,14 @@
 # baplie-kit
 
+## 0.1.1
+
+### Patch Changes
+
+- [#31](https://github.com/Gappy7/baplie-kit/pull/31) [`c977310`](https://github.com/Gappy7/baplie-kit/commit/c977310b7c9d4680029fc32074f4a06897218921) Thanks [@Gappy7](https://github.com/Gappy7)! - npm metadata: keywords and repository directory
+- Updated dependencies [[`c977310`](https://github.com/Gappy7/baplie-kit/commit/c977310b7c9d4680029fc32074f4a06897218921)]:
+  - @baplie-kit/core@0.1.1
+  - @baplie-kit/validate@0.1.1
+
 ## 0.1.0
 
 ### Minor Changes
