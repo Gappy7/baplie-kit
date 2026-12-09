@@ -1,6 +1,6 @@
 import { parseBaplie } from "@baplie-kit/core";
 import { describe, expect, it } from "vitest";
-import { layoutBay } from "../src/lib/bay-layout.js";
+import { layoutBay, shapeCenter, shapePoints } from "../src/lib/bay-layout.js";
 import { buildPalette, categoryIndex, cellStyle, inkFor } from "../src/lib/colors.js";
 import { tableRows } from "../src/lib/table.js";
 import { buildViewIndex, pairOf, rowOrder } from "../src/lib/view-index.js";
@@ -34,13 +34,17 @@ describe("view index", () => {
     }
   });
 
-  it("lays out 40' cells whole and 20' cells as fore/aft halves", () => {
+  it("lays out 40' cells whole and 20' cells as fore/aft triangles of the same cell", () => {
     const bay = view.bays.find((b) => b.slots.some((s) => s.fore.length > 0)) ?? view.bays[0];
     if (!bay) throw new Error("no bay");
     const l = layoutBay(bay);
     const forty = l.units.find((u) => u.part === "forty");
     const fore = l.units.find((u) => u.part === "fore");
-    expect(forty && fore && fore.h < forty.h / 2 + 1).toBe(true);
+    expect(forty && fore && fore.h === forty.h && fore.w === forty.w).toBe(true);
+    if (fore) {
+      expect(shapePoints(fore).split(" ")).toHaveLength(3);
+      expect(shapeCenter(fore)[1]).toBeLessThan(fore.y + fore.h / 2);
+    }
     const deckY = Math.max(...l.tiers.filter((t) => t.band === "deck").map((t) => t.y));
     const holdY = Math.min(...l.tiers.filter((t) => t.band === "hold").map((t) => t.y));
     expect(deckY).toBeLessThan(holdY);

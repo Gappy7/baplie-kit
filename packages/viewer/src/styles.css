@@ -835,18 +835,86 @@ dd {
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-.section-wrap {
-  margin: 0;
+.bay-stage {
   flex: 1;
   min-height: 0;
   display: flex;
+  align-items: center;
   justify-content: center;
 }
 
+/* The drawing is sized in script to fit the stage; the legend follows it directly. */
+.bay-fit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+}
+
+.section-wrap {
+  margin: 0;
+  flex: none;
+}
+
 .section {
-  width: 100%;
-  height: 100%;
-  max-width: 1100px;
+  display: block;
+}
+
+.cell-end {
+  font-family: var(--mono);
+  font-size: 6.5px;
+  font-weight: 700;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.cell-tip {
+  position: fixed;
+  z-index: 20;
+  min-width: 190px;
+  pointer-events: none;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 12px;
+  box-shadow: 0 4px 14px rgb(16 32 47 / 0.35);
+}
+
+.cell-tip > strong {
+  font-size: 13px;
+  margin-right: 8px;
+}
+
+.cell-tip > .mono {
+  color: #c4d0dc;
+}
+
+.cell-tip dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  margin: 6px 0 0;
+}
+
+.cell-tip dt {
+  color: #c4d0dc;
+}
+
+.cell-tip dd {
+  margin: 0;
+  text-align: right;
+}
+
+.cell-tip .tip-error {
+  color: #ff9a9f;
+  font-weight: 700;
+}
+
+.cell-tip .tip-warning {
+  color: #ffd27a;
+  font-weight: 700;
 }
 
 .sec-hull {
@@ -929,13 +997,15 @@ dd {
 .sel-outer {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 2;
+  stroke-width: 7;
+  stroke-linejoin: round;
 }
 
 .sel-inner {
   fill: none;
   stroke: var(--signal);
-  stroke-width: 3;
+  stroke-width: 3.5;
+  stroke-linejoin: round;
 }
 
 .legend {
@@ -985,6 +1055,10 @@ dd {
 .legend-key .lk {
   fill: var(--rule-soft);
   stroke: var(--ink-3);
+}
+
+.legend-key .lk-b {
+  fill: #fff;
 }
 
 .empty-note {

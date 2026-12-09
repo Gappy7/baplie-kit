@@ -21,6 +21,8 @@ export interface UnitRow {
   operator?: string;
   /** VGM, else gross weight (kg). */
   weightKg?: number;
+  /** Which weight `weightKg` holds. */
+  weightKind?: "VGM" | "gross";
   reefer: boolean;
   dg: boolean;
   oog: boolean;
@@ -123,7 +125,10 @@ export function buildViewIndex(plan: StowagePlan, diagnostics: readonly Diagnost
       if (e.ports.discharge) u.pod = e.ports.discharge.unlocode;
       if (e.operator) u.operator = e.operator.code;
       const w = e.weights.vgmKg ?? e.weights.grossKg;
-      if (w !== undefined) u.weightKg = w;
+      if (w !== undefined) {
+        u.weightKg = w;
+        u.weightKind = e.weights.vgmKg !== undefined ? "VGM" : "gross";
+      }
       units.push(u);
       counts.units++;
       counts.teu += len !== undefined && len >= 40 ? 2 : 1;

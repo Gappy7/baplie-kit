@@ -1,8 +1,40 @@
+import { useLayoutEffect, useRef, useState } from "react";
 import { COLOR_MODES } from "../lib/colors.js";
+import type { BayView } from "../lib/view-index.js";
 import { useViewer } from "../store.js";
 import { BayNavigator } from "./BayNavigator.js";
 import { BaySection } from "./BaySection.js";
 import { Legend } from "./Legend.js";
+
+/** Draws one bay as large as the pane allows, with the legend directly beneath it. */
+function BayStage({ bay }: { bay: BayView }) {
+  const stage = useRef<HTMLDivElement>(null);
+  const legend = useRef<HTMLDivElement>(null);
+  const [room, setRoom] = useState({ w: 800, h: 400 });
+  useLayoutEffect(() => {
+    const measure = () => {
+      const s = stage.current;
+      if (!s) return;
+      const l = legend.current?.getBoundingClientRect().height ?? 0;
+      setRoom({ w: s.clientWidth, h: Math.max(120, s.clientHeight - l - 12) });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (stage.current) ro.observe(stage.current);
+    if (legend.current) ro.observe(legend.current);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div className="bay-stage" ref={stage}>
+      <div className="bay-fit">
+        <BaySection bay={bay} maxWidth={room.w} maxHeight={room.h} />
+        <div ref={legend}>
+          <Legend bay={bay} />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function BayPlanView() {
   const data = useViewer((s) => s.data);
@@ -26,7 +58,9 @@ export function BayPlanView() {
           >
             ‹
           </button>
-          <h2 aria-live="polite">{bay ? bay.label : "No bays"}</h2>
+          <h2 aria-live="polite" data-bay={bay?.bay}>
+            {bay ? bay.label : "No bays"}
+          </h2>
           <button
             type="button"
             className="icon-btn"
@@ -56,10 +90,7 @@ export function BayPlanView() {
       </div>
       <BayNavigator />
       {bay ? (
-        <>
-          <BaySection bay={bay} />
-          <Legend bay={bay} />
-        </>
+        <BayStage bay={bay} />
       ) : (
         <p className="empty-note">
           No unit in this plan has an ISO 9711 position (BBBRRTT), so there is no bay to draw. The

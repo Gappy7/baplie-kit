@@ -58,12 +58,13 @@ export function Legend({ bay }: { bay: BayView }) {
         ))}
       </ul>
       <p className="legend-key">
-        <svg width="22" height="16" aria-hidden="true">
-          <rect x="0.5" y="0.5" width="21" height="7" className="lk" />
-          <rect x="0.5" y="8.5" width="21" height="7" className="lk" />
+        <svg width="26" height="18" aria-hidden="true">
+          <polygon points="0.5,0.5 25.5,0.5 0.5,17.5" className="lk" />
+          <polygon points="25.5,0.5 25.5,17.5 0.5,17.5" className="lk lk-b" />
         </svg>
-        Split cell: two 20' units, upper half in the forward odd bay, lower half in the aft one. A
-        corner flag marks a unit with an error or warning.
+        Split cell: two 20' units cut along the diagonal. The upper-left triangle (F) is the forward
+        odd bay, the lower-right one (A) the aft odd bay. A corner flag marks a unit with an error
+        or warning.
       </p>
     </div>
   );

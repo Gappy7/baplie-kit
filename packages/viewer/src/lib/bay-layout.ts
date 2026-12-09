@@ -1,7 +1,7 @@
 import type { BayView, Slot } from "./view-index.js";
 
-export const CW = 50;
-export const CH = 34;
+export const CW = 56;
+export const CH = 38;
 const LM = 44;
 const RM = 16;
 const TOP = 10;
@@ -10,6 +10,39 @@ const GAP = 26;
 const BOTTOM = 28;
 
 export type Band = "deck" | "hold" | "unknown";
+
+/** Polygon of a placed unit: the whole cell for a 40', one triangle for a 20' half. */
+export function shapePoints(p: Pick<PlacedUnit, "part" | "x" | "y" | "w" | "h">): string {
+  const r = p.x + p.w;
+  const b = p.y + p.h;
+  const pts =
+    p.part === "forty"
+      ? [
+          [p.x, p.y],
+          [r, p.y],
+          [r, b],
+          [p.x, b],
+        ]
+      : p.part === "fore"
+        ? [
+            [p.x, p.y],
+            [r, p.y],
+            [p.x, b],
+          ]
+        : [
+            [r, p.y],
+            [r, b],
+            [p.x, b],
+          ];
+  return pts.map(([x, y]) => `${String(x)},${String(y)}`).join(" ");
+}
+
+/** Visual centre of a unit's shape (centroid for the triangles). */
+export function shapeCenter(p: Pick<PlacedUnit, "part" | "x" | "y" | "w" | "h">): [number, number] {
+  if (p.part === "forty") return [p.x + p.w / 2, p.y + p.h / 2];
+  const f = p.part === "fore" ? 1 / 3 : 2 / 3;
+  return [p.x + p.w * f, p.y + p.h * f];
+}
 
 export interface PlacedUnit {
   unit: number;
@@ -123,38 +156,13 @@ export function layoutBay(bay: BayView): BayLayout {
     const x = colX.get(s.row);
     const ty = tierY.get(s.tier);
     if (x === undefined || ty === undefined) return;
-    const half = (CH - 2) / 2;
-    if (s.forty.length > 0)
-      for (const u of s.forty)
-        units.push({
-          unit: u,
-          part: "forty",
-          x: x + 1,
-          y: ty + 1,
-          w: CW - 2,
-          h: CH - 2,
-          stacked: s.forty.length,
-        });
-    for (const u of s.fore)
-      units.push({
-        unit: u,
-        part: "fore",
-        x: x + 1,
-        y: ty + 1,
-        w: CW - 2,
-        h: half - 0.5,
-        stacked: s.fore.length,
-      });
-    for (const u of s.aft)
-      units.push({
-        unit: u,
-        part: "aft",
-        x: x + 1,
-        y: ty + 1 + half + 0.5,
-        w: CW - 2,
-        h: half - 0.5,
-        stacked: s.aft.length,
-      });
+    // 20' units share the full cell and are drawn as two triangles split along the diagonal
+    // from top-right to bottom-left: fore (odd bay - 1) top-left, aft (odd bay + 1) bottom-right.
+    const cell = { x: x + 1, y: ty + 1, w: CW - 2, h: CH - 2 };
+    for (const u of s.forty)
+      units.push({ unit: u, part: "forty", ...cell, stacked: s.forty.length });
+    for (const u of s.fore) units.push({ unit: u, part: "fore", ...cell, stacked: s.fore.length });
+    for (const u of s.aft) units.push({ unit: u, part: "aft", ...cell, stacked: s.aft.length });
   };
   for (const s of bay.slots) place(s);
 
