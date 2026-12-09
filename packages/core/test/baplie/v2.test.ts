@@ -213,9 +213,9 @@ describe("ADR 0003 §7: v2 variants are mapped with one BPL-SYN-009 each", () =>
     const d303 = parse2(cell2(), swap(HEAD2, "DTM+137", "DTM+137:202612080930:203"));
     expect(d303.plan.extensions.messageDate?.iso).toBe("2026-12-08T09:30");
   });
-  it("LOC+147 without 3055 (Q-V2-LOC-3) and 6-digit BBRRTT (README §8.1)", () => {
+  it("LOC+147 without 3055 (Q-V2-LOC-3) and 6-digit BBRRTT (design §8.1)", () => {
     const r = parse2([...cell2("0010282"), ...cell2("010382::5")]);
-    expect(variants(r)).toEqual(["Q-V2-DTM-1", "Q-V2-LOC-3", "README §8.1"]);
+    expect(variants(r)).toEqual(["Q-V2-DTM-1", "Q-V2-LOC-3", "design §8.1"]);
     expect(r.plan.locations.map((l) => l.position.iso9711)).toEqual(["0010282", "0010382"]);
   });
   it("header RFF, header NAD, voyage FTX (Q-V2-STR-2)", () => {

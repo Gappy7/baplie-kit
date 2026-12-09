@@ -1,5 +1,5 @@
 /**
- * Shapes of the generated reference datasets (README §17.2, §17.4). The build scripts write them,
+ * Shapes of the generated reference datasets (design §17.2, §17.4). The build scripts write them,
  * `createRefData` reads them. Compact on purpose: they are shipped to browsers.
  */
 

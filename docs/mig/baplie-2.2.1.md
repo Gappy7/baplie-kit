@@ -217,9 +217,9 @@ Not covered. Only occupied cells are sent (ch. 2). There is no blocked-slot cons
 
 ---
 
-## 7. v2.2.1 ↔ v3.1.1 mapping (to the canonical model, README §9)
+## 7. v2.2.1 ↔ v3.1.1 mapping (to the canonical model, design §9)
 
-Version-specific data with no canonical field goes to `extensions` (README §9). "v3" refers to [`baplie-3.1.md`](baplie-3.1.md). Where meaning differs between versions the mapping keeps the raw code and the row says so; nothing is translated on a guess.
+Version-specific data with no canonical field goes to `extensions` (design §9). "v3" refers to [`baplie-3.1.md`](baplie-3.1.md). Where meaning differs between versions the mapping keeps the raw code and the row says so; nothing is translated on a guess.
 
 ### 7.1 Envelope and header
 
@@ -290,4 +290,4 @@ Version-specific data with no canonical field goes to `extensions` (README §9).
 - v2 grammar: start grp2 on `LOC` with 3227 `147`; inside grp2, `LOC` with any other qualifier is a cargo port; after the last grp2, `UNT`. No `CNT` cross-check is possible.
 - Merge repeated `LOC+147` values into one location (`BPL-SYN-006` info, every cell in `sourceGroups`); flagging duplicates for normal-height ISO containers is validate's job (p. 13).
 - Dates: expand 2-digit years only with an explicit pivot rule and an info diagnostic (Q-V2-DTM-1).
-- Units: `LBR` → kg; `INH` kept with unit (README §10.3).
+- Units: `LBR` → kg; `INH` kept with unit (design §10.3).

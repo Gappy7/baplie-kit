@@ -1,4 +1,4 @@
-# Manifest of every external dataset (README §17). License must be verified before
+# Manifest of every external dataset (design §17). License must be verified before
 # committing any derived data; sha256/retrievedAt are filled in by data:fetch.
 sources:
   # Layer A — public BAPLIE messages and specs

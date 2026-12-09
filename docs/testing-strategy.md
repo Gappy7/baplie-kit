@@ -1,6 +1,6 @@
 # Testing strategy: fixtures and independent checks
 
-README §19 lists the test levels. This note covers where test data comes from and why there are
+design §19 lists the test levels. This note covers where test data comes from and why there are
 two kinds.
 
 **Circularity risk.** The authored fixtures and the parser are both written from our reading of

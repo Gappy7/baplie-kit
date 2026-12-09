@@ -1,4 +1,4 @@
-/** ISO 6346 container identification: shape and check digit (README §8.2). */
+/** ISO 6346 container identification: shape and check digit (design §8.2). */
 
 const LETTER_VALUE: Record<string, number> = (() => {
   const m: Record<string, number> = {};

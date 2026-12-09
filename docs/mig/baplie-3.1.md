@@ -252,7 +252,7 @@ Source: MIG Table 1 (p. 136, a rotated image in the PDF), verified from the rend
 ## 4. Positions: `LOC+147` format
 
 - 7 digits `BBBRRTT`, zero-padded (§4.4 pos 00210, §5.3.1). Qualifiers: C517 `:9711:5` (ISO 9711, agency ISO).
-- Bay **odd** = 20' location, **even** = 40'/45' spanning two odd bays — domain convention in README §8.1; the MIG itself only cites ISO 9711 and gives the format (§5.3.1). See Q-LOC-4.
+- Bay **odd** = 20' location, **even** = 40'/45' spanning two odd bays — domain convention in design §8.1; the MIG itself only cites ISO 9711 and gives the format (§5.3.1). See Q-LOC-4.
 - Tier: ISO 9711 on-deck tiers start at `82`, rising by 2. For vessels with ≥ 10 on-deck tiers use SMDG Recommendation #1: on-deck numbering starts at **`72`** to avoid three-digit tiers (§5.3.1, Why-BAPLIE-3 p. 6). Existing vessels unchanged.
 - RoRo/other vessels: 9 digits `DDBBBRRTT`, `STOLOC`/87 (pos 00210).
 - Several units in one location (empty flats, half-height containers, bundles): one SG7 each, ordered by `RFF+SQ` (1 = bottom) (§5.3.3).
@@ -322,8 +322,8 @@ Source: MIG §3.3.3 (changes vs 2.1.1) and Why-BAPLIE-3. Cells saying "not descr
 | Header | less detail about sender function and related messages | `TDT` carries vessel operator, IMO/call sign, discharge voyage; `RFF+VON` loading voyage; `LOC+5/61` with `DTM`; `NAD` sender function | |
 | Operator | One | `NAD+CF` booking party, `NAD+GF` slot owner, vessel operator in `TDT` | Map to `operator` + extension for slot owner. |
 | Equipment id | not described in the 3.1.1 MIG | `TBNx`, `CNID`, `BBID` kinds; `NONE` prefix; `%%` in size type | `idKind`: iso6346 / non-iso / missing; partial size types. |
-| VGM (3.1) | gross weight only (`MEA+WT`, README §8.4; not in the 3.1.1 MIG) | `MEA+AAE+VGM` vs `AET`; `FTX+AAY` evidence | `weights.vgmKg` vs `grossKg`. |
+| VGM (3.1) | gross weight only (`MEA+WT`, design §8.4; not in the 3.1.1 MIG) | `MEA+AAE+VGM` vs `AET`; `FTX+AAY` evidence | `weights.vgmKg` vs `grossKg`. |
 | Max stack weight | not described in the 3.1.1 MIG | `MEA+AAE+BRK` with significance 5/6/12 | Extension field. |
-| Version tag | `SMDG2x` (README §10.2) | `SMDG31`; directory D.13B | Detect via `UNH` S009. |
+| Version tag | `SMDG2x` (design §10.2) | `SMDG31`; directory D.13B | Detect via `UNH` S009. |
 
 Version history of v3 (§3.3): 3.0.1/3.0.2 (CO₂ code fix, non-ISO ids per SMDG Rec. #2, `%%` size types, 1131/3055 usage changes); **3.1** adds VGM; **3.1.1** is editorial only.

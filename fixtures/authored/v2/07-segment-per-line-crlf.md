@@ -7,7 +7,7 @@ License: MIT. All identifiers are invented (owner prefixes `KITU`/`DMYU`/`TSTU`,
 Message: as 01–05. **Syntax edge case**: every segment terminator `'` is followed by CR LF (`\r\n`), including the last. Byte-exact: `.gitattributes` marks `*.edi` and `fixtures/**` as `-text`, so Git never converts line endings.
 
 ## Covers
-- CR/LF between segments, which the parser must ignore (README §10.1) — not a segment content character
+- CR/LF between segments, which the parser must ignore (design §10.1) — not a segment content character
 - Otherwise a minimal valid message (20' full VGM, 40' empty)
 
 ## Notes

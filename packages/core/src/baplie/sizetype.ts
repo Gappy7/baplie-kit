@@ -1,4 +1,4 @@
-/** ISO 6346 size-type code decoding (README §8.3, MIG 3.1.1 pos 00250). Only well-known codes. */
+/** ISO 6346 size-type code decoding (design §8.3, MIG 3.1.1 pos 00250). Only well-known codes. */
 
 export interface SizeTypeInfo {
   code: string;

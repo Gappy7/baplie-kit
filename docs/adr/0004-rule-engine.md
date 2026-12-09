@@ -5,7 +5,7 @@
 
 ## Context
 
-M3 adds the content rules of README §11 (everything except `BPL-SYN-*`, which `parseBaplie`
+M3 adds the content rules of design §11 (everything except `BPL-SYN-*`, which `parseBaplie`
 emits). The catalog has ~60 rules of very different kinds: per equipment, per stack, cross-cell,
 version-dependent, and rules that need reference data or a vessel file. The engine must stay
 isomorphic and dependency-free, give the same output for the same input, and let the CLI (M3b)
@@ -32,7 +32,7 @@ interface Finding { message: string; location?: Diagnostic["location"]; fix?: st
 
 `check` is pure: no I/O, no clock, no randomness, never mutates `ctx`. It returns `Finding`s;
 the engine stamps `ruleId`, the effective `severity`, `migRef` and `explanation` to produce
-`Diagnostic` (core type, README §9). One file per rule in `src/rules/<group>/<id>.ts`; the
+`Diagnostic` (core type, design §9). One file per rule in `src/rules/<group>/<id>.ts`; the
 registry `src/rules/index.ts` lists them in id order.
 
 **Locations.** A finding about a cell or a unit always sets `location.position` (normalised
@@ -129,7 +129,7 @@ no `pass` or no `fail` file. Synthetic data only (CLAUDE.md).
 
 ### 9. M3b-1 rules (POS and EQD)
 
-Where the MIG does not support a README §11 intent the rule is adapted and its default severity
+Where the MIG does not support a design §11 intent the rule is adapted and its default severity
 lowered to `warning`; the reason is in the rule's `explanation` and in `docs/mig/open-questions.md`
 (Q-LOC-4, Q-LOC-6, Q-LOC-7, Q-BLK-3, Q-EQD-6, Q-EQD-7, Q-EQD-8).
 
@@ -147,17 +147,17 @@ lowered to `warning`; the reason is in the rule's `explanation` and in `docs/mig
 
 ### 10. M3b-2 rules (WGT, RFR and DG)
 
-Same policy as §9: unsupported README intents are adapted, lowered to `warning` and recorded in
+Same policy as §9: unsupported design intents are adapted, lowered to `warning` and recorded in
 `docs/mig/open-questions.md` (Q-WGT-1..3, Q-RFR-1, Q-RFR-2, Q-DG-1).
 
 - **Thresholds are options.** Each one has a documented default and source in the rule's options
   table: WGT-002 `maxGrossKg` 30 480 (ISO 668), `minKg20` 1 500 and `minKg40` 2 500; WGT-004
   `maxDeviationPct` 5; WGT-005 `emptyMaxKg` 7 000 and `tareToleranceKg` 100; WGT-006 `ratio` 1.5
-  and `minExcessKg` 5 000; RFR-002 -70 to +40 CEL (README bounds); RFR-003 `fahFloor` -15. All but
+  and `minExcessKg` 5 000; RFR-002 -70 to +40 CEL (design bounds); RFR-003 `fahFloor` -15. All but
   the ISO 668 bound are "configurable heuristic", no normative source.
 - **Units.** `core` converts KGM, LBR and TNE to kilograms, so weight rules compare kilograms.
   Temperatures keep their unit in the model; RFR-002 converts FAH to CEL before comparing.
-- **WGT-002, RFR-001** default to warning (README: error). **RFR-001** is v3 only: in v2 a bare
+- **WGT-002, RFR-001** default to warning (design: error). **RFR-001** is v3 only: in v2 a bare
   `TMP` maps to no reefer. It accepts a range, `-999 CEL` and a first time-dependent instance
   without C239 (Q-TMP-1, Q-TMP-2).
 - **DG-001** accepts the MIG class list (1.1-1.6, 2.1-2.3, 3, 4.1-4.3, 5.1-5.2, 6.1-6.2, 7, 8,

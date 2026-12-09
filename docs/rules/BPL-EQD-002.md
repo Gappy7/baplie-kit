@@ -6,9 +6,9 @@
 | Default severity | warning |
 | Applies to | v3 |
 | Requires | nothing |
-| MIG reference | 3.1.1 pos 00250 (C237.8260, 1131 6346); README §8.2, §11.4; open question Q-EQD-6 |
+| MIG reference | 3.1.1 pos 00250 (C237.8260, 1131 6346); design §8.2, §11.4; open question Q-EQD-6 |
 
-An id declared as ISO 6346 (1131 6346) must be three owner letters, a category letter U, J, Z or R, six serial digits and a check digit. The MIG only says "ISO 6346 id" and lists no category letters (Q-EQD-6), so the rule follows README §11.4 and defaults to warning. Ids declared non-ISO (CNID), TBN, break-bulk and missing ids are never checked, and so are v2 ids: v2 cannot declare an id non-ISO (Q-V2-EQD-3), so an odd-looking id there may be deliberate. The check digit is BPL-EQD-001.
+An id declared as ISO 6346 (1131 6346) must be three owner letters, a category letter U, J, Z or R, six serial digits and a check digit. The MIG only says "ISO 6346 id" and lists no category letters (Q-EQD-6), so the rule follows design §11.4 and defaults to warning. Ids declared non-ISO (CNID), TBN, break-bulk and missing ids are never checked, and so are v2 ids: v2 cannot declare an id non-ISO (Q-V2-EQD-3), so an odd-looking id there may be deliberate. The check digit is BPL-EQD-001.
 
 ## Configuration
 

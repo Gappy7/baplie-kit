@@ -17,7 +17,7 @@ export const VARIANTS = {
   },
   "pos-6digit": {
     desc: "6-digit BBRRTT position padded to BBBRRTT",
-    q: "README §8.1",
+    q: "design §8.1",
   },
   "blocking-stowloc": {
     desc: "FTX+AGW with code list STOWLOC instead of BLOCKING; code kept untranslated",

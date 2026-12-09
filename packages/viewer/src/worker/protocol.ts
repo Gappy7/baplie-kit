@@ -5,7 +5,7 @@ import type { ViewIndex } from "../lib/view-index.js";
 /** Bumped when a message shape changes; the main thread rejects a worker of another version. */
 export const PROTOCOL_VERSION = 1;
 
-/** Largest file accepted (bytes). README §23: bounded parsing. */
+/** Largest file accepted (bytes). design §23: bounded parsing. */
 export const MAX_FILE_BYTES = 50 * 1024 * 1024;
 
 /** The main thread gives up on a worker that has not answered after this long (ms). */
