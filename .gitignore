@@ -14,3 +14,5 @@ fixtures/public/*
 # SMDG MIG PDFs are copyrighted, never commit
 docs/mig/src/
 data/build/
+packages/viewer/test-results/
+packages/viewer/playwright-report/

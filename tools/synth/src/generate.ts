@@ -128,16 +128,21 @@ const DG_TABLE: readonly DgEntry[] = [
 
 /** Invented owner prefixes (category U): ids cannot belong to real equipment owners. */
 const OWNER_PREFIXES = ["SYNU", "KITU", "DMYU", "TSTU", "GENU"] as const;
-const OPERATORS = [
-  ["CMA", 30],
-  ["MSC", 25],
-  ["MSK", 20],
-  ["ONE", 8],
-  ["HLC", 8],
-  ["EMC", 4],
-  ["COS", 3],
-  ["ZIM", 1],
-  ["YML", 1],
+/**
+ * Fictional operator codes and the share of units each carries. None is in the SMDG Liner Code
+ * List (checked when the list changes), so no real company appears in generated plans;
+ * `loadRefdata` adds them to the liner list so validation stays clean.
+ */
+export const SYNTH_OPERATORS = [
+  ["XKA", 30],
+  ["XKB", 25],
+  ["XKC", 20],
+  ["XKD", 8],
+  ["XKE", 8],
+  ["XKF", 4],
+  ["XKG", 3],
+  ["XKH", 1],
+  ["XKJ", 1],
 ] as const;
 const REEFER_TEMPS = [-25, -18, -18, -18, 0, 2, 4, 5.5, 12] as const;
 
@@ -233,7 +238,7 @@ function makeCandidates(r: Resolved, rng: Rng): Candidate[] {
       kg,
       pol,
       pod,
-      operator: rng.weighted(OPERATORS),
+      operator: rng.weighted(SYNTH_OPERATORS),
     };
     if (reefer) unit.reeferTemp = rng.pick(REEFER_TEMPS);
     if (dg) unit.dg = rng.pick(DG_TABLE);
@@ -450,7 +455,7 @@ export function generate(options: GenerateOptions = {}): Generated {
     return loc;
   });
   const pref = `SYN${pad(r.seed % 100000, 5)}`;
-  const operator = partyOf("CMA", v3);
+  const operator = partyOf("XKA", v3);
   const plan: StowagePlan = {
     meta: {
       bapliVersion: v3 ? "3.1" : "2.2.1",

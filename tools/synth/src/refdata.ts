@@ -7,6 +7,7 @@ import {
   embeddedDatasets,
   type RefDatasets,
 } from "@baplie-kit/core/refdata";
+import { SYNTH_OPERATORS } from "./generate.js";
 import { cacheDir } from "./ports.js";
 
 const FILES = {
@@ -25,7 +26,10 @@ export function repoBuildDir(
   return undefined;
 }
 
-/** Embedded IMDG classes plus whatever real lists the user cache or `data/build` holds. */
+/**
+ * Embedded IMDG classes plus whatever real lists the user cache or `data/build` holds. The
+ * fictional `SYNTH_OPERATORS` are added to a real liner list so generated plans stay clean.
+ */
 export function loadRefdata(
   dirs: readonly (string | undefined)[] = [cacheDir(), repoBuildDir()],
 ): CreatedRefData {
@@ -39,6 +43,12 @@ export function loadRefdata(
         break;
       }
     }
+  }
+  if (datasets.liners) {
+    const fictional = Object.fromEntries(
+      SYNTH_OPERATORS.map(([code]) => [code, `Fictional operator ${code} (tools/synth)`]),
+    );
+    datasets.liners = { ...datasets.liners, ...fictional };
   }
   return createRefData(datasets);
 }

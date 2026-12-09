@@ -736,3 +736,24 @@ export function mutate(g: Generated, m: Mutator, seed: number): Mutation | undef
     expected: m.rules.map((ruleId) => ({ ruleId, ...target })),
   };
 }
+
+export interface MultiMutation {
+  text: string;
+  applied: { mutator: Mutator; expected: ExpectedFinding[] }[];
+}
+
+/**
+ * Apply several plan-level mutators in sequence to one plan (the viewer's "issues" demo).
+ * Segment-level mutators are not accepted: they would hide the cargo behind envelope errors.
+ */
+export function mutateMany(g: Generated, ms: readonly Mutator[], seed: number): MultiMutation {
+  const plan = structuredClone(g.plan);
+  const applied: MultiMutation["applied"] = [];
+  for (const m of ms) {
+    if (!m.plan || m.segments) throw new Error(`${m.id}: only plan-level mutators can be combined`);
+    const target = m.plan(plan, caseRng(m, seed));
+    if (target)
+      applied.push({ mutator: m, expected: m.rules.map((ruleId) => ({ ruleId, ...target })) });
+  }
+  return { text: serializeSegments(planSegments(plan)), applied };
+}

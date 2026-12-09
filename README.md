@@ -662,13 +662,15 @@ real vessel structure (OVD / DTU / RCSPP)
   + real vessel identity (AIS: name, IMO, call sign)
   + real rotation (UN/LOCODE ports actually called, from AIS port calls)
   + real-derived cargo mix (benchmark load lists: sizes, weights, reefer/DG ratios)
-  + real operators (SMDG LCL), real terminals (SMDG TCL), real DG variants (CVL)
+  + fictional operators (codes absent from SMDG LCL), real terminals (SMDG TCL), real DG variants (CVL)
   → stowage heuristic (POD-ordered, weight-ordered, reefer-to-plug, 20/40 parity)
   → BAPLIE writer → .edi  (+ ground-truth JSON)
 ```
 
 - Deterministic with `--seed`.
-- Container numbers: real owner prefixes + random serial + **correct check digit**, marked as synthetic in the ground-truth JSON.
+- Container numbers: **invented owner prefixes** (`SYNU`, `KITU`, `DMYU`, `TSTU`, `GENU`, never a
+  real BIC owner code) + random serial + **correct check digit**, marked as synthetic in the
+  ground-truth JSON. Operator codes are fictional too (`XKA`…`XKJ`), so no real company appears.
 - Output used for: viewer demos, performance tests (up to 24 000 TEU), round-trip tests.
 
 ```bash
