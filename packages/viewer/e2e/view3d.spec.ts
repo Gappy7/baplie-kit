@@ -34,6 +34,9 @@ test("3D tab loads on the issues demo and a diagnostic click selects the unit", 
   const errors = trackErrors(page);
   const state = await open3d(page);
   await expect(state).toHaveAttribute("data-shown", /^[1-9]\d*$/);
+  // Nothing selected: no ghosting, opaque hull.
+  await expect(state).toHaveAttribute("data-ghost", "false");
+  await expect(state).toHaveAttribute("data-xray", "false");
   await settle(page);
   await page.screenshot({ path: `${SHOTS}/8-3d-issues-overview.png` });
 
@@ -42,8 +45,18 @@ test("3D tab loads on the issues demo and a diagnostic click selects the unit", 
   await diag.click();
   await expect(state).toHaveAttribute("data-selected-position", position);
   await expect(page.getByTestId("inspector")).toContainText("BPL-POS-003");
+  // The selection ghosts the others, and a hold unit makes the hull see-through.
+  await expect(state).toHaveAttribute("data-ghost", "true");
+  await expect(state).toHaveAttribute("data-xray", "true");
   await settle(page);
-  await page.screenshot({ path: `${SHOTS}/9-3d-focused-unit.png` });
+  await page.screenshot({ path: `${SHOTS}/9-3d-focused-unit-ghosted.png` });
+  await page.getByLabel("Ghost other units").uncheck();
+  await expect(state).toHaveAttribute("data-ghost", "false");
+  await page.getByLabel("Ghost other units").check();
+  await expect(state).toHaveAttribute("data-ghost", "true");
+  // Resizing keeps the view alive (the preset is refitted).
+  await page.setViewportSize({ width: 1300, height: 760 });
+  await expect(state).toHaveAttribute("data-selected-position", position);
 
   // The selection is linked: the bay plan shows the same cell.
   await page.getByRole("tab", { name: "Bay plan" }).click();
