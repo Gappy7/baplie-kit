@@ -52,6 +52,8 @@ export interface ViewerState {
   view3d: View3DToggles;
   /** Bumped by a diagnostic click: the 3D camera flies to the selected unit when it changes. */
   focus: number;
+  /** Share of the right column given to diagnostics (the rest is the inspector); kept in memory. */
+  sideSplit: number;
 }
 
 export interface ViewerActions {
@@ -70,6 +72,7 @@ export interface ViewerActions {
   filterSeverity(s: Severity): void;
   setTable(patch: Partial<TableFilter>): void;
   setView3d(patch: Partial<View3DToggles>): void;
+  setSideSplit(fraction: number): void;
 }
 
 export type Store = ViewerState & ViewerActions;
@@ -90,6 +93,7 @@ const initial = (): ViewerState => ({
     xray: false,
   },
   focus: 0,
+  sideSplit: 0.45,
 });
 
 /** Bay index that shows a unit (its even bay), or the current one. */
@@ -114,7 +118,13 @@ export function createViewerStore() {
   return createStore<Store>()((set, get) => ({
     ...initial(),
     startLoad: (name) =>
-      set({ ...initial(), colorMode: get().colorMode, status: "loading", fileName: name }),
+      set({
+        ...initial(),
+        colorMode: get().colorMode,
+        sideSplit: get().sideSplit,
+        status: "loading",
+        fileName: name,
+      }),
     progress: (stage) => set({ stage }),
     finishLoad: (o) => {
       if (o.ok) {
@@ -130,7 +140,8 @@ export function createViewerStore() {
     },
     fail: (kind, message) =>
       set({ status: "error", error: { kind, message }, data: undefined, stage: undefined }),
-    reset: () => set({ ...initial(), colorMode: get().colorMode }),
+    reset: () => set({ ...initial(), colorMode: get().colorMode, sideSplit: get().sideSplit }),
+    setSideSplit: (fraction) => set({ sideSplit: Math.min(0.85, Math.max(0.15, fraction)) }),
     setTab: (tab) => set({ tab }),
     setBay: (index) => {
       const n = get().data?.view.bays.length ?? 0;

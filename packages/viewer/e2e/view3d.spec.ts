@@ -12,7 +12,7 @@ function trackErrors(page: Page): string[] {
 }
 
 async function open3d(page: Page, demo?: string) {
-  await page.goto("/");
+  await page.goto("./");
   if (demo) await page.getByLabel("Demo").selectOption(demo);
   else await page.getByRole("button", { name: "Try the demo with issues" }).click();
   await expect(page.getByTestId("bay-section")).toBeVisible();
@@ -176,7 +176,7 @@ test("without WebGL the 3D tab explains it and the rest of the app works", async
       return (orig as (...a: unknown[]) => unknown).apply(this, arguments as never);
     } as typeof orig;
   });
-  await page.goto("/");
+  await page.goto("./");
   await page.getByRole("button", { name: "Try the demo with issues" }).click();
   await expect(page.getByTestId("bay-section")).toBeVisible();
   const tab = page.getByRole("tab", { name: "3D" });

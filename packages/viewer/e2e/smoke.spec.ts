@@ -17,7 +17,7 @@ test("load the issues demo, see the bay plan, click a diagnostic, cell selected"
   const errors = trackErrors(page);
   const requests: string[] = [];
   page.on("request", (r) => requests.push(r.url()));
-  await page.goto("/");
+  await page.goto("./");
   await expect(
     page.getByRole("heading", { name: "See a BAPLIE stowage plan bay by bay." }),
   ).toBeVisible();
@@ -77,7 +77,7 @@ test("clicking a diagnostic in another bay switches to that bay and highlights t
   page,
 }) => {
   const errors = trackErrors(page);
-  await page.goto("/");
+  await page.goto("./");
   await page.getByRole("button", { name: "Try the demo with issues" }).click();
   await expect(page.getByTestId("bay-section")).toBeVisible();
 
@@ -113,7 +113,7 @@ test("clicking a diagnostic in another bay switches to that bay and highlights t
 
 test("the large demo becomes interactive quickly", async ({ page }) => {
   const errors = trackErrors(page);
-  await page.goto("/");
+  await page.goto("./");
   const t0 = Date.now();
   await page.getByLabel("Demo").selectOption("large");
   await expect(page.getByTestId("bay-section")).toBeVisible();
@@ -125,7 +125,7 @@ test("the large demo becomes interactive quickly", async ({ page }) => {
 });
 
 test("error states: empty file and a file that is not a BAPLIE", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   const input = page.getByTestId("file-input").first();
   await input.setInputFiles({ name: "empty.edi", mimeType: "text/plain", buffer: Buffer.from("") });
   await expect(page.getByRole("alert")).toHaveAttribute("data-error-kind", "empty");
@@ -146,7 +146,46 @@ test("error states: empty file and a file that is not a BAPLIE", async ({ page }
 
 test("below 1280 px a desktop notice replaces the layout", async ({ page }) => {
   await page.setViewportSize({ width: 1100, height: 800 });
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.getByRole("heading", { name: "Best viewed on a desktop" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Try the demo with issues" })).toBeHidden();
+});
+
+test("the right column splits diagnostics and inspector with a keyboard-operable handle", async ({
+  page,
+}) => {
+  await page.goto("./");
+  await page.getByRole("button", { name: "Try the demo with issues" }).click();
+  await expect(page.getByTestId("bay-section")).toBeVisible();
+  const handle = page.getByRole("separator", { name: /Resize/ });
+  const height = async () => (await page.locator(".side-top").boundingBox())?.height ?? Number.NaN;
+  const before = await height();
+  await handle.focus();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  expect(await height()).toBeGreaterThan(before + 20);
+  const box = await handle.boundingBox();
+  if (!box) throw new Error("no handle");
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2, box.y - 150, { steps: 5 });
+  await page.mouse.up();
+  expect(await height()).toBeLessThan(before);
+});
+
+test("the three.js chunk is fetched in the background, not before the first plan", async ({
+  page,
+}) => {
+  const chunks: string[] = [];
+  page.on("request", (r) => {
+    if (/View3D/.test(r.url())) chunks.push(r.url());
+  });
+  await page.goto("./");
+  await expect(page.getByRole("button", { name: "Try the demo with issues" })).toBeVisible();
+  expect(chunks).toEqual([]);
+  await page.getByRole("button", { name: "Try the demo with issues" }).click();
+  await expect(page.getByTestId("bay-section")).toBeVisible();
+  await page.getByRole("tab", { name: "3D" }).click();
+  await expect(page.getByTestId("view3d")).toHaveAttribute("data-ready", "true");
+  expect(chunks.length).toBeGreaterThan(0);
 });
