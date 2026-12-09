@@ -1,6 +1,6 @@
 {
   "name": "@baplie-kit/validate",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "BAPLIE validation rules engine",
   "license": "MIT",
   "type": "module",
