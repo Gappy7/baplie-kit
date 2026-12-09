@@ -3,7 +3,7 @@ import { defaultClientConditions, defineConfig, type Plugin } from "vite";
 
 const conditions = ["@baplie-kit/source", ...defaultClientConditions];
 
-/** README §23: the built viewer may only talk to its own origin (dev keeps Vite's inline preamble). */
+/** design §23: the built viewer may only talk to its own origin (dev keeps Vite's inline preamble). */
 const csp: Plugin = {
   name: "csp",
   apply: "build",
