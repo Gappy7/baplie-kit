@@ -2,6 +2,23 @@
   "name": "@baplie-kit/validate",
   "version": "0.1.0",
   "description": "BAPLIE validation rules engine",
+  "keywords": [
+    "baplie",
+    "edifact",
+    "un-edifact",
+    "smdg",
+    "stowage",
+    "bayplan",
+    "container",
+    "shipping",
+    "maritime",
+    "logistics",
+    "validation",
+    "validator",
+    "linter",
+    "rules-engine",
+    "typescript"
+  ],
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -38,5 +55,5 @@
   "bugs": {
     "url": "https://github.com/Gappy7/baplie-kit/issues"
   },
-  "homepage": "https://github.com/Gappy7/baplie-kit#readme"
+  "homepage": "https://github.com/Gappy7/baplie-kit/tree/main/packages/validate#readme"
 }

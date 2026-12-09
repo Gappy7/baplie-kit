@@ -2,6 +2,24 @@
   "name": "baplie-kit",
   "version": "0.1.0",
   "description": "BAPLIE command-line toolkit",
+  "keywords": [
+    "baplie",
+    "edifact",
+    "un-edifact",
+    "smdg",
+    "stowage",
+    "bayplan",
+    "container",
+    "shipping",
+    "maritime",
+    "logistics",
+    "validation",
+    "cli",
+    "command-line",
+    "parser",
+    "validator",
+    "typescript"
+  ],
   "license": "MIT",
   "type": "module",
   "files": [
@@ -34,5 +52,5 @@
   "bugs": {
     "url": "https://github.com/Gappy7/baplie-kit/issues"
   },
-  "homepage": "https://github.com/Gappy7/baplie-kit#readme"
+  "homepage": "https://github.com/Gappy7/baplie-kit/tree/main/packages/cli#readme"
 }
