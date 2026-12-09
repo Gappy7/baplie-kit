@@ -20,3 +20,18 @@
 
 - **Release**: Changesets "Version Packages" PR → npm publish with provenance → GitHub release → viewer deploy to Pages.
 - **Community files**: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, issue forms, PR template, CODEOWNERS.
+
+### Release pipeline and npm trusted publishing
+
+`.github/workflows/release.yml` runs on every push to `main`. The Changesets action opens or updates the "Version Packages" PR; when that PR is merged it runs `changeset publish`, then a dedicated step pushes the tags (`changeset publish` only creates them in the runner's clone). No long-lived npm token is used: publishing authenticates through GitHub OIDC (`id-token: write`, npm CLI ≥ 11.5.1, provenance on). `NPM_TOKEN` is no longer read by the workflow and its repository secret can be deleted once every package below is configured.
+
+**One-time setup per package** on npmjs.com (package → *Settings* → *Trusted Publisher* → *GitHub Actions*). Do it for each of `@baplie-kit/core`, `@baplie-kit/validate` and `baplie-kit`:
+
+| Field | Value |
+|---|---|
+| Organization or user | `Gappy7` |
+| Repository | `baplie-kit` |
+| Workflow filename | `release.yml` |
+| Environment name | *(leave empty; the job uses no GitHub environment)* |
+
+Optionally set the package's publishing access to "Require two-factor authentication and disallow tokens". A new package must exist on npm before it can have a trusted publisher, so the first publish of a future package still needs a token or a manual `npm publish`. Values are case-sensitive and must match the workflow file exactly; the `repository` field of each `package.json` must point to this repository.
