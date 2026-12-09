@@ -9,7 +9,7 @@ concurrency: release-${{ github.ref }}
 permissions:
   contents: write        # create tags & GitHub releases
   pull-requests: write   # open the "Version Packages" PR
-  id-token: write        # npm provenance
+  id-token: write        # npm trusted publishing (OIDC) and provenance
 
 jobs:
   release:
@@ -24,10 +24,16 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
-          registry-url: https://registry.npmjs.org
+          # No registry-url: it makes setup-node write an _authToken placeholder
+          # that would shadow the OIDC token exchange done by the npm CLI.
+      - name: Require an npm CLI with trusted publishing (>= 11.5.1)
+        run: |
+          npm install -g npm@^11.5.1
+          npm --version
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - name: Create release PR or publish to npm
+        id: changesets
         uses: changesets/action@v1
         with:
           version: pnpm changeset version
@@ -37,6 +43,11 @@ jobs:
           createGithubReleases: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # Authentication is npm trusted publishing (OIDC): no NPM_TOKEN / NODE_AUTH_TOKEN.
           NPM_CONFIG_PROVENANCE: "true"
+      # `changeset publish` only creates the tags in the runner's clone and the action
+      # does not push them, so without this step the tags (and the GitHub releases the
+      # action derives from them) never reach the remote.
+      - name: Push release tags
+        if: steps.changesets.outputs.published == 'true'
+        run: git push origin --tags
