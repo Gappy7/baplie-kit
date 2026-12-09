@@ -9,11 +9,13 @@ import {
   makeLayout,
   NO_FILTERS,
   positionToXYZ,
+  presetPose,
   rowZ,
   SLOT,
   sizeClass,
   tierY,
   UNKNOWN_GAP,
+  unitPose,
 } from "../src/lib/geometry3d.js";
 import type { UnitRow } from "../src/lib/view-index.js";
 
@@ -40,6 +42,11 @@ function unit(
     diags: [],
     ...o,
   };
+}
+
+function unplaced(i: number): UnitRow {
+  const { bay: _b, row: _r, tier: _t, ...rest } = unit(i, 0, 0, 0);
+  return rest;
 }
 
 describe("position → xyz", () => {
@@ -103,7 +110,7 @@ describe("instances", () => {
     unit(1, 1, 2, 4, { sizeType: "22G1" }),
     unit(2, 2, 1, 82, { sizeType: "45G1", diags: [0], worst: "error" }),
     unit(3, 2, 1, 76, { sizeType: "42G1" }),
-    { ...unit(4, 0, 0, 0), bay: undefined, row: undefined, tier: undefined },
+    unplaced(4),
   ];
   const layout = makeLayout(units);
 
@@ -134,5 +141,26 @@ describe("instances", () => {
     expect(h.minX).toBeLessThan(bayX(1));
     expect(h.maxX).toBeGreaterThan(bayX(2));
     expect(h.deckTop).toBeGreaterThan(h.holdHeight);
+  });
+});
+
+describe("camera poses", () => {
+  const units = [unit(0, 1, 1, 2), unit(1, 21, 4, 84)];
+  const l = makeLayout(units);
+  const h = hullOf(units, l);
+  it("looks at the hull from the port side, from above and from aft", () => {
+    const side = presetPose("side", h, 1.6);
+    expect(side.position[2]).toBeGreaterThan(h.halfBeam);
+    expect(side.target[2]).toBe(0);
+    expect(presetPose("top", h, 1.6).position[1]).toBeGreaterThan(h.deckTop);
+    expect(presetPose("aft", h, 1.6).position[0]).toBeGreaterThan(h.maxX);
+  });
+  it("focuses a bay or a unit", () => {
+    expect(presetPose("bay", h, 1.6, bayX(10)).target[0]).toBeCloseTo(bayX(10));
+    const p = unitPose({ x: 5, y: 3, z: 2 });
+    expect(p.target).toEqual([5, 3, 2]);
+    expect(p.position[2]).toBeGreaterThan(2);
+    expect(unitPose({ x: 5, y: 3, z: -2 }).position[2]).toBeLessThan(-2);
+    expect(unitPose({ x: 5, y: 3, z: 2 }).position[2]).toBeGreaterThan(2);
   });
 });

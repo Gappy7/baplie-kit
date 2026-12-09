@@ -224,3 +224,48 @@ export function hullOf(units: readonly UnitRow[], layout: Layout): Hull {
     hatches: [...evens].sort((a, b) => a - b).map((b) => ({ x: bayX(b), length: SLOT * 2 - 0.3 })),
   };
 }
+
+export type Preset = "overview" | "side" | "top" | "aft" | "bay";
+
+export interface CameraPose {
+  position: [number, number, number];
+  target: [number, number, number];
+}
+
+const FOV = 40;
+/** Distance at which `size` metres fill the view across the narrower axis. */
+const fit = (size: number, aspect: number): number =>
+  size / (2 * Math.tan((FOV / 2) * (Math.PI / 180)) * Math.min(1, aspect));
+
+/** Camera pose of a preset. `at` is the x of the bay to focus (bay preset). */
+export function presetPose(name: Preset, hull: Hull, aspect: number, at?: number): CameraPose {
+  const cx = (hull.minX + hull.maxX) / 2;
+  const len = hull.maxX - hull.minX;
+  const cy = hull.deckTop / 2;
+  const tgt: [number, number, number] = [cx, cy, 0];
+  switch (name) {
+    case "side":
+      return { position: [cx, cy, fit(len * 1.15, aspect)], target: tgt };
+    case "top":
+      return { position: [cx, fit(len * 1.15, aspect) + hull.deckTop, 0.001], target: [cx, 0, 0] };
+    case "aft": {
+      const d = fit(hull.halfBeam * 3.4, aspect) + len * 0.15;
+      return { position: [hull.maxX + d, hull.deckTop * 1.2, 0.001], target: [cx, cy, 0] };
+    }
+    case "bay": {
+      const x = at ?? cx;
+      const d = fit(hull.halfBeam * 2.6, aspect);
+      return { position: [x + d * 0.45, hull.deckTop * 1.1, d * 0.9], target: [x, cy, 0] };
+    }
+    default: {
+      const d = fit(len, aspect) * 0.8;
+      return { position: [cx + d * 0.55, hull.deckTop + d * 0.35, d * 0.75], target: tgt };
+    }
+  }
+}
+
+/** Camera pose that frames one unit from the side it is on, above and a little aft. */
+export function unitPose(c: Vec3): CameraPose {
+  const side = c.z < 0 ? -1 : 1;
+  return { position: [c.x + 14, c.y + 22, c.z + side * 38], target: [c.x, c.y, c.z] };
+}
