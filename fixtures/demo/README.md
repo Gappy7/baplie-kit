@@ -16,10 +16,32 @@ featured demo and carries known defects.
 
 | File | Seed | Target | Result | Vessel (generated) |
 |---|---|---|---|---|
-| `feeder-1000teu-issues.edi` | 11 | feeder + 15 defects | 6 errors, 11 warnings (recommended preset, no refdata) | SYNTH FEEDER |
-| `feeder-1000teu.edi` | 11 | ~1 000 TEU | 587 units, 974 TEU, 40 reefers, 15 DG | SYNTH FEEDER |
-| `medium-8000teu.edi` | 12 | ~8 000 TEU | 4 791 units, 7 972 TEU, 328 reefers, 174 DG | SYNTH MEDIUM |
-| `large-20000teu.edi` | 13 | ~20 000 TEU | 11 971 units, 19 785 TEU, 720 reefers, 393 DG | SYNTH LARGE |
+| `feeder-1000teu-issues.edi` | 11 | feeder + 15 defects | 6 errors, 9 warnings (recommended preset, no refdata) | SYNTH FEEDER |
+| `feeder-1000teu.edi` | 11 | ~1 000 TEU | 587 units, 973 TEU, 40 reefers, 15 DG | SYNTH FEEDER |
+| `medium-8000teu.edi` | 12 | ~8 000 TEU | 4 788 units, 7 972 TEU, 325 reefers, 174 DG | SYNTH MEDIUM |
+| `large-20000teu.edi` | 13 | ~20 000 TEU | 11 998 units, 19 812 TEU, 747 reefers, 393 DG | SYNTH LARGE |
+
+## Stowage
+
+The generator (`tools/synth/src/stow.ts`) stows like a planner would, and the clean plans show it
+(`tools/synth/test/stowage.test.ts` checks each point):
+
+- **Blocks of bays per discharge port.** In the hold each port gets a contiguous block of bays,
+  sized by its share of the cargo; the deck is blocked separately, after the hold, from what is
+  left, so deck and hold boundaries differ. Reefers go to plugs spread along the ship.
+- **No overstow.** In every stack the later port is below the earlier one.
+- **Heavy below light.** Each unit is at most as heavy as the one below it (a reefer on a plug
+  may be followed by up to the `BPL-WGT-006` tolerance). The three clean plans give **no**
+  `BPL-WGT-006` note; the 1 265 notes the large plan used to give came from the old layer fill,
+  which sorted by port first and weight second, so at every port boundary a heavy unit of an
+  earlier port sat above a light unit of a later one. The rule's defaults (ratio 1.5, 5 000 kg)
+  were fine and are unchanged.
+- **Stack heights.** Hold stacks are full. Deck stacks are as high as the remaining cargo needs:
+  tallest amidships (up to 8 tiers on the large plan), lower toward the bow, the stern and the
+  outer rows. ISO 9711 numbers deck tiers 82 to 98, so a deck has at most 9 tiers
+  (`--deck-tiers N`, 1 to 9, sets the tiers of a generated vessel and so the tallest stack).
+- The generated vessel has about 5 % more slots than load / fill needs, as 40' units cannot use
+  every slot of an odd bay.
 
 Regenerate (a test fails when the files differ from the generator output):
 
@@ -36,25 +58,23 @@ size, weight, ports, operator, reefer, DG and OOG data).
 ## Defects in `feeder-1000teu-issues.edi`
 
 The feeder plan (seed 11) with one `tools/synth` mutator per rule applied in this order
-(`tools/synth/src/demo-issues.ts`). Two findings are knock-ons: the overlap mutator copies the
-unit that the `BPL-EQD-005` mutator had just changed, so the copy also has temperature data on a
-dry 45G1 (`BPL-EQD-005` at 0060208), and the odd tier unit also floats
-(`BPL-POS-006` at 0140209).
+(`tools/synth/src/demo-issues.ts`). There are no knock-on findings: each defect gives exactly the
+finding of its rule.
 
 | Rule | Defect | Position | Equipment |
 |---|---|---|---|
-| BPL-HDR-002 | IMO number check digit wrong | header | |
-| BPL-EQD-001 | ISO 6346 check digit flipped | 0280202 | KITU5217237 |
-| BPL-EQD-004 | size-type code malformed (three characters) | 0220284 | SYNU9152825 |
-| BPL-EQD-005 | temperature data on a dry (non-reefer) size-type | 0140704 | GENU8119590 |
-| BPL-POS-002 | two units declared in the same cell | 0220484 | |
-| BPL-POS-003 | 40' unit in an odd bay | 0130702 | SYNU7777222 |
-| BPL-POS-004 | 40' unit overlapping an occupied 20' position | 0060208 | SYNU8906704 |
-| BPL-POS-005 | odd tier number | 0140209 | SYNU8591823 |
-| BPL-POS-006 | floating unit (gap of one tier below it) | 0180410 | SYNU5834787 |
-| BPL-POS-007 | same equipment id at two positions | 0130202 | DMYU8436993 |
-| BPL-RFR-001 | active reefer without set temperature | 0140002 | DMYU4664763 |
-| BPL-RFR-002 | reefer set temperature of 85 CEL | 0140402 | TSTU2770903 |
-| BPL-WGT-002 | verified mass of 45 000 kg | 0140006 | DMYU5857690 |
-| BPL-WGT-003 | full export container without VGM (gross weight only) | 0280182 | TSTU6927267 |
-| BPL-DG-001 | IMDG class 99 | 0220302 | SYNU8322491 |
+| BPL-HDR-002 | IMO number check digit wrong | header |  |
+| BPL-EQD-001 | ISO 6346 check digit flipped | 0290384 | DMYU5164105 |
+| BPL-EQD-004 | size-type code malformed (three characters) | 0210708 | KITU8979548 |
+| BPL-EQD-005 | temperature data on a dry (non-reefer) size-type | 0160108 | SYNU5263245 |
+| BPL-POS-002 | two units declared in the same cell | 0240108 |  |
+| BPL-POS-003 | 40' unit in an odd bay | 0130386 | DMYU8436993 |
+| BPL-POS-004 | 40' unit overlapping an occupied 20' position | 0200708 | SYNU1786295 |
+| BPL-POS-005 | odd tier number | 0140509 | KITU3891897 |
+| BPL-POS-006 | floating unit (gap of one tier below it) | 0180686 | DMYU6302737 |
+| BPL-POS-007 | same equipment id at two positions | 0140204 | TSTU2247826 |
+| BPL-RFR-001 | active reefer without set temperature | 0020102 | KITU8228742 |
+| BPL-RFR-002 | reefer set temperature of 85 CEL | 0040502 | SYNU2057852 |
+| BPL-WGT-002 | verified mass of 45 000 kg | 0140206 | GENU3100102 |
+| BPL-WGT-003 | full export container without VGM (gross weight only) | 0290208 | KITU6645984 |
+| BPL-DG-001 | IMDG class 99 | 0240504 | TSTU7638910 |
