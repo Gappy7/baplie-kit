@@ -1,4 +1,4 @@
-# ADR 0005 — Viewer (M5a: 2D bay plan, table, diagnostics)
+# ADR 0005 — Viewer (M5a: 2D bay plan, table, diagnostics; M5b: 3D)
 
 - Status: accepted
 - Date: 2026-12-08
@@ -23,7 +23,7 @@ contents.
 - **Top bar:** file drop / open button, demo picker (4 plans, "issues" first), privacy note.
 - **Header strip:** vessel name, IMO, call sign, voyage, departure → next port, version/scope/stage,
   units, TEU, reefers, DG, OOG, empties; counters error / warning / info (clickable filters).
-- **Main area, tabs:** *Bay plan* (default) · *3D* (disabled, "M5b") · *Table*.
+- **Main area, tabs:** *Bay plan* (default) · *3D* (enabled once its chunk has loaded, M5b) · *Table*.
 - **Right column (360 px):** diagnostics panel (top, resizable) and selection inspector (bottom).
   Below 1440 px the column stays; the bay plan scales its cell size to fit.
 - **Landing (no file):** one-sentence description, "Your file never leaves your browser", two
@@ -101,7 +101,33 @@ Vitest: store reducers (selection, bay navigation, filters), worker protocol (ha
 process, stale id dropped, failure path), view-index builder (pairing, deck bands). Playwright:
 load demo → bay plan visible → click a diagnostic → cell selected; screenshots for review.
 
+### 8. 3D view (M5b)
+
+- **Stack:** React Three Fiber + drei, loaded with a dynamic `import()` so the 2D bundle does not
+  grow. The viewer starts fetching the chunk when a plan is ready; the *3D* tab is enabled when it
+  has loaded. Without WebGL the tab shows a message and nothing else changes.
+- **Geometry** (pure module `lib/geometry3d.ts`, metres, x = aft, y = up, z = port):
+  - *Bay → x:* `x = bay × slot / 2`, so odd bays are 20' slots and an even bay sits between its
+    two odd neighbours (a 40' unit spans both). Bay 01 is forward.
+  - *Row → z:* row 00 on the centreline, even rows to port, odd to starboard (as in 2D). Without a
+    row 00 the rows 01/02 flank the centreline by half a lane.
+  - *Tier → y:* one uniform pitch (9'6" plus clearance) per level; hold tiers from 02, deck tiers
+    from 82, with a hatch-cover gap between them. Tiers 72–80 form the "deck/hold unknown" band,
+    placed below the hold, apart from the hull, like the third band of the 2D view.
+  - *Size:* ISO 6346 length (20/40/45') and height (8'6"/9'6") of the size-type; no size-type →
+    length from bay parity, 8'6".
+- **Rendering:** one `InstancedMesh` per length × height class; per-instance colours come from
+  `cellStyle` (the 2D colour modes); hover and selection are two outline boxes. Procedural hull
+  (extruded plan shape) and one hatch cover per 40' bay. Hiding deck/hold or showing only units
+  with diagnostics rebuilds the instance lists (a few ms). On-demand rendering (`frameloop`
+  "demand"). Target: ≥ 50 fps on `large-20000teu.edi`.
+- **State:** same store and view index, no new worker message. Added: `view3d` toggles and a
+  `focus` counter bumped by `selectDiagnostic`, which makes the camera fly to the unit (a click in
+  3D or in the table selects without moving the camera). The tooltip component is shared with 2D.
+- **Testing:** unit tests for the geometry and instance building; Playwright asserts store and
+  `data-*` / aria state of the 3D panel, never pixels (software GL in CI).
+
 ## Consequences
 
-- M5b adds a *3D* tab reading the same store and index; no new protocol message.
+- The *3D* tab (M5b) reads the same store and index; no new protocol message.
 - Diff mode (v0.2) reuses the worker with a second `load`.

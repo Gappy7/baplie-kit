@@ -28,5 +28,6 @@ export default defineConfig({
   worker: { format: "es" },
   // Demo plans live in fixtures/demo at the repo root.
   server: { fs: { allow: ["../.."] } },
-  build: { target: "es2022" },
+  // The 3D chunk (three.js) is ~1 MB by nature; it is lazy, so the entry bundle stays small.
+  build: { target: "es2022", chunkSizeWarningLimit: 1100 },
 });

@@ -26,6 +26,16 @@ export interface TableFilter {
   diagnostics: boolean;
 }
 
+export interface View3DToggles {
+  hideDeck: boolean;
+  hideHold: boolean;
+  onlyDiagnostics: boolean;
+  /** Draw every unit but the selected one semi-transparent. */
+  ghostOthers: boolean;
+  /** See through the hull and the hatch covers (automatic for hold selections). */
+  xray: boolean;
+}
+
 export interface ViewerState {
   status: "idle" | "loading" | "ready" | "error";
   fileName?: string | undefined;
@@ -39,6 +49,9 @@ export interface ViewerState {
   selection: Selection;
   severities: Record<Severity, boolean>;
   table: TableFilter;
+  view3d: View3DToggles;
+  /** Bumped by a diagnostic click: the 3D camera flies to the selected unit when it changes. */
+  focus: number;
 }
 
 export interface ViewerActions {
@@ -56,6 +69,7 @@ export interface ViewerActions {
   /** Show only this severity; choosing the one already shown alone shows all again. */
   filterSeverity(s: Severity): void;
   setTable(patch: Partial<TableFilter>): void;
+  setView3d(patch: Partial<View3DToggles>): void;
 }
 
 export type Store = ViewerState & ViewerActions;
@@ -68,6 +82,14 @@ const initial = (): ViewerState => ({
   selection: {},
   severities: { error: true, warning: true, info: true },
   table: { text: "", reefer: false, dg: false, oog: false, diagnostics: false },
+  view3d: {
+    hideDeck: false,
+    hideHold: false,
+    onlyDiagnostics: false,
+    ghostOthers: true,
+    xray: false,
+  },
+  focus: 0,
 });
 
 /** Bay index that shows a unit (its even bay), or the current one. */
@@ -109,9 +131,7 @@ export function createViewerStore() {
     fail: (kind, message) =>
       set({ status: "error", error: { kind, message }, data: undefined, stage: undefined }),
     reset: () => set({ ...initial(), colorMode: get().colorMode }),
-    setTab: (tab) => {
-      if (tab !== "3d") set({ tab });
-    },
+    setTab: (tab) => set({ tab }),
     setBay: (index) => {
       const n = get().data?.view.bays.length ?? 0;
       if (n > 0) set({ bay: Math.max(0, Math.min(n - 1, index)) });
@@ -127,7 +147,7 @@ export function createViewerStore() {
       const s = get();
       const unit = s.data?.view.diagUnit[diag] ?? -1;
       if (unit < 0) set({ selection: { diag } });
-      else set({ selection: { unit, diag }, bay: bayOfUnit(s, unit) });
+      else set({ selection: { unit, diag }, bay: bayOfUnit(s, unit), focus: s.focus + 1 });
     },
     filterSeverity: (sev) =>
       set((s) => {
@@ -141,6 +161,7 @@ export function createViewerStore() {
         };
       }),
     setTable: (patch) => set((s) => ({ table: { ...s.table, ...patch } })),
+    setView3d: (patch) => set((s) => ({ view3d: { ...s.view3d, ...patch } })),
   }));
 }
 

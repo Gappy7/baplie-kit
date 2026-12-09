@@ -86,10 +86,29 @@ describe("viewer store", () => {
     expect(s.getState().bay).toBe(n - 1);
   });
 
-  it("3D tab cannot be selected yet; severity chips filter; reset keeps the colour mode", () => {
+  it("3D toggles and the focus counter (diagnostic clicks only)", () => {
     const s = ready();
     s.getState().setTab("3d");
-    expect(s.getState().tab).toBe("bay");
+    expect(s.getState().tab).toBe("3d");
+    s.getState().setView3d({ hideDeck: true });
+    s.getState().setView3d({ onlyDiagnostics: true });
+    expect(s.getState().view3d).toEqual({
+      hideDeck: true,
+      hideHold: false,
+      onlyDiagnostics: true,
+      ghostOthers: true,
+      xray: false,
+    });
+    const di = payload.view.diagUnit.findIndex((u) => u >= 0);
+    s.getState().selectUnit(0);
+    expect(s.getState().focus).toBe(0);
+    s.getState().selectDiagnostic(di);
+    expect(s.getState().focus).toBe(1);
+    expect(s.getState().selection.unit).toBe(payload.view.diagUnit[di]);
+  });
+
+  it("severity chips filter; reset keeps the colour mode", () => {
+    const s = ready();
     s.getState().filterSeverity("error");
     expect(s.getState().severities).toEqual({ error: true, warning: false, info: false });
     s.getState().filterSeverity("error");
