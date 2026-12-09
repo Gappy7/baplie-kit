@@ -40,9 +40,11 @@ export function rowNumbers(rows: number): number[] {
   return list;
 }
 
-/** Plug-capable slots: the lowest tier of each section, midship bays first. */
+/**
+ * Plug-capable slots: the lowest tier of each section. Spread evenly along the ship (every
+ * n-th slot in bay order), so every block of bays has plugs for its reefers.
+ */
 function assignPlugs(v: Vessel, count: number): void {
-  const mid = Math.max(...v.bays.keys()) / 2;
   const cells: { bay: number; row: number; tier: number }[] = [];
   for (const [bay, rows] of v.bays)
     for (const [row, tiers] of rows) {
@@ -53,14 +55,12 @@ function assignPlugs(v: Vessel, count: number): void {
         if (t !== undefined) cells.push({ bay, row, tier: t });
       }
     }
-  cells.sort(
-    (a, b) =>
-      Math.abs(a.bay - mid) - Math.abs(b.bay - mid) ||
-      a.bay - b.bay ||
-      a.row - b.row ||
-      a.tier - b.tier,
-  );
-  for (const c of cells.slice(0, count)) v.plugs.add(slotKey(c.bay, c.row, c.tier));
+  cells.sort((a, b) => a.bay - b.bay || a.row - b.row || a.tier - b.tier);
+  const n = Math.min(count, cells.length);
+  for (let i = 0; i < n; i++) {
+    const c = cells[Math.floor(((i + 0.5) * cells.length) / n)];
+    if (c) v.plugs.add(slotKey(c.bay, c.row, c.tier));
+  }
 }
 
 function finish(v: Vessel, plugs: number): Vessel {
@@ -86,12 +86,13 @@ export function buildVessel(p: VesselParams): Vessel {
 }
 
 /** Pick vessel dimensions for a target TEU load at a given fill (default 85 %). */
-export function vesselForTeu(teu: number, fill = 0.85): VesselParams {
+export function vesselForTeu(teu: number, fill = 0.85, deckTiers?: number): VesselParams {
   const cap = Math.ceil(teu / Math.max(0.1, Math.min(1, fill)));
-  const [rows, th, td] =
+  const [rows, th, td0] =
     cap <= 2500 ? [9, 4, 4] : cap <= 9000 ? [15, 6, 6] : cap <= 16000 ? [19, 8, 7] : [23, 9, 9];
+  const td = deckTiers ?? td0;
   const perBay = rows * (th + td);
-  const oddBays = Math.max(3, Math.ceil(cap / perBay));
+  const oddBays = Math.max(3, Math.ceil((cap * 1.05) / perBay));
   return {
     name: `SYNTH ${cap}`,
     imo: imoFromStem("999900"),

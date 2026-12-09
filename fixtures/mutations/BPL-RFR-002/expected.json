@@ -12,7 +12,7 @@
       "expected": [
         {
           "ruleId": "BPL-RFR-002",
-          "position": "0020302",
+          "position": "0040582",
           "equipmentId": "DMYU5919257"
         }
       ]
@@ -24,7 +24,7 @@
       "expected": [
         {
           "ruleId": "BPL-RFR-002",
-          "position": "0020302",
+          "position": "0040582",
           "equipmentId": "DMYU5919257"
         }
       ]

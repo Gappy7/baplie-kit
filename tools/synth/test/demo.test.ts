@@ -51,6 +51,6 @@ describe("fixtures/demo", () => {
           `${e.ruleId} at ${e.position ?? "header"}`,
         ).toBe(true);
     expect(findings.filter((f) => f.severity === "error")).toHaveLength(6);
-    expect(findings.filter((f) => f.severity === "warning")).toHaveLength(11);
+    expect(findings.filter((f) => f.severity === "warning")).toHaveLength(9);
   }, 60000);
 });

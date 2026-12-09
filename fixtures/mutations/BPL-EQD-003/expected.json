@@ -12,7 +12,7 @@
       "expected": [
         {
           "ruleId": "BPL-EQD-003",
-          "position": "0050602"
+          "position": "0050502"
         }
       ]
     },
@@ -23,7 +23,7 @@
       "expected": [
         {
           "ruleId": "BPL-EQD-003",
-          "position": "0050602"
+          "position": "0050502"
         }
       ]
     }

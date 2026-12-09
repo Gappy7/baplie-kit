@@ -19,7 +19,7 @@ describe("view index", () => {
   });
 
   it("counts units and TEU like the demo README", () => {
-    expect(view.counts).toMatchObject({ units: 587, teu: 974, reefers: 40, dg: 15, unplaced: 0 });
+    expect(view.counts).toMatchObject({ units: 587, teu: 973, reefers: 40, dg: 15, unplaced: 0 });
   });
 
   it("puts every unit in one bay, deck tiers above hold tiers", () => {
