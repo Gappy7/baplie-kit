@@ -92,7 +92,13 @@ describe("viewer store", () => {
     expect(s.getState().tab).toBe("3d");
     s.getState().setView3d({ hideDeck: true });
     s.getState().setView3d({ onlyDiagnostics: true });
-    expect(s.getState().view3d).toEqual({ hideDeck: true, hideHold: false, onlyDiagnostics: true });
+    expect(s.getState().view3d).toEqual({
+      hideDeck: true,
+      hideHold: false,
+      onlyDiagnostics: true,
+      ghostOthers: true,
+      xray: false,
+    });
     const di = payload.view.diagUnit.findIndex((u) => u >= 0);
     s.getState().selectUnit(0);
     expect(s.getState().focus).toBe(0);

@@ -30,6 +30,10 @@ export interface View3DToggles {
   hideDeck: boolean;
   hideHold: boolean;
   onlyDiagnostics: boolean;
+  /** Draw every unit but the selected one semi-transparent. */
+  ghostOthers: boolean;
+  /** See through the hull and the hatch covers (automatic for hold selections). */
+  xray: boolean;
 }
 
 export interface ViewerState {
@@ -78,7 +82,13 @@ const initial = (): ViewerState => ({
   selection: {},
   severities: { error: true, warning: true, info: true },
   table: { text: "", reefer: false, dg: false, oog: false, diagnostics: false },
-  view3d: { hideDeck: false, hideHold: false, onlyDiagnostics: false },
+  view3d: {
+    hideDeck: false,
+    hideHold: false,
+    onlyDiagnostics: false,
+    ghostOthers: true,
+    xray: false,
+  },
   focus: 0,
 });
 
