@@ -231,7 +231,9 @@ describe("camera poses", () => {
   it("looks at the hull from the port side, from above and from aft", () => {
     expect(presetPose("side", h, 1.6).position[2]).toBeGreaterThan(h.halfBeam);
     expect(presetPose("top", h, 1.6).position[1]).toBeGreaterThan(h.deckTop);
-    expect(presetPose("aft", h, 1.6).position[0]).toBeGreaterThan(h.sternX);
+    const aft = presetPose("aft", h, 1.6);
+    expect(aft.position[0]).toBeGreaterThan(h.sternX); // astern, looking forward (-x)
+    expect(aft.target[0]).toBeLessThan(aft.position[0]);
   });
   it("frames a unit from the side it is on", () => {
     const p = unitPose({ x: 5, y: 3, z: 2 });

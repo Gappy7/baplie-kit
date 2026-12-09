@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 
 const SHOTS = process.env.SCREENSHOT_DIR ?? "test-results/screenshots";
 
@@ -26,6 +26,13 @@ async function open3d(page: Page, demo?: string) {
   return state;
 }
 
+type Mat = { transparent: boolean; opacity: number; depthWrite: boolean };
+/** Materials as three.js holds them (reported through the status element). */
+async function materials(state: Locator): Promise<Record<string, Mat>> {
+  return JSON.parse((await state.getAttribute("data-materials")) ?? "{}");
+}
+const containers = (m: Record<string, Mat>) => Object.entries(m).filter(([k]) => k !== "hull");
+
 const settle = (page: Page) => page.waitForTimeout(1500);
 
 test("3D tab loads on the issues demo and a diagnostic click selects the unit", async ({
@@ -48,12 +55,29 @@ test("3D tab loads on the issues demo and a diagnostic click selects the unit", 
   // The selection ghosts the others, and a hold unit makes the hull see-through.
   await expect(state).toHaveAttribute("data-ghost", "true");
   await expect(state).toHaveAttribute("data-xray", "true");
+  // ...and the container materials really are ghosted: ~6 % opacity, no depth writes.
+  await expect
+    .poll(async () =>
+      containers(await materials(state)).every(
+        ([, m]) => m.opacity === 0.06 && m.transparent && !m.depthWrite,
+      ),
+    )
+    .toBe(true);
+  expect(containers(await materials(state)).length).toBeGreaterThan(0);
   await settle(page);
   await page.screenshot({ path: `${SHOTS}/9-3d-focused-unit-ghosted.png` });
   await page.getByLabel("Ghost other units").uncheck();
   await expect(state).toHaveAttribute("data-ghost", "false");
+  await expect
+    .poll(async () =>
+      containers(await materials(state)).every(([, m]) => m.opacity === 1 && m.depthWrite),
+    )
+    .toBe(true);
   await page.getByLabel("Ghost other units").check();
   await expect(state).toHaveAttribute("data-ghost", "true");
+  await expect
+    .poll(async () => containers(await materials(state)).every(([, m]) => m.opacity === 0.06))
+    .toBe(true);
   // Resizing keeps the view alive (the preset is refitted).
   await page.setViewportSize({ width: 1300, height: 760 });
   await expect(state).toHaveAttribute("data-selected-position", position);
@@ -108,8 +132,22 @@ test("deck, hold and diagnostics toggles change what is drawn; presets do not br
     await page.getByRole("button", { name, exact: true }).click();
   await page.locator("label.mode", { hasText: "Cargo type" }).click();
   await settle(page);
-  await page.screenshot({ path: `${SHOTS}/10-3d-cargo-type-aft.png` });
   expect(errors).toEqual([]);
+});
+
+test("the hull stays opaque after x-ray, colour-mode and view changes", async ({ page }) => {
+  const state = await open3d(page);
+  const hull = async () => (await materials(state)).hull;
+  await expect.poll(hull).toMatchObject({ opacity: 1, depthWrite: true });
+  await page.getByLabel("X-ray hull").check();
+  await expect.poll(hull).toMatchObject({ opacity: 0.2, depthWrite: false });
+  await page.getByLabel("X-ray hull").uncheck();
+  await expect.poll(hull).toMatchObject({ transparent: true, opacity: 1, depthWrite: true });
+  await page.locator("label.mode", { hasText: "Cargo type" }).click();
+  await page.getByRole("button", { name: "From aft", exact: true }).click();
+  await expect.poll(hull).toMatchObject({ transparent: true, opacity: 1, depthWrite: true });
+  await settle(page);
+  await page.screenshot({ path: `${SHOTS}/10-3d-cargo-type-from-aft.png` });
 });
 
 test("the large demo renders in 3D", async ({ page }) => {
