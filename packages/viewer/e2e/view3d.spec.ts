@@ -159,6 +159,11 @@ test("the large demo renders in 3D", async ({ page }) => {
   await page.getByRole("button", { name: "Side", exact: true }).click();
   await settle(page);
   await page.screenshot({ path: `${SHOTS}/12-3d-large-side.png` });
+  // Port-of-discharge colours with the hull see-through: the blocks of bays, hold and deck.
+  await page.locator("label.mode", { hasText: "Port of discharge" }).click();
+  await page.getByLabel("X-ray hull").check();
+  await settle(page);
+  await page.screenshot({ path: `${SHOTS}/14-3d-large-side-pod-xray.png` });
   expect(errors).toEqual([]);
 });
 
