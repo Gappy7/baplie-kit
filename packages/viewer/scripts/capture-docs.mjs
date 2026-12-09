@@ -2,7 +2,7 @@
 //   pnpm --filter viewer docs:assets
 // Needs Playwright's Chromium; the GIF also needs ffmpeg (without it only PNGs are written).
 import { spawn, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readdirSync, renameSync, rmSync, statSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -79,8 +79,8 @@ try {
   await pause(1200);
 
   // 2D: walk the bays.
-  for (const key of ["ArrowRight", "ArrowRight", "ArrowRight", "ArrowLeft"]) {
-    await page.keyboard.press("PageDown");
+  for (const key of ["PageDown", "PageDown", "PageDown", "PageUp"]) {
+    await page.keyboard.press(key);
     await pause(500);
   }
   await page.keyboard.press("Home");
