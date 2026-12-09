@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   bayX,
   buildInstances,
+  FOV,
   HATCH,
   hullOf,
   LANE,
@@ -144,23 +145,98 @@ describe("instances", () => {
   });
 });
 
+describe("deckhouse", () => {
+  const evens = (bays: number[]) => bays.map((b, i) => unit(i, b, 1, 2, { sizeType: "42G1" }));
+  it("sits on the stern extension when the bays have no free position about 3/4 along", () => {
+    const us = evens([2, 6, 10, 14, 18]);
+    const h = hullOf(us, makeLayout(us));
+    expect(h.house.position).toBe("aft");
+    expect(h.sternX).toBeGreaterThan(h.maxX + h.house.length);
+    expect(h.house.x).toBeGreaterThan(h.maxX);
+  });
+  it("takes a free 40' position about 3/4 along the ship", () => {
+    const us = evens([2, 6, 10, 14, 18, 26, 30, 34]);
+    const h = hullOf(us, makeLayout(us));
+    expect(h.house.position).toBe("gap");
+    expect(h.house.x).toBeCloseTo(bayX(22));
+    expect(h.sternX).toBeLessThan(h.maxX + 5);
+  });
+  it("ignores a gap near the bow", () => {
+    const us = evens([2, 10, 14, 18, 22, 26, 30, 34]);
+    expect(hullOf(us, makeLayout(us)).house.position).toBe("aft");
+  });
+  it("bounds cover the bow, stern, stacks and the unknown band", () => {
+    const us = [unit(0, 1, 1, 2), unit(1, 5, 2, 84), unit(2, 3, 1, 76)];
+    const h = hullOf(us, makeLayout(us));
+    expect(h.bounds.min.x).toBeLessThan(h.minX);
+    expect(h.bounds.max.x).toBe(h.sternX);
+    expect(h.bounds.min.y).toBeLessThan(-UNKNOWN_GAP);
+    expect(h.bounds.max.y).toBeGreaterThan(h.deckTop);
+  });
+});
+
 describe("camera poses", () => {
-  const units = [unit(0, 1, 1, 2), unit(1, 21, 4, 84)];
+  const units = [unit(0, 1, 1, 2), unit(1, 21, 4, 84), unit(2, 11, 3, 76)];
   const l = makeLayout(units);
   const h = hullOf(units, l);
-  it("looks at the hull from the port side, from above and from aft", () => {
-    const side = presetPose("side", h, 1.6);
-    expect(side.position[2]).toBeGreaterThan(h.halfBeam);
-    expect(side.target[2]).toBe(0);
-    expect(presetPose("top", h, 1.6).position[1]).toBeGreaterThan(h.deckTop);
-    expect(presetPose("aft", h, 1.6).position[0]).toBeGreaterThan(h.maxX);
+
+  /** Largest |NDC| of any corner of the box seen from the pose (≤ 1 means it fits). */
+  function worst(pose: ReturnType<typeof presetPose>, box: typeof h.bounds, aspect: number) {
+    const f = pose.target.map((t, i) => t - (pose.position[i] as number));
+    const fl = Math.hypot(...f);
+    const fw = f.map((v) => v / fl) as [number, number, number];
+    const rl = Math.hypot(fw[0], fw[2]);
+    const r = [-fw[2] / rl, 0, fw[0] / rl];
+    const u = [
+      (r[1] as number) * fw[2] - (r[2] as number) * fw[1],
+      (r[2] as number) * fw[0] - (r[0] as number) * fw[2],
+      (r[0] as number) * fw[1] - (r[1] as number) * fw[0],
+    ];
+    const t = Math.tan((FOV / 2) * (Math.PI / 180));
+    let m = 0;
+    for (const x of [box.min.x, box.max.x])
+      for (const y of [box.min.y, box.max.y])
+        for (const z of [box.min.z, box.max.z]) {
+          const p = [x - pose.position[0], y - pose.position[1], z - pose.position[2]];
+          const dp = (a: number[]) =>
+            (a[0] as number) * (p[0] as number) +
+            (a[1] as number) * (p[1] as number) +
+            (a[2] as number) * (p[2] as number);
+          const depth = dp(fw);
+          m = Math.max(m, Math.abs(dp(r)) / (depth * t * aspect), Math.abs(dp(u)) / (depth * t));
+        }
+    return m;
+  }
+
+  it.each(["overview", "side", "top", "aft"] as const)(
+    "%s fits the vessel with a margin",
+    (name) => {
+      for (const aspect of [0.8, 1.4, 2.2]) {
+        const m = worst(presetPose(name, h, aspect), h.bounds, aspect);
+        expect(m).toBeLessThanOrEqual(1);
+        expect(m).toBeGreaterThan(0.85); // snug, not lost in space
+      }
+    },
+  );
+  it("bay focus fits the 40' bay slab", () => {
+    const at = bayX(10);
+    const box = {
+      min: { ...h.bounds.min, x: at - SLOT - 1 },
+      max: { ...h.bounds.max, x: at + SLOT + 1 },
+    };
+    const p = presetPose("bay", h, 1.5, at);
+    expect(p.target[0]).toBeCloseTo(at);
+    expect(worst(p, box, 1.5)).toBeLessThanOrEqual(1);
   });
-  it("focuses a bay or a unit", () => {
-    expect(presetPose("bay", h, 1.6, bayX(10)).target[0]).toBeCloseTo(bayX(10));
+  it("looks at the hull from the port side, from above and from aft", () => {
+    expect(presetPose("side", h, 1.6).position[2]).toBeGreaterThan(h.halfBeam);
+    expect(presetPose("top", h, 1.6).position[1]).toBeGreaterThan(h.deckTop);
+    expect(presetPose("aft", h, 1.6).position[0]).toBeGreaterThan(h.sternX);
+  });
+  it("frames a unit from the side it is on", () => {
     const p = unitPose({ x: 5, y: 3, z: 2 });
     expect(p.target).toEqual([5, 3, 2]);
     expect(p.position[2]).toBeGreaterThan(2);
     expect(unitPose({ x: 5, y: 3, z: -2 }).position[2]).toBeLessThan(-2);
-    expect(unitPose({ x: 5, y: 3, z: 2 }).position[2]).toBeGreaterThan(2);
   });
 });
