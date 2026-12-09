@@ -47,11 +47,12 @@ test("3D tab loads on the issues demo and a diagnostic click selects the unit", 
   await settle(page);
   await page.screenshot({ path: `${SHOTS}/8-3d-issues-overview.png` });
 
-  const diag = page.locator('[data-testid="diagnostic"][data-rule="BPL-POS-003"]');
+  // BPL-POS-004 is planted in the hold (tier 08), which is what makes the hull see-through.
+  const diag = page.locator('[data-testid="diagnostic"][data-rule="BPL-POS-004"]');
   const position = (await diag.getAttribute("data-position")) ?? "";
   await diag.click();
   await expect(state).toHaveAttribute("data-selected-position", position);
-  await expect(page.getByTestId("inspector")).toContainText("BPL-POS-003");
+  await expect(page.getByTestId("inspector")).toContainText("BPL-POS-004");
   // The selection ghosts the others, and a hold unit makes the hull see-through.
   await expect(state).toHaveAttribute("data-ghost", "true");
   await expect(state).toHaveAttribute("data-xray", "true");
