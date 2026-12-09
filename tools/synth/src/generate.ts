@@ -13,7 +13,8 @@ import {
 } from "@baplie-kit/core";
 import { BUILTIN_LOOPS, candidatePorts, type PortsSource } from "./ports.js";
 import { Rng } from "./prng.js";
-import { buildVessel, imoFromStem, slotKey, type Vessel, vesselForTeu } from "./vessel.js";
+import { type Candidate, isoPosition, stow } from "./stow.js";
+import { buildVessel, imoFromStem, type Vessel, vesselForTeu } from "./vessel.js";
 
 export type SynthVersion = "3.1" | "2.2.1";
 
@@ -44,6 +45,8 @@ export interface GenerateOptions {
   dgPct?: number;
   emptyPct?: number;
   oogPct?: number;
+  /** Tiers on deck of a generated vessel and the tallest deck stack, 1-9 (default by size). */
+  deckTiers?: number;
 }
 
 export interface Resolved {
@@ -58,6 +61,7 @@ export interface Resolved {
   dgPct: number;
   emptyPct: number;
   oogPct: number;
+  deckTiers?: number;
 }
 
 export interface Unit {
@@ -150,8 +154,8 @@ export const DEFAULT_MIX: CargoMix = { s20: 0.35, s40: 0.6, s45: 0.05 };
 
 const noSpan: SourceSpan = { segmentIndex: 0, segmentCount: 0, line: 0, column: 0 };
 const pad = (n: number, w: number) => String(n).padStart(w, "0");
-export const isoPosition = (bay: number, row: number, tier: number) =>
-  `${pad(bay, 3)}${pad(row, 2)}${pad(tier, 2)}`;
+
+export { isoPosition };
 
 function resolve(o: GenerateOptions, vessel: Vessel | undefined, rng: Rng): Resolved {
   const fill = o.fill ?? 0.85;
@@ -167,7 +171,10 @@ function resolve(o: GenerateOptions, vessel: Vessel | undefined, rng: Rng): Reso
     o.currentPort ?? Math.min(rotation.length - 2, Math.max(0, Math.floor(rotation.length / 3)));
   const mix = o.mix ?? DEFAULT_MIX;
   const total = mix.s20 + mix.s40 + mix.s45;
+  if (o.deckTiers !== undefined && !(o.deckTiers >= 1 && o.deckTiers <= 9))
+    throw new Error("deckTiers must be 1 to 9 (ISO 9711 deck tiers 82 to 98)");
   return {
+    ...(o.deckTiers === undefined ? {} : { deckTiers: o.deckTiers }),
     version: o.version ?? "3.1",
     seed: o.seed ?? 1,
     teu,
@@ -180,12 +187,6 @@ function resolve(o: GenerateOptions, vessel: Vessel | undefined, rng: Rng): Reso
     emptyPct: o.emptyPct ?? 0.07,
     oogPct: o.oogPct ?? 0.005,
   };
-}
-
-interface Candidate {
-  unit: Omit<Unit, "position">;
-  podIdx: number;
-  reefer: boolean;
 }
 
 function makeId(rng: Rng, used: Set<string>): string {
@@ -250,89 +251,6 @@ function makeCandidates(r: Resolved, rng: Rng): Candidate[] {
     out.push({ unit, podIdx: later.indexOf(pod), reefer });
   }
   return out;
-}
-
-/** Latest discharge first, heavy first: bottom layers get them. */
-const byStowage = (a: Candidate, b: Candidate) =>
-  b.podIdx - a.podIdx || b.unit.kg - a.unit.kg || (a.unit.id < b.unit.id ? -1 : 1);
-
-class Pool {
-  reefer: Candidate[] = [];
-  other: Candidate[] = [];
-  constructor(list: Candidate[]) {
-    list.sort(byStowage);
-    for (const c of list) (c.reefer ? this.reefer : this.other).push(c);
-    this.reefer.reverse();
-    this.other.reverse();
-  }
-  get size() {
-    return this.reefer.length + this.other.length;
-  }
-  take(plug: boolean): Candidate | undefined {
-    return (plug ? this.reefer.pop() : undefined) ?? this.other.pop();
-  }
-}
-
-/** Heuristic stowage: layer by layer, POD-ordered, heavy below light, 20' odd / 40' even bays. */
-interface Placed {
-  pos: string;
-  c: Candidate;
-  bay: number;
-  row: number;
-  tier: number;
-}
-function stow(vessel: Vessel, cands: Candidate[], rng: Rng): Placed[] {
-  const short = new Pool(cands.filter((c) => c.unit.lengthFt === 20));
-  const long = new Pool(cands.filter((c) => c.unit.lengthFt > 20));
-  const listed = new Set<string>();
-  const foot = new Set<string>(); // 20' footprints (odd bays)
-  const placed: Placed[] = [];
-  const bayNos = [...vessel.bays.keys()].sort((a, b) => a - b);
-  const rowNos = [...new Set([...vessel.bays.values()].flatMap((m) => [...m.keys()]))].sort(
-    (a, b) => a - b,
-  );
-  const tiersOf = (bay: number, row: number) => vessel.bays.get(bay)?.get(row) ?? [];
-  const bottom = (bay: number, row: number, tier: number) => {
-    const sec = deckOfTier(tier);
-    return !tiersOf(bay, row).some((t) => t < tier && deckOfTier(t) === sec);
-  };
-  const supported = (bay: number, row: number, tier: number) =>
-    bottom(bay, row, tier) ||
-    [bay - 1, bay, bay + 1].some((b) => listed.has(slotKey(b, row, tier - 2)));
-  const allTiers = [
-    ...new Set([...vessel.bays.values()].flatMap((m) => [...m.values()].flat())),
-  ].sort((a, b) => a - b);
-  for (const tier of allTiers) {
-    for (const row of rowNos) {
-      // 40' / 45' first (even bays), then 20' in what is left (odd bays)
-      for (const bay of bayNos.filter((b) => b % 2 === 0)) {
-        if (!tiersOf(bay, row).includes(tier) || long.size === 0) continue;
-        const demandLong = 2 * long.size;
-        const p = demandLong / (demandLong + short.size);
-        if (!rng.chance(p)) continue;
-        if (foot.has(slotKey(bay - 1, row, tier)) || foot.has(slotKey(bay + 1, row, tier)))
-          continue;
-        if (!supported(bay, row, tier)) continue;
-        const c = long.take(vessel.plugs.has(slotKey(bay, row, tier)));
-        if (!c) continue;
-        foot.add(slotKey(bay - 1, row, tier));
-        foot.add(slotKey(bay + 1, row, tier));
-        listed.add(slotKey(bay, row, tier));
-        placed.push({ pos: isoPosition(bay, row, tier), c, bay, row, tier });
-      }
-      for (const bay of bayNos.filter((b) => b % 2 === 1)) {
-        if (!tiersOf(bay, row).includes(tier) || short.size === 0) continue;
-        if (foot.has(slotKey(bay, row, tier)) || !supported(bay, row, tier)) continue;
-        const c = short.take(vessel.plugs.has(slotKey(bay, row, tier)));
-        if (!c) continue;
-        foot.add(slotKey(bay, row, tier));
-        listed.add(slotKey(bay, row, tier));
-        placed.push({ pos: isoPosition(bay, row, tier), c, bay, row, tier });
-      }
-    }
-  }
-  placed.sort((a, b) => a.bay - b.bay || a.row - b.row || a.tier - b.tier);
-  return placed;
 }
 
 /** Calendar helpers on UTC; no clock is read. */
@@ -422,12 +340,17 @@ export function generate(options: GenerateOptions = {}): Generated {
   const vessel =
     options.vessel ??
     buildVessel({
-      ...vesselForTeu(r.teu, r.fill),
+      ...vesselForTeu(r.teu, r.fill, r.deckTiers),
       imo: imoFromStem(`9999${pad(r.seed % 100, 2)}`),
       ...(options.vesselName ? { name: options.vesselName } : {}),
     });
   const cands = makeCandidates(r, rng);
-  const placed = stow(vessel, cands, rng);
+  const placed = stow(
+    vessel,
+    cands,
+    rng,
+    r.deckTiers === undefined ? {} : { deckTiers: r.deckTiers },
+  );
   const dep = r.rotation[r.currentPort] as string;
   const next = r.rotation[r.currentPort + 1] as string;
   const units: Unit[] = placed.map(({ pos, c }) => ({ ...c.unit, position: pos }));

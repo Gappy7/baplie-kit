@@ -47,11 +47,12 @@ test("3D tab loads on the issues demo and a diagnostic click selects the unit", 
   await settle(page);
   await page.screenshot({ path: `${SHOTS}/8-3d-issues-overview.png` });
 
-  const diag = page.locator('[data-testid="diagnostic"][data-rule="BPL-POS-003"]');
+  // BPL-POS-004 is planted in the hold (tier 08), which is what makes the hull see-through.
+  const diag = page.locator('[data-testid="diagnostic"][data-rule="BPL-POS-004"]');
   const position = (await diag.getAttribute("data-position")) ?? "";
   await diag.click();
   await expect(state).toHaveAttribute("data-selected-position", position);
-  await expect(page.getByTestId("inspector")).toContainText("BPL-POS-003");
+  await expect(page.getByTestId("inspector")).toContainText("BPL-POS-004");
   // The selection ghosts the others, and a hold unit makes the hull see-through.
   await expect(state).toHaveAttribute("data-ghost", "true");
   await expect(state).toHaveAttribute("data-xray", "true");
@@ -159,6 +160,11 @@ test("the large demo renders in 3D", async ({ page }) => {
   await page.getByRole("button", { name: "Side", exact: true }).click();
   await settle(page);
   await page.screenshot({ path: `${SHOTS}/12-3d-large-side.png` });
+  // Port-of-discharge colours with the hull see-through: the blocks of bays, hold and deck.
+  await page.locator("label.mode", { hasText: "Port of discharge" }).click();
+  await page.getByLabel("X-ray hull").check();
+  await settle(page);
+  await page.screenshot({ path: `${SHOTS}/14-3d-large-side-pod-xray.png` });
   expect(errors).toEqual([]);
 });
 

@@ -12,8 +12,8 @@
       "expected": [
         {
           "ruleId": "BPL-POS-004",
-          "position": "0040502",
-          "equipmentId": "SYNU0364470"
+          "position": "0040182",
+          "equipmentId": "SYNU4591189"
         }
       ]
     },
@@ -24,8 +24,8 @@
       "expected": [
         {
           "ruleId": "BPL-POS-004",
-          "position": "0040502",
-          "equipmentId": "SYNU0364470"
+          "position": "0040182",
+          "equipmentId": "SYNU4591189"
         }
       ]
     }

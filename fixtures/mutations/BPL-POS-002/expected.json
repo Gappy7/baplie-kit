@@ -12,7 +12,7 @@
       "expected": [
         {
           "ruleId": "BPL-POS-002",
-          "position": "0010002"
+          "position": "0010104"
         }
       ]
     },
@@ -23,7 +23,7 @@
       "expected": [
         {
           "ruleId": "BPL-POS-002",
-          "position": "0010002"
+          "position": "0010104"
         }
       ]
     }

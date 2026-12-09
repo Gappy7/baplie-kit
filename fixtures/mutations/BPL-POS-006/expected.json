@@ -12,8 +12,8 @@
       "expected": [
         {
           "ruleId": "BPL-POS-006",
-          "position": "0020808",
-          "equipmentId": "GENU8378550"
+          "position": "0040406",
+          "equipmentId": "DMYU6196316"
         }
       ]
     },
@@ -24,8 +24,8 @@
       "expected": [
         {
           "ruleId": "BPL-POS-006",
-          "position": "0020808",
-          "equipmentId": "GENU8378550"
+          "position": "0040406",
+          "equipmentId": "DMYU6196316"
         }
       ]
     }

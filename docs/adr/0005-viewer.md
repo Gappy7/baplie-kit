@@ -91,7 +91,7 @@ type FromWorker =
 
 ### 6. Performance
 
-Target: `large-20000teu.edi` (11 971 units, 1.7 MB) interactive in < 2 s on a laptop. Budget:
+Target: `large-20000teu.edi` (11 998 units, 1.7 MB) interactive in < 2 s on a laptop. Budget:
 parse ≈ 500 ms, validate ≈ 500 ms, index ≈ 100 ms, clone + first render ≈ 300 ms. Timings are
 shown in a dev overlay and asserted loosely (< 4 s) in the Playwright smoke test.
 

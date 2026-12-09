@@ -15,6 +15,7 @@ const HELP = `Usage: pnpm synth [options] > plan.edi
   --name NAME             vessel name (default SYNTH <capacity>)
   --rotation A,B,C,...    UN/LOCODEs in call order (default: a canned loop chosen by seed)
   --current N             index of the port the plan is made at (default about a third in)
+  --deck-tiers N          tiers on deck of the generated vessel, 1-9 (default by size)
   --mix 35,60,5           20'/40'/45' shares in % of units
   --reefer F --dg F --empties F --oog F   fractions of units (defaults 0.08 0.04 0.07 0.005)
   --ports builtin|cache|auto   where candidate ports come from (default builtin)
@@ -29,6 +30,7 @@ const { values: v } = parseArgs({
     seed: { type: "string" },
     teu: { type: "string" },
     fill: { type: "string" },
+    "deck-tiers": { type: "string" },
     vessel: { type: "string" },
     name: { type: "string" },
     rotation: { type: "string" },
@@ -67,6 +69,7 @@ function main(): void {
   set("seed", num("seed", v.seed));
   set("teu", num("teu", v.teu));
   set("fill", num("fill", v.fill));
+  set("deckTiers", num("deck-tiers", v["deck-tiers"]));
   set("currentPort", num("current", v.current));
   set("reeferPct", num("reefer", v.reefer));
   set("dgPct", num("dg", v.dg));

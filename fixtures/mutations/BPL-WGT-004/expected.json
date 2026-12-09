@@ -12,8 +12,8 @@
       "expected": [
         {
           "ruleId": "BPL-WGT-004",
-          "position": "0020206",
-          "equipmentId": "GENU3273160"
+          "position": "0020382",
+          "equipmentId": "GENU0221327"
         }
       ]
     },
@@ -24,8 +24,8 @@
       "expected": [
         {
           "ruleId": "BPL-WGT-004",
-          "position": "0020206",
-          "equipmentId": "GENU3273160"
+          "position": "0020382",
+          "equipmentId": "GENU0221327"
         }
       ]
     }

@@ -12,8 +12,8 @@
       "expected": [
         {
           "ruleId": "BPL-POS-003",
-          "position": "0050702",
-          "equipmentId": "SYNU5007290"
+          "position": "0050704",
+          "equipmentId": "KITU7257725"
         }
       ]
     },
@@ -24,8 +24,8 @@
       "expected": [
         {
           "ruleId": "BPL-POS-003",
-          "position": "0050702",
-          "equipmentId": "SYNU5007290"
+          "position": "0050704",
+          "equipmentId": "KITU7257725"
         }
       ]
     }

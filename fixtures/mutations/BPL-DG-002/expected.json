@@ -12,7 +12,7 @@
       "expected": [
         {
           "ruleId": "BPL-DG-002",
-          "position": "0030602",
+          "position": "0050102",
           "equipmentId": "SYNU0513927"
         }
       ]
@@ -24,7 +24,7 @@
       "expected": [
         {
           "ruleId": "BPL-DG-002",
-          "position": "0030602",
+          "position": "0050102",
           "equipmentId": "SYNU0513927"
         }
       ]

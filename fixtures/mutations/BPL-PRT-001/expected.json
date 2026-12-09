@@ -12,8 +12,8 @@
       "expected": [
         {
           "ruleId": "BPL-PRT-001",
-          "position": "0020006",
-          "equipmentId": "KITU1476454"
+          "position": "0010802",
+          "equipmentId": "SYNU7374227"
         }
       ]
     },
@@ -24,8 +24,8 @@
       "expected": [
         {
           "ruleId": "BPL-PRT-001",
-          "position": "0020006",
-          "equipmentId": "KITU1476454"
+          "position": "0010802",
+          "equipmentId": "SYNU7374227"
         }
       ]
     }

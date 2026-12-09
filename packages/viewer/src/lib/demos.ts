@@ -32,13 +32,13 @@ export const DEMOS: readonly Demo[] = [
     file: "medium-8000teu.edi",
     url: medium,
     title: "Medium",
-    detail: "4 791 units, clean",
+    detail: "4 788 units, clean",
   },
   {
     id: "large",
     file: "large-20000teu.edi",
     url: large,
     title: "Large",
-    detail: "11 971 units, clean",
+    detail: "11 998 units, clean",
   },
 ];

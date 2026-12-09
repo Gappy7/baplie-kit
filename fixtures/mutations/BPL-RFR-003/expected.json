@@ -12,8 +12,8 @@
       "expected": [
         {
           "ruleId": "BPL-RFR-003",
-          "position": "0020402",
-          "equipmentId": "KITU4817220"
+          "position": "0050182",
+          "equipmentId": "TSTU7963839"
         }
       ]
     },
@@ -24,8 +24,8 @@
       "expected": [
         {
           "ruleId": "BPL-RFR-003",
-          "position": "0020402",
-          "equipmentId": "KITU4817220"
+          "position": "0050182",
+          "equipmentId": "TSTU7963839"
         }
       ]
     }

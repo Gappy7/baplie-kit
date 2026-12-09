@@ -12,8 +12,8 @@
       "expected": [
         {
           "ruleId": "BPL-EQD-004",
-          "position": "0040106",
-          "equipmentId": "SYNU8616937"
+          "position": "0040306",
+          "equipmentId": "DMYU6766569"
         }
       ]
     },
@@ -24,8 +24,8 @@
       "expected": [
         {
           "ruleId": "BPL-EQD-004",
-          "position": "0040106",
-          "equipmentId": "SYNU8616937"
+          "position": "0040306",
+          "equipmentId": "DMYU6766569"
         }
       ]
     }
