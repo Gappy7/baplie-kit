@@ -1,4 +1,4 @@
-/** Stowage position parsing: ISO 9711 `BBBRRTT` (README §8.1, MIG 3.1.1 pos 00210, §5.3.1). */
+/** Stowage position parsing: ISO 9711 `BBBRRTT` (design §8.1, MIG 3.1.1 pos 00210, §5.3.1). */
 
 export interface ParsedPosition {
   raw: string;

@@ -5,9 +5,9 @@
 
 ## Context
 
-M2b turns the token stream of `core/src/edifact` into the canonical model of README §9 for
+M2b turns the token stream of `core/src/edifact` into the canonical model of design §9 for
 BAPLIE 3.1 (v2 follows in M2c with the same engine). The condensed MIGs (`docs/mig/*.md`) show
-that some README §9 fields cannot hold what both versions send, and ADR 0002 requires the parser
+that some design §9 fields cannot hold what both versions send, and ADR 0002 requires the parser
 to accept known example variants with a diagnostic. This ADR fixes the model, the detection, the
 grammar engine and the tolerance list before code is written.
 
@@ -28,9 +28,9 @@ message not mapped", MIG §4.3: one per interchange). Internally the mapper work
 (`mapMessage(segments of one UNH…UNT, interchange)`), so a later `parseBaplieInterchange()`
 returning `{ plans, diagnostics }` only loops over messages; `parseBaplie` keeps its signature.
 
-### 2. Model changes against README §9
+### 2. Model changes against design §9
 
-README §9 stays the base. Changes (README §9 is updated in the same PR):
+design §9 stays the base. Changes (design §9 is updated in the same PR):
 
 | Change | Why |
 |---|---|
@@ -58,10 +58,10 @@ the same `LOC+147` is merged into the first with `BPL-SYN-006` info (Q-STR-2): i
 appended, each keeping its own `source`, and its group span is added to `sourceGroups`, so
 validate (POS-002) still sees that two groups declared the same cell. `status`: `blocked` if `FTX+AGW`; `occupied` if ≥ 1 SG7; else `empty`.
 
-**Positions** (`position.ts`). 7 digits → `BBBRRTT`; 6 digits `BBRRTT` → `0` prepended (README
+**Positions** (`position.ts`). 7 digits → `BBBRRTT`; 6 digits `BBRRTT` → `0` prepended (design
 §8.1) with info. Deck: tier ≥ 82 → `deck`; tier < 72 → `hold`; 72–80 → `unknown` (both ISO 9711
 82 and SMDG Rec. #1 72 start values hold, Q-LOC-2). The 72–80 `unknown` band is resolved later by
-vessel-aware support (OpenVesselDefinition, README §11.10), not by the parser. No bay-parity
+vessel-aware support (OpenVesselDefinition, design §11.10), not by the parser. No bay-parity
 logic here.
 
 ### 3. Version detection (`detect.ts`)
@@ -147,7 +147,7 @@ question id. Rule id: **`BPL-SYN-009`** (info, "known variant accepted"), distin
 | 6 | `LOC+11` with C517 `16`/`6` | v3 | `ports.discharge` | Q-LOC-3 |
 | 7 | 2-digit-year DTM 101/201/301; `UNB` S004 8-digit date | v2, both | `DateValue` without `iso` / with `iso` | Q-V2-DTM-1, Q-UNB-1 |
 | 8 | `LOC+147` without 1131/3055 (v2: without 3055, 1131 is not used there) | both | `scheme: iso9711` when 6/7 digits | Q-LOC-1, Q-V2-LOC-3 |
-| 9 | 6-digit `BBRRTT` | both | `0` prepended | README §8.1 |
+| 9 | 6-digit `BBRRTT` | both | `0` prepended | design §8.1 |
 | 10 | `FTX+AGW` list `STOWLOC` (vs `BLOCKING`) | v3 | `blockReason.list` kept, codes not translated | Q-BLK-1 |
 | 11 | `TSR` C537 `1::306` (vs `PRI`/`ZZZ`) | v3 | `transportPriority` | Q-TSR-1 |
 | 12 | `MEA+AAE+VCG` (vs `BRJ`), `ZC2` (vs `BRL`) | v3 | `vcg`, `atmosphere.co2` | Q-MEA-1/2 |
@@ -176,7 +176,7 @@ unmapped + `BPL-SYN-007`.
 
 Only `BPL-SYN-005` (mandatory segment/group missing, error), `-006` (order/nesting/max, error;
 duplicate SG6: info), `-007` (unmapped, info), `-008` (version not identifiable, warning), `-009`
-(known variant accepted, info), `-010` (additional message not mapped, warning). README §11.1
+(known variant accepted, info), `-010` (additional message not mapped, warning). design §11.1
 gains rows 009 and 010. Business checks (`CNT` vs SG7 count, check digits,
 bay parity, `D` conditions) belong to `validate`.
 
@@ -204,6 +204,6 @@ bay parity, `D` conditions) belong to `validate`.
 
 ## Consequences
 
-- README §9 is replaced by a short summary linking to this ADR and the exported types; v2 (M2c) only adds `v2/grammar.ts`,
+- design §9 is replaced by a short summary linking to this ADR and the exported types; v2 (M2c) only adds `v2/grammar.ts`,
   `v2/qualifiers.ts`, `v2/mapper.ts` (plus `mapper-base.ts`, the plumbing both mappers share).
 - Each tolerance row has a unit test; the list grows only with a new `Q-*` entry.

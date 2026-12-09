@@ -39,8 +39,8 @@ The syntax layer is exported too: `tokenize`, the streaming `iterSegments`, and 
 ## Model overview
 
 One model for every BAPLIE version; version-specific data lives in `extensions`. The types are
-the reference: [`src/baplie/model.ts`](src/baplie/model.ts). Reasoning and changes against the
-first draft: [ADR 0003](../../docs/adr/0003-canonical-model-and-mappers.md).
+the reference: [`src/baplie/model.ts`](https://github.com/Gappy7/baplie-kit/blob/main/packages/core/src/baplie/model.ts). Reasoning and changes against the
+first draft: [ADR 0003](https://github.com/Gappy7/baplie-kit/blob/main/docs/adr/0003-canonical-model-and-mappers.md).
 
 - `StowagePlan`: `meta` (version `family`, `scope`, `stage`, interchange), `voyage`, `locations[]`,
   `source`, `extensions`.
@@ -71,12 +71,12 @@ first draft: [ADR 0003](../../docs/adr/0003-canonical-model-and-mappers.md).
 | `BPL-SYN-010` | Additional message in the interchange not mapped | warning |
 
 Diagnostics are listed in segment order and carry the source position and, where relevant, the MIG
-reference. See README §11.1 for the full catalog. One exception to the severities above:
+reference. See [design §11.1](https://github.com/Gappy7/baplie-kit/blob/main/docs/design/rules-catalog.md) for the full catalog. One exception to the severities above:
 `BPL-SYN-006` is `info` when two groups declare the same location and are merged (ADR 0003 §2).
 
 ## Tolerance policy
 
-Tolerant on input, strict on output ([ADR 0002](../../docs/adr/0002-spec-precedence.md)). The
+Tolerant on input, strict on output ([ADR 0002](https://github.com/Gappy7/baplie-kit/blob/main/docs/adr/0002-spec-precedence.md)). The
 normative MIG reference wins over examples. Known example variants (for instance `RNG+5` in 2.2.1
 or a missing `LOC+147` agency) are accepted and mapped with an `info` `BPL-SYN-009` that names
 the open question. Data that is neither in the reference nor in a known example is never guessed:

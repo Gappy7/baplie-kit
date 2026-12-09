@@ -839,7 +839,7 @@ dd {
   flex: 1;
   min-height: 0;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
 }
 
@@ -1259,13 +1259,48 @@ dd {
   margin-bottom: 8px;
 }
 
-.diagnostics {
-  flex: 1 1 45%;
+.side-top {
+  flex: none;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   border-bottom: 1px solid var(--rule);
 }
 
+.diagnostics {
+  flex: 1 1 0;
+}
+
 .inspector {
-  flex: 1 1 55%;
+  flex: 1 1 0;
+}
+
+.splitter {
+  flex: none;
+  height: 8px;
+  margin: -4px 0;
+  position: relative;
+  z-index: 1;
+  cursor: row-resize;
+  touch-action: none;
+}
+
+.splitter::after {
+  content: "";
+  position: absolute;
+  inset: 3px 0;
+  background: transparent;
+}
+
+.splitter:hover::after,
+.splitter:focus-visible::after,
+.splitter[data-drag="true"]::after {
+  background: var(--navy);
+}
+
+.splitter:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: -2px;
 }
 
 .dgroups,

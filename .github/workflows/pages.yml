@@ -30,6 +30,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter viewer... build
+        env:
+          VITE_BASE: /baplie-kit/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: packages/viewer/dist

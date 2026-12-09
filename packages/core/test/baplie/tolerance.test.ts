@@ -23,9 +23,9 @@ describe("ADR 0003 §7: known variants are mapped with one BPL-SYN-009 each", ()
     );
     expect(r.plan.locations.map((l) => l.position.iso9711)).toEqual(["0010282", "0030282"]);
   });
-  it("6-digit position (README §8.1)", () => {
+  it("6-digit position (design §8.1)", () => {
     const r = parse(cell("010282:9711:5"));
-    expect(variants(r)).toEqual(["README §8.1"]);
+    expect(variants(r)).toEqual(["design §8.1"]);
     expect(r.plan.locations[0]?.position).toMatchObject({ raw: "010282", iso9711: "0010282" });
   });
   it("FTX+AGW with STOWLOC list (Q-BLK-1), code not translated", () => {

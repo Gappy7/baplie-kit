@@ -6,7 +6,7 @@
 | Default severity | info |
 | Applies to | v2, v3 |
 | Requires | nothing |
-| MIG reference | 3.1.1 pos 00270 (BRK), §5.3.1; ISO 9711-1; README §11.5 |
+| MIG reference | 3.1.1 pos 00270 (BRK), §5.3.1; ISO 9711-1; design §11.5 |
 
 Stowage practice puts heavy containers low in a stack. A unit that is more than the configured ratio heavier than the unit directly below it (next tier, same stack and deck section) is reported for information only: the plan may be deliberate and the MIG sets no stacking rule, so this is a configurable heuristic. Only locations holding exactly one container with a declared mass are compared; unknown masses, gaps in the stack, hold/deck boundaries and other equipment kinds are skipped. The finding is reported at the upper unit.
 

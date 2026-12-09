@@ -5,7 +5,7 @@
 
 ## Context
 
-README §20 prescribes `tsdown` (Rolldown-based successor of `tsup`) and asks to verify its status
+design §20 prescribes `tsdown` (Rolldown-based successor of `tsup`) and asks to verify its status
 at setup time, falling back to `tsup` if needed.
 
 ## Verification (2026-12-08)

@@ -3,7 +3,7 @@ import { defaultClientConditions, defineConfig, type Plugin } from "vite";
 
 const conditions = ["@baplie-kit/source", ...defaultClientConditions];
 
-/** README §23: the built viewer may only talk to its own origin (dev keeps Vite's inline preamble). */
+/** design §23: the built viewer may only talk to its own origin (dev keeps Vite's inline preamble). */
 const csp: Plugin = {
   name: "csp",
   apply: "build",
@@ -20,8 +20,11 @@ const csp: Plugin = {
   ],
 };
 
+/** GitHub Pages serves under /baplie-kit/; every other build (and dev) is relative. */
+const base = process.env.VITE_BASE ?? "./";
+
 export default defineConfig({
-  base: "./",
+  base,
   plugins: [react(), csp],
   // Workspace packages are compiled from source, so the viewer needs no prior build.
   resolve: { conditions },

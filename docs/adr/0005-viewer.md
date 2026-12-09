@@ -5,8 +5,8 @@
 
 ## Context
 
-README §14 asks for a static, client-side viewer over `@baplie-kit/core` and `validate`. M5a
-ships everything but the 3D view (M5b) and diff mode (v0.2). README §23: no network with file
+design §14 asks for a static, client-side viewer over `@baplie-kit/core` and `validate`. M5a
+ships everything but the 3D view (M5b) and diff mode (v0.2). design §23: no network with file
 contents.
 
 ## Decision
@@ -77,7 +77,7 @@ type FromWorker =
   | { type: "failed"; id: number; message: string };
 ```
 
-  Bytes are transferred (zero-copy); stale responses (older `id`) are dropped. Bounds of README §23
+  Bytes are transferred (zero-copy); stale responses (older `id`) are dropped. Bounds of design §23
   come from `core` options; the worker adds a 30 s timeout handled by the main thread.
 - **Refdata:** only `embeddedDatasets` (IMDG). UN/LOCODE, terminals and liners are not
   redistributable, so those rules are skipped and their `BPL-VAL-001` infos shown as such. No

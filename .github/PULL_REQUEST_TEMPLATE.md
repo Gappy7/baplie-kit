@@ -20,6 +20,6 @@
 - [ ] Tests added/updated (every new rule has ≥ 1 positive and ≥ 1 negative fixture)
 - [ ] `pnpm lint && pnpm typecheck && pnpm test` pass locally
 - [ ] Changeset added (`pnpm changeset`) if a published package changed
-- [ ] Docs updated (generated rule docs, README section if user-facing)
+- [ ] Docs updated (generated rule docs, README or docs/design section if user-facing)
 - [ ] Segment/qualifier semantics are traced to a MIG section (no guessing)
 - [ ] No private or real-world operational BAPLIE data included

@@ -1,6 +1,6 @@
 # CLAUDE.md — instructions for coding agents
 
-Full spec: README.md (read only the section relevant to the current task).
+Full spec: docs/design/README.md (index; read only the section relevant to the current task, cited as "design §N").
 Packages: `core` (src/edifact, src/baplie, src/query, src/refdata), `validate`, `cli`, `viewer`; private `tools/synth`.
 Current target: v0.1 (milestones M0–M5). Do not start v0.2 work (diff, mcp, skill).
 
