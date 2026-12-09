@@ -2,6 +2,23 @@
   "name": "@baplie-kit/core",
   "version": "0.1.0",
   "description": "BAPLIE parser and canonical stowage-plan model",
+  "keywords": [
+    "baplie",
+    "edifact",
+    "un-edifact",
+    "smdg",
+    "stowage",
+    "bayplan",
+    "container",
+    "shipping",
+    "maritime",
+    "logistics",
+    "validation",
+    "parser",
+    "tokenizer",
+    "stowage-plan",
+    "typescript"
+  ],
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -42,7 +59,7 @@
   "bugs": {
     "url": "https://github.com/Gappy7/baplie-kit/issues"
   },
-  "homepage": "https://github.com/Gappy7/baplie-kit#readme",
+  "homepage": "https://github.com/Gappy7/baplie-kit/tree/main/packages/core#readme",
   "devDependencies": {
     "fast-check": "^4.11.0"
   }
