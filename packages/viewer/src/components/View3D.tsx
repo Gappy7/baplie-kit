@@ -19,6 +19,7 @@ import {
   bayX,
   buildInstances,
   type CameraPose,
+  DOUBLE_BOTTOM,
   type Hull,
   hullOf,
   type InstanceClass,
@@ -55,6 +56,7 @@ const Boxes = memo(function Boxes({
   units,
   palette,
   mode,
+  ghost,
   onHover,
   onPick,
 }: {
@@ -62,6 +64,7 @@ const Boxes = memo(function Boxes({
   units: readonly UnitRow[];
   palette: Palette;
   mode: Parameters<typeof cellStyle>[0];
+  ghost: boolean;
   onHover: (h: Hover | undefined) => void;
   onPick: (unit: number) => void;
 }) {
@@ -112,10 +115,63 @@ const Boxes = memo(function Boxes({
       }}
     >
       <boxGeometry args={[l - 0.1, h - 0.05, w - 0.08]} />
-      <meshLambertMaterial />
+      <meshLambertMaterial transparent={ghost} opacity={ghost ? 0.06 : 1} depthWrite={!ghost} />
     </instancedMesh>
   );
 });
+
+/** The selected unit, opaque, over the ghosted others. */
+function SelectedBox({
+  unit,
+  layout,
+  palette,
+  mode,
+}: {
+  unit: UnitRow;
+  layout: Layout;
+  palette: Palette;
+  mode: Parameters<typeof cellStyle>[0];
+}) {
+  const c = unitCentre(unit, layout);
+  return (
+    <mesh
+      position={[c.x, c.y, c.z]}
+      scale={[c.size[0] + 0.1, c.size[1] + 0.1, c.size[2] + 0.1]}
+      raycast={noRaycast}
+      renderOrder={20}
+    >
+      <boxGeometry args={[1, 1, 1]} />
+      <meshLambertMaterial
+        color={colorOf(cellStyle(mode, unit, palette).fill)}
+        emissive={colorOf(cellStyle(mode, unit, palette).fill)}
+        emissiveIntensity={0.35}
+        transparent
+        depthTest={false}
+      />
+    </mesh>
+  );
+}
+
+/** A thin vertical pin above the selected unit, so it can be found from afar. */
+function Pin({ centre, top }: { centre: { x: number; y: number; z: number }; top: number }) {
+  const len = Math.max(1, top - centre.y);
+  return (
+    <group renderOrder={22}>
+      <mesh
+        position={[centre.x, centre.y + len / 2, centre.z]}
+        raycast={noRaycast}
+        renderOrder={22}
+      >
+        <boxGeometry args={[0.35, len, 0.35]} />
+        <meshBasicMaterial color="#10202F" transparent depthTest={false} />
+      </mesh>
+      <mesh position={[centre.x, top, centre.z]} raycast={noRaycast} renderOrder={22}>
+        <sphereGeometry args={[1.3, 12, 8]} />
+        <meshBasicMaterial color="#10202F" transparent depthTest={false} />
+      </mesh>
+    </group>
+  );
+}
 
 function Outline({
   centre,
@@ -132,11 +188,11 @@ function Outline({
   const [l, h, w] = centre.size;
   return (
     <group position={[centre.x, centre.y, centre.z]} scale={[l + grow, h + grow, w + grow]}>
-      <lineSegments geometry={edges} raycast={noRaycast} renderOrder={10}>
-        <lineBasicMaterial color={color} depthTest={false} />
+      <lineSegments geometry={edges} raycast={noRaycast} renderOrder={21}>
+        <lineBasicMaterial color={color} transparent depthTest={false} />
       </lineSegments>
       {fill !== undefined && (
-        <mesh geometry={UNIT_BOX} raycast={noRaycast} renderOrder={9}>
+        <mesh geometry={UNIT_BOX} raycast={noRaycast} renderOrder={19}>
           <meshBasicMaterial color="#ffffff" transparent opacity={fill} depthTest={false} />
         </mesh>
       )}
@@ -144,62 +200,101 @@ function Outline({
   );
 }
 
-/** Procedural hull (extruded plan outline, pointed bow forward = -x) and one hatch cover per bay. */
-function HullAndHatches({ hull }: { hull: Hull }) {
-  const geo = useMemo(() => {
-    const { minX, maxX, halfBeam: b } = hull;
-    const bow = (maxX - minX) * 0.1;
-    const s = new THREE.Shape();
-    s.moveTo(maxX + 1, -b);
-    s.lineTo(minX, -b);
-    s.quadraticCurveTo(minX - bow * 0.5, -b, minX - bow, 0);
-    s.quadraticCurveTo(minX - bow * 0.5, b, minX, b);
-    s.lineTo(maxX + 1, b);
-    s.closePath();
-    return new THREE.ExtrudeGeometry(s, { depth: hull.holdHeight, bevelEnabled: false });
-  }, [hull]);
-  const edges = useMemo(() => new THREE.EdgesGeometry(geo, 25), [geo]);
+const HULL_BELOW = "#2c3e52";
+const HULL_ABOVE = "#d3dbe3";
+const COVER = "#7e8c9a";
+
+/** Plan outline: tapered bow forward (-x), rounded stern aft. */
+function hullShape(hull: Hull): THREE.Shape {
+  const { minX, sternX, halfBeam: b, bowLength: bl } = hull;
+  const r = Math.min(b * 0.7, (sternX - minX) / 4);
+  const s = new THREE.Shape();
+  s.moveTo(minX, -b);
+  s.lineTo(sternX - r, -b);
+  s.quadraticCurveTo(sternX, -b, sternX, -b + r);
+  s.lineTo(sternX, b - r);
+  s.quadraticCurveTo(sternX, b, sternX - r, b);
+  s.lineTo(minX, b);
+  s.bezierCurveTo(minX - bl * 0.55, b, minX - bl * 0.9, b * 0.45, minX - bl, 0);
+  s.bezierCurveTo(minX - bl * 0.9, -b * 0.45, minX - bl * 0.55, -b, minX, -b);
+  return s;
+}
+
+/**
+ * Low-poly ship: opaque hull (dark below the waterline, light above), hatch covers between the
+ * hold and the deck stacks, deckhouse with bridge wing and funnel. `xray` makes hull and covers
+ * transparent so the hold shows.
+ */
+function Ship({ hull, xray }: { hull: Hull; xray: boolean }) {
+  const water = hull.holdHeight * 0.6;
+  const lower = useMemo(
+    () =>
+      new THREE.ExtrudeGeometry(hullShape(hull), {
+        depth: water + DOUBLE_BOTTOM,
+        bevelEnabled: false,
+      }),
+    [hull, water],
+  );
+  const upper = useMemo(
+    () =>
+      new THREE.ExtrudeGeometry(hullShape(hull), {
+        depth: hull.holdHeight - water,
+        bevelEnabled: false,
+      }),
+    [hull, water],
+  );
   const covers = useRef<THREE.InstancedMesh>(null);
   const invalidate = useThree((s) => s.invalidate);
   useLayoutEffect(() => {
     const m = covers.current;
     if (!m) return;
     const mat = new THREE.Matrix4();
+    // Centred in the hatch gap, with a clear slot above (deck tiers) and below (hold tiers).
+    const y = hull.holdHeight + 0.3;
     hull.hatches.forEach((h, i) => {
       mat.compose(
-        new THREE.Vector3(h.x, hull.holdHeight + 0.35, 0),
+        new THREE.Vector3(h.x, y, 0),
         new THREE.Quaternion(),
-        new THREE.Vector3(h.length, 0.3, hull.halfBeam * 2 - 0.6),
+        new THREE.Vector3(h.length, 0.22, hull.halfBeam * 2 - 1),
       );
       m.setMatrixAt(i, mat);
     });
     m.instanceMatrix.needsUpdate = true;
     invalidate();
   }, [hull, invalidate]);
+
+  const hs = hull.house;
+  const top = hull.holdHeight + hs.height;
+  const glass = xray ? { transparent: true, opacity: 0.2, depthWrite: false } : {};
   return (
     <group>
       <group rotation={[-Math.PI / 2, 0, 0]}>
-        <mesh geometry={geo} raycast={noRaycast} renderOrder={-2}>
-          <meshLambertMaterial
-            color="#6c7f92"
-            transparent
-            opacity={0.22}
-            side={THREE.DoubleSide}
-            depthWrite={false}
-          />
+        <mesh geometry={lower} position={[0, 0, -DOUBLE_BOTTOM]} raycast={noRaycast}>
+          <meshLambertMaterial color={HULL_BELOW} side={THREE.DoubleSide} {...glass} />
         </mesh>
-        <lineSegments geometry={edges} raycast={noRaycast}>
-          <lineBasicMaterial color="#3d4f61" />
-        </lineSegments>
+        <mesh geometry={upper} position={[0, 0, water]} raycast={noRaycast}>
+          <meshLambertMaterial color={HULL_ABOVE} side={THREE.DoubleSide} {...glass} />
+        </mesh>
       </group>
       <instancedMesh
         ref={covers}
         args={[UNIT_BOX, undefined, hull.hatches.length]}
         raycast={noRaycast}
-        renderOrder={-1}
       >
-        <meshLambertMaterial color="#9fb0c0" transparent opacity={0.5} depthWrite={false} />
+        <meshLambertMaterial color={COVER} {...glass} />
       </instancedMesh>
+      <mesh position={[hs.x, hull.holdHeight + hs.height / 2, 0]} raycast={noRaycast}>
+        <boxGeometry args={[hs.length, hs.height, hs.width]} />
+        <meshLambertMaterial color="#f1f3f5" />
+      </mesh>
+      <mesh position={[hs.x - hs.length * 0.2, top + 1.5, 0]} raycast={noRaycast}>
+        <boxGeometry args={[hs.length * 0.55, 3, hs.width + 3]} />
+        <meshLambertMaterial color="#e3e8ed" />
+      </mesh>
+      <mesh position={[hs.x + hs.length * 0.22, top + 3, 0]} raycast={noRaycast}>
+        <cylinderGeometry args={[1.7, 2.1, 6, 14]} />
+        <meshLambertMaterial color="#34495e" />
+      </mesh>
     </group>
   );
 }
@@ -218,6 +313,8 @@ function Scene({
   palette,
   mode,
   hasUnknown,
+  ghost,
+  xray,
   onHover,
   onPick,
   hover,
@@ -230,6 +327,8 @@ function Scene({
   palette: Palette;
   mode: Parameters<typeof cellStyle>[0];
   hasUnknown: boolean;
+  ghost: boolean;
+  xray: boolean;
   onHover: (h: Hover | undefined) => void;
   onPick: (unit: number) => void;
   hover: number | undefined;
@@ -252,19 +351,40 @@ function Scene({
     [invalidate],
   );
 
+  // The preset the camera is on, until the user moves it: it is refitted when the view resizes.
+  const current = useRef<{ name: Preset; at?: number | undefined } | undefined>(undefined);
+  const fitCurrent = useCallback(
+    (smooth: boolean) => {
+      const p = current.current;
+      if (p) apply(presetPose(p.name, hull, aspectRef.current, p.at), smooth);
+    },
+    [hull, apply],
+  );
+
   // Pan limits and the first pose, once per plan.
   useEffect(() => {
     const c = controls.current;
     if (!c) return;
+    const { min, max } = hull.bounds;
     const pad = 80;
     c.setBoundary(
       new THREE.Box3(
-        new THREE.Vector3(hull.minX - pad, -60, -hull.halfBeam - pad),
-        new THREE.Vector3(hull.maxX + pad, hull.deckTop + pad, hull.halfBeam + pad),
+        new THREE.Vector3(min.x - pad, min.y - pad, min.z - pad),
+        new THREE.Vector3(max.x + pad, max.y + pad, max.z + pad),
       ),
     );
-    apply(presetPose("overview", hull, aspectRef.current), false);
-  }, [hull, apply]);
+    current.current = { name: "overview" };
+    fitCurrent(false);
+    const stop = () => {
+      current.current = undefined;
+    };
+    c.addEventListener("controlstart", stop);
+    return () => c.removeEventListener("controlstart", stop);
+  }, [hull, fitCurrent]);
+
+  // Resizing the view refits the preset (until the user has moved the camera).
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the aspect is what changes
+  useEffect(() => fitCurrent(false), [aspect, fitCurrent]);
 
   useEffect(() => {
     rig.current = {
@@ -272,15 +392,16 @@ function Scene({
         const s = viewerStore.getState();
         const unit = s.selection.unit !== undefined ? units[s.selection.unit] : undefined;
         const bay = unit?.bay ?? s.data?.view.bays[s.bay]?.bay;
-        apply(
-          presetPose(name, hull, aspectRef.current, bay === undefined ? undefined : bayX(bay)),
-          true,
-        );
+        const at = bay === undefined ? undefined : bayX(bay);
+        apply(presetPose(name, hull, aspectRef.current, at), true);
+        // Set after the move starts: setLookAt may emit controlstart.
+        current.current = { name, at };
       },
       flyTo: (i) => {
         const u = units[i];
         if (u?.bay === undefined) return;
         apply(unitPose(unitCentre(u, layout)), true);
+        current.current = undefined;
       },
     };
     return () => {
@@ -300,12 +421,12 @@ function Scene({
         ref={controls}
         makeDefault
         minDistance={6}
-        maxDistance={(hull.maxX - hull.minX) * 2.5}
+        maxDistance={(hull.bounds.max.x - hull.bounds.min.x) * 3}
         maxPolarAngle={Math.PI * 0.56}
         smoothTime={0.25}
         dollyToCursor
       />
-      <HullAndHatches hull={hull} />
+      <Ship hull={hull} xray={xray} />
       {instances.map((inst) => (
         <Boxes
           key={inst.cls.key}
@@ -313,12 +434,17 @@ function Scene({
           units={units}
           palette={palette}
           mode={mode}
+          ghost={ghost && sel !== undefined}
           onHover={onHover}
           onPick={onPick}
         />
       ))}
-      {sel?.bay !== undefined && sel.tier !== undefined && (
-        <Outline centre={unitCentre(sel, layout)} color="#10202F" grow={0.35} fill={0.45} />
+      {sel?.bay !== undefined && sel.row !== undefined && sel.tier !== undefined && (
+        <>
+          {ghost && <SelectedBox unit={sel} layout={layout} palette={palette} mode={mode} />}
+          <Outline centre={unitCentre(sel, layout)} color="#10202F" grow={0.35} />
+          {ghost && <Pin centre={unitCentre(sel, layout)} top={hull.bounds.max.y + 4} />}
+        </>
       )}
       {hov?.bay !== undefined && hov.tier !== undefined && (
         <Outline centre={unitCentre(hov, layout)} color="#10202F" grow={0.2} />
@@ -381,6 +507,14 @@ function Viewport() {
   const [fps, setFps] = useState<number | undefined>();
 
   const units = data?.view.units;
+  const selected = selUnit !== undefined ? units?.[selUnit] : undefined;
+  const ghost = toggles.ghostOthers && selected !== undefined;
+  // Hold contents hide behind an opaque hull: see through it when they are what is being looked at.
+  const xray =
+    toggles.xray ||
+    toggles.onlyDiagnostics ||
+    toggles.hideDeck ||
+    (selected?.tier !== undefined && bandOfTier(selected.tier) === "hold");
   const layout = useMemo(() => makeLayout(units ?? []), [units]);
   const hull = useMemo(() => hullOf(units ?? [], layout), [units, layout]);
   const instances = useMemo(
@@ -452,6 +586,22 @@ function Viewport() {
           <label>
             <input
               type="checkbox"
+              checked={toggles.xray}
+              onChange={(e) => setView3d({ xray: e.target.checked })}
+            />
+            X-ray hull
+          </label>
+          <label title="Draw all other units semi-transparent while one is selected">
+            <input
+              type="checkbox"
+              checked={toggles.ghostOthers}
+              onChange={(e) => setView3d({ ghostOthers: e.target.checked })}
+            />
+            Ghost other units
+          </label>
+          <label>
+            <input
+              type="checkbox"
               checked={toggles.onlyDiagnostics}
               onChange={(e) => setView3d({ onlyDiagnostics: e.target.checked })}
             />
@@ -485,7 +635,7 @@ function Viewport() {
           <Canvas
             frameloop="demand"
             dpr={[1, 1.75]}
-            camera={{ fov: 40, near: 0.5, far: 4000, position: [0, 80, 200] }}
+            camera={{ fov: 40, near: 3, far: 4000, position: [0, 80, 200] }}
             gl={{ antialias: true, powerPreference: "high-performance" }}
             aria-label="3D view of the vessel. Use the bay plan or the table for keyboard navigation."
             role="img"
@@ -499,6 +649,8 @@ function Viewport() {
               palette={data.palette}
               mode={mode}
               hasUnknown={hasUnknown}
+              ghost={toggles.ghostOthers}
+              xray={xray}
               onHover={setHover}
               onPick={selectUnit}
               hover={hover?.unit}
@@ -515,6 +667,8 @@ function Viewport() {
           data-testid="view3d"
           data-ready="true"
           data-shown={shown}
+          data-ghost={ghost}
+          data-xray={xray}
           data-selected-unit={selUnit ?? ""}
           data-selected-position={unit?.position ?? ""}
           data-hovered-position={hoveredUnit?.position ?? ""}
