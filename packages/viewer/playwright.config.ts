@@ -10,6 +10,10 @@ export default defineConfig({
     baseURL: `http://localhost:${String(port)}`,
     ...devices["Desktop Chrome"],
     viewport: { width: 1440, height: 900 },
+    // The 3D view needs WebGL: software GL (SwiftShader) where there is no GPU, e.g. in CI.
+    launchOptions: {
+      args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
+    },
   },
   // The production build, as deployed (CSP included).
   webServer: {

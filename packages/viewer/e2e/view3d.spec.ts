@@ -1,0 +1,134 @@
+import { expect, type Page, test } from "@playwright/test";
+
+const SHOTS = process.env.SCREENSHOT_DIR ?? "test-results/screenshots";
+
+function trackErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  return errors;
+}
+
+async function open3d(page: Page, demo?: string) {
+  await page.goto("/");
+  if (demo) await page.getByLabel("Demo").selectOption(demo);
+  else await page.getByRole("button", { name: "Try the demo with issues" }).click();
+  await expect(page.getByTestId("bay-section")).toBeVisible();
+  const tab = page.getByRole("tab", { name: "3D" });
+  // The tab enables once its chunk has loaded.
+  await expect(tab).not.toHaveAttribute("aria-disabled", "true");
+  await tab.click();
+  const state = page.getByTestId("view3d");
+  await expect(state).toHaveAttribute("data-ready", "true");
+  await expect(page.locator(".view3d-stage canvas")).toBeVisible();
+  return state;
+}
+
+const settle = (page: Page) => page.waitForTimeout(1500);
+
+test("3D tab loads on the issues demo and a diagnostic click selects the unit", async ({
+  page,
+}) => {
+  const errors = trackErrors(page);
+  const state = await open3d(page);
+  await expect(state).toHaveAttribute("data-shown", /^[1-9]\d*$/);
+  await settle(page);
+  await page.screenshot({ path: `${SHOTS}/8-3d-issues-overview.png` });
+
+  const diag = page.locator('[data-testid="diagnostic"][data-rule="BPL-POS-003"]');
+  const position = (await diag.getAttribute("data-position")) ?? "";
+  await diag.click();
+  await expect(state).toHaveAttribute("data-selected-position", position);
+  await expect(page.getByTestId("inspector")).toContainText("BPL-POS-003");
+  await settle(page);
+  await page.screenshot({ path: `${SHOTS}/9-3d-focused-unit.png` });
+
+  // The selection is linked: the bay plan shows the same cell.
+  await page.getByRole("tab", { name: "Bay plan" }).click();
+  await expect(page.getByTestId("selected-cell")).toHaveAttribute("data-position", position);
+  expect(errors).toEqual([]);
+});
+
+test("the camera flies to the unit (centre of the view), which can then be hovered and clicked", async ({
+  page,
+}) => {
+  const state = await open3d(page);
+  await page.locator('[data-testid="diagnostic"][data-rule="BPL-POS-003"]').click();
+  await settle(page);
+  const box = await page.locator(".view3d-stage canvas").boundingBox();
+  if (!box) throw new Error("no canvas");
+  const cx = box.x + box.width / 2;
+  const cy = box.y + box.height / 2;
+  await page.mouse.move(cx - 3, cy);
+  await page.mouse.move(cx, cy);
+  await expect(page.getByTestId("cell-tooltip")).toBeVisible();
+  await expect(state).not.toHaveAttribute("data-hovered-position", "");
+  // Select another unit by clicking in the scene: the table is linked to it.
+  await page.mouse.click(cx, cy);
+  const sel = (await state.getAttribute("data-selected-position")) ?? "";
+  expect(sel).not.toBe("");
+  await page.getByRole("tab", { name: "Table" }).click();
+  await expect(page.locator(".trow-on")).toContainText(sel);
+});
+
+test("deck, hold and diagnostics toggles change what is drawn; presets do not break the view", async ({
+  page,
+}) => {
+  const errors = trackErrors(page);
+  const state = await open3d(page);
+  const shown = async () => Number(await state.getAttribute("data-shown"));
+  const all = await shown();
+  await page.getByLabel("Deck", { exact: true }).uncheck();
+  await expect.poll(shown).toBeLessThan(all);
+  await page.getByLabel("Hold", { exact: true }).uncheck();
+  await expect.poll(shown).toBe(0);
+  await page.getByLabel("Deck", { exact: true }).check();
+  await page.getByLabel("Hold", { exact: true }).check();
+  await expect.poll(shown).toBe(all);
+  await page.getByLabel("Only units with diagnostics").check();
+  await expect.poll(shown).toBeLessThan(all / 4);
+  await expect.poll(shown).toBeGreaterThan(0);
+  await page.getByLabel("Only units with diagnostics").uncheck();
+  for (const name of ["Side", "Top", "From aft", "Bay focus", "Overview"])
+    await page.getByRole("button", { name, exact: true }).click();
+  await page.locator("label.mode", { hasText: "Cargo type" }).click();
+  await settle(page);
+  await page.screenshot({ path: `${SHOTS}/10-3d-cargo-type-aft.png` });
+  expect(errors).toEqual([]);
+});
+
+test("the large demo renders in 3D", async ({ page }) => {
+  const errors = trackErrors(page);
+  const state = await open3d(page, "large");
+  await expect(state).toHaveAttribute("data-shown", /^1\d{4}$/);
+  await settle(page);
+  await page.screenshot({ path: `${SHOTS}/11-3d-large-overview.png` });
+  await page.getByRole("button", { name: "Side", exact: true }).click();
+  await settle(page);
+  await page.screenshot({ path: `${SHOTS}/12-3d-large-side.png` });
+  expect(errors).toEqual([]);
+});
+
+test("without WebGL the 3D tab explains it and the rest of the app works", async ({ page }) => {
+  await page.addInitScript(() => {
+    const orig = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string) {
+      if (type.startsWith("webgl") || type === "experimental-webgl") return null;
+      return (orig as (...a: unknown[]) => unknown).apply(this, arguments as never);
+    } as typeof orig;
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Try the demo with issues" }).click();
+  await expect(page.getByTestId("bay-section")).toBeVisible();
+  const tab = page.getByRole("tab", { name: "3D" });
+  await expect(tab).not.toHaveAttribute("aria-disabled", "true");
+  await tab.click();
+  await expect(page.getByTestId("view3d-unavailable")).toContainText("no WebGL");
+  await page.screenshot({ path: `${SHOTS}/13-3d-no-webgl.png` });
+  await page.getByRole("tab", { name: "Table" }).click();
+  await expect(page.locator(".trow").first()).toBeVisible();
+  await page.getByRole("tab", { name: "Bay plan" }).click();
+  await expect(page.getByTestId("bay-section")).toBeVisible();
+});
