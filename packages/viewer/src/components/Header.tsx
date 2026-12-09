@@ -12,8 +12,10 @@ const SEV: { id: Severity; label: string }[] = [
 export function Header() {
   const data = useViewer((s) => s.data);
   const severities = useViewer((s) => s.severities);
-  const toggle = useViewer((s) => s.toggleSeverity);
+  const filter = useViewer((s) => s.filterSeverity);
   if (!data) return null;
+  const on = SEV.filter((s) => severities[s.id]);
+  const solo = on.length === 1 ? on[0]?.id : undefined;
   const { plan, view, diagnostics, timings } = data;
   const { vessel } = plan.voyage;
   const c = view.counts;
@@ -86,15 +88,19 @@ export function Header() {
         </div>
       </dl>
       <fieldset className="sev-counters">
-        <legend>Show diagnostics by severity</legend>
+        <legend>Filter diagnostics by severity</legend>
         {SEV.map((s) => (
           <button
             key={s.id}
             type="button"
             className={`sev-counter sev-${s.id}`}
-            aria-pressed={severities[s.id]}
-            onClick={() => toggle(s.id)}
-            title={`${severities[s.id] ? "Hide" : "Show"} ${s.label} in the diagnostics list`}
+            aria-pressed={solo === s.id}
+            onClick={() => filter(s.id)}
+            title={
+              solo === s.id
+                ? `Showing only ${s.label}; click to show all`
+                : `Show only ${s.label} in the diagnostics list`
+            }
           >
             <span className="sev-glyph" aria-hidden="true" />
             <strong>{fmt(bySev[s.id])}</strong> {s.label}

@@ -28,10 +28,19 @@ export function groupDiagnostics(
   );
 }
 
-function GroupView({ g, diags }: { g: Group; diags: readonly Diagnostic[] }) {
+function GroupView({
+  g,
+  diags,
+  solo,
+}: {
+  g: Group;
+  diags: readonly Diagnostic[];
+  /** The list is filtered to this severity alone: open its groups. */
+  solo: boolean;
+}) {
   const selectedDiag = useViewer((s) => s.selection.diag);
   const select = useViewer((s) => s.selectDiagnostic);
-  const [open, setOpen] = useState(g.severity !== "info");
+  const [open, setOpen] = useState(g.severity !== "info" || solo);
   const [limit, setLimit] = useState(SHOW);
   return (
     <li className={`dgroup sev-${g.severity}`}>
@@ -90,6 +99,7 @@ export function Diagnostics() {
   const diags = useViewer((s) => s.data?.diagnostics ?? []);
   const on = useViewer((s) => s.severities);
   const groups = useMemo(() => groupDiagnostics(diags, on), [diags, on]);
+  const solo = (["error", "warning", "info"] as const).filter((k) => on[k]).length === 1;
   const hidden = diags.length - groups.reduce((n, g) => n + g.items.length, 0);
   return (
     <section className="panel diagnostics" aria-labelledby="diag-title">
@@ -99,11 +109,20 @@ export function Diagnostics() {
       ) : (
         <ul className="dgroups">
           {groups.map((g) => (
-            <GroupView key={`${g.ruleId}|${g.severity}`} g={g} diags={diags} />
+            <GroupView
+              key={`${g.ruleId}|${g.severity}|${String(solo)}`}
+              g={g}
+              diags={diags}
+              solo={solo}
+            />
           ))}
         </ul>
       )}
-      {hidden > 0 && <p className="fine">{hidden} hidden by the severity filter above.</p>}
+      {hidden > 0 && (
+        <p className="fine">
+          {hidden} hidden by the severity filter in the header (click the active chip to show all).
+        </p>
+      )}
     </section>
   );
 }

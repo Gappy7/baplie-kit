@@ -543,10 +543,14 @@ dd {
   cursor: pointer;
 }
 
-.sev-counter[aria-pressed="false"] {
-  background: transparent;
-  color: var(--ink-3);
-  text-decoration: line-through;
+.sev-counter:hover {
+  border-color: var(--ink);
+}
+
+.sev-counter[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
 }
 
 .timings {

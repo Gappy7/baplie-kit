@@ -86,18 +86,23 @@ describe("viewer store", () => {
     expect(s.getState().bay).toBe(n - 1);
   });
 
-  it("3D tab cannot be selected yet; severity filters toggle; reset keeps the colour mode", () => {
+  it("3D tab cannot be selected yet; severity chips filter; reset keeps the colour mode", () => {
     const s = ready();
     s.getState().setTab("3d");
     expect(s.getState().tab).toBe("bay");
-    s.getState().toggleSeverity("info");
-    expect(s.getState().severities.info).toBe(false);
+    s.getState().filterSeverity("error");
+    expect(s.getState().severities).toEqual({ error: true, warning: false, info: false });
+    s.getState().filterSeverity("error");
+    expect(s.getState().severities).toEqual({ error: true, warning: true, info: true });
+    s.getState().filterSeverity("info");
+    s.getState().filterSeverity("warning");
+    expect(s.getState().severities).toEqual({ error: false, warning: true, info: false });
     s.getState().setColorMode("weight");
     s.getState().reset();
     expect(s.getState()).toMatchObject({
       status: "idle",
       colorMode: "weight",
-      severities: { info: true },
+      severities: { error: true, warning: true, info: true },
     });
   });
 });

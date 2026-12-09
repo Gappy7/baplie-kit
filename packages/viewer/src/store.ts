@@ -6,6 +6,8 @@ import { pairOf } from "./lib/view-index.js";
 import type { LoadOutcome } from "./worker/client.js";
 import type { FailureKind, LoadedPayload, LoadStage } from "./worker/protocol.js";
 
+const SEVERITIES: Severity[] = ["error", "warning", "info"];
+
 export type Tab = "bay" | "3d" | "table";
 export type ErrorKind = FailureKind | "read";
 
@@ -51,7 +53,8 @@ export interface ViewerActions {
   setColorMode(mode: ColorMode): void;
   selectUnit(unit: number | undefined): void;
   selectDiagnostic(diag: number): void;
-  toggleSeverity(s: Severity): void;
+  /** Show only this severity; choosing the one already shown alone shows all again. */
+  filterSeverity(s: Severity): void;
   setTable(patch: Partial<TableFilter>): void;
 }
 
@@ -126,8 +129,17 @@ export function createViewerStore() {
       if (unit < 0) set({ selection: { diag } });
       else set({ selection: { unit, diag }, bay: bayOfUnit(s, unit) });
     },
-    toggleSeverity: (sev) =>
-      set((s) => ({ severities: { ...s.severities, [sev]: !s.severities[sev] } })),
+    filterSeverity: (sev) =>
+      set((s) => {
+        const solo = SEVERITIES.every((k) => s.severities[k] === (k === sev));
+        return {
+          severities: {
+            error: solo || sev === "error",
+            warning: solo || sev === "warning",
+            info: solo || sev === "info",
+          },
+        };
+      }),
     setTable: (patch) => set((s) => ({ table: { ...s.table, ...patch } })),
   }));
 }
