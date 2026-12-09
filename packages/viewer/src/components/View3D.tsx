@@ -39,6 +39,18 @@ import { ColorModes } from "./ColorModes.js";
 import { Legend } from "./Legend.js";
 
 const noRaycast = () => null;
+/**
+ * Opacity of the other units while one is selected. Materials are always `transparent` (opacity 1
+ * when not ghosted): flipping `transparent` on a compiled material would need a shader rebuild
+ * (three bakes an OPAQUE define into the program), so only opacity and depthWrite change.
+ */
+export const GHOST_OPACITY = 0.06;
+
+export interface MaterialState {
+  transparent: boolean;
+  opacity: number;
+  depthWrite: boolean;
+}
 const UNIT_BOX = new THREE.BoxGeometry(1, 1, 1);
 const colorCache = new Map<string, THREE.Color>();
 const colorOf = (hex: string): THREE.Color => {
@@ -57,6 +69,7 @@ const Boxes = memo(function Boxes({
   palette,
   mode,
   ghost,
+  onMaterial,
   onHover,
   onPick,
 }: {
@@ -65,6 +78,7 @@ const Boxes = memo(function Boxes({
   palette: Palette;
   mode: Parameters<typeof cellStyle>[0];
   ghost: boolean;
+  onMaterial: (key: string, m: MaterialState) => void;
   onHover: (h: Hover | undefined) => void;
   onPick: (unit: number) => void;
 }) {
@@ -92,6 +106,19 @@ const Boxes = memo(function Boxes({
     invalidate();
   }, [inst, units, palette, mode, invalidate]);
 
+  // Report the material as three.js holds it, for the status element (and the e2e tests).
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-read whenever ghosting changes
+  useEffect(() => {
+    const m = ref.current?.material as THREE.MeshLambertMaterial | undefined;
+    if (m)
+      onMaterial(inst.cls.key, {
+        transparent: m.transparent,
+        opacity: m.opacity,
+        depthWrite: m.depthWrite,
+      });
+    invalidate();
+  }, [ghost, inst, onMaterial, invalidate]);
+
   const [l, h, w] = inst.cls.dims;
   const unitOf = (e: ThreeEvent<PointerEvent | MouseEvent>) =>
     e.instanceId === undefined ? undefined : inst.units[e.instanceId];
@@ -115,7 +142,7 @@ const Boxes = memo(function Boxes({
       }}
     >
       <boxGeometry args={[l - 0.1, h - 0.05, w - 0.08]} />
-      <meshLambertMaterial transparent={ghost} opacity={ghost ? 0.06 : 1} depthWrite={!ghost} />
+      <meshLambertMaterial transparent opacity={ghost ? GHOST_OPACITY : 1} depthWrite={!ghost} />
     </instancedMesh>
   );
 });
@@ -225,7 +252,26 @@ function hullShape(hull: Hull): THREE.Shape {
  * hold and the deck stacks, deckhouse with bridge wing and funnel. `xray` makes hull and covers
  * transparent so the hold shows.
  */
-function Ship({ hull, xray }: { hull: Hull; xray: boolean }) {
+function Ship({
+  hull,
+  xray,
+  onMaterial,
+}: {
+  hull: Hull;
+  xray: boolean;
+  onMaterial: (key: string, m: MaterialState) => void;
+}) {
+  const hullRef = useRef<THREE.Mesh>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-read whenever x-ray changes
+  useEffect(() => {
+    const m = hullRef.current?.material as THREE.MeshLambertMaterial | undefined;
+    if (m)
+      onMaterial("hull", {
+        transparent: m.transparent,
+        opacity: m.opacity,
+        depthWrite: m.depthWrite,
+      });
+  }, [xray, onMaterial]);
   const water = hull.holdHeight * 0.6;
   const lower = useMemo(
     () =>
@@ -265,15 +311,23 @@ function Ship({ hull, xray }: { hull: Hull; xray: boolean }) {
 
   const hs = hull.house;
   const top = hull.holdHeight + hs.height;
-  const glass = xray ? { transparent: true, opacity: 0.2, depthWrite: false } : {};
+  const op = xray ? 0.2 : 1;
+  const solid = {
+    transparent: true,
+    opacity: op,
+    depthWrite: !xray,
+    polygonOffset: true,
+    polygonOffsetFactor: 1,
+    polygonOffsetUnits: 1,
+  } as const;
   return (
     <group>
       <group rotation={[-Math.PI / 2, 0, 0]}>
-        <mesh geometry={lower} position={[0, 0, -DOUBLE_BOTTOM]} raycast={noRaycast}>
-          <meshLambertMaterial color={HULL_BELOW} side={THREE.DoubleSide} {...glass} />
+        <mesh ref={hullRef} geometry={lower} position={[0, 0, -DOUBLE_BOTTOM]} raycast={noRaycast}>
+          <meshLambertMaterial color={HULL_BELOW} {...solid} />
         </mesh>
         <mesh geometry={upper} position={[0, 0, water]} raycast={noRaycast}>
-          <meshLambertMaterial color={HULL_ABOVE} side={THREE.DoubleSide} {...glass} />
+          <meshLambertMaterial color={HULL_ABOVE} {...solid} />
         </mesh>
       </group>
       <instancedMesh
@@ -281,7 +335,7 @@ function Ship({ hull, xray }: { hull: Hull; xray: boolean }) {
         args={[UNIT_BOX, undefined, hull.hatches.length]}
         raycast={noRaycast}
       >
-        <meshLambertMaterial color={COVER} {...glass} />
+        <meshLambertMaterial color={COVER} {...solid} />
       </instancedMesh>
       <mesh position={[hs.x, hull.holdHeight + hs.height / 2, 0]} raycast={noRaycast}>
         <boxGeometry args={[hs.length, hs.height, hs.width]} />
@@ -315,6 +369,7 @@ function Scene({
   hasUnknown,
   ghost,
   xray,
+  onMaterial,
   onHover,
   onPick,
   hover,
@@ -329,6 +384,7 @@ function Scene({
   hasUnknown: boolean;
   ghost: boolean;
   xray: boolean;
+  onMaterial: (key: string, m: MaterialState) => void;
   onHover: (h: Hover | undefined) => void;
   onPick: (unit: number) => void;
   hover: number | undefined;
@@ -426,7 +482,7 @@ function Scene({
         smoothTime={0.25}
         dollyToCursor
       />
-      <Ship hull={hull} xray={xray} />
+      <Ship hull={hull} xray={xray} onMaterial={onMaterial} />
       {instances.map((inst) => (
         <Boxes
           key={inst.cls.key}
@@ -435,6 +491,7 @@ function Scene({
           palette={palette}
           mode={mode}
           ghost={ghost && sel !== undefined}
+          onMaterial={onMaterial}
           onHover={onHover}
           onPick={onPick}
         />
@@ -502,6 +559,11 @@ function Viewport() {
   const selectUnit = useViewer((s) => s.selectUnit);
   const setView3d = useViewer((s) => s.setView3d);
   const [hover, setHover] = useState<Hover | undefined>();
+  const [materials, setMaterials] = useState<Record<string, MaterialState>>({});
+  const onMaterial = useCallback(
+    (key: string, m: MaterialState) => setMaterials((p) => ({ ...p, [key]: m })),
+    [],
+  );
   const rig = useRef<Rig | null>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [fps, setFps] = useState<number | undefined>();
@@ -651,6 +713,7 @@ function Viewport() {
               hasUnknown={hasUnknown}
               ghost={toggles.ghostOthers}
               xray={xray}
+              onMaterial={onMaterial}
               onHover={setHover}
               onPick={selectUnit}
               hover={hover?.unit}
@@ -669,6 +732,7 @@ function Viewport() {
           data-shown={shown}
           data-ghost={ghost}
           data-xray={xray}
+          data-materials={JSON.stringify(materials)}
           data-selected-unit={selUnit ?? ""}
           data-selected-position={unit?.position ?? ""}
           data-hovered-position={hoveredUnit?.position ?? ""}
