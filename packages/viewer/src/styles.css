@@ -1447,3 +1447,121 @@ dd {
   font-family: var(--ui);
   font-size: 13px;
 }
+
+/* ------------------------------------------------------------------ 3D view */
+
+.view3d {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.view3d-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.v3-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.v3-group legend {
+  float: left;
+  margin-right: 8px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.v3-group label {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.btn-sm {
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  border-radius: 4px;
+  padding: 3px 9px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-sm:hover:not(:disabled) {
+  background: #eef2f6;
+}
+
+.btn-sm:disabled {
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+.view3d-stage {
+  position: relative;
+  flex: 1;
+  min-height: 240px;
+  background: linear-gradient(#dfe8f0, #f6f9fb);
+  overflow: hidden;
+}
+
+.view3d-stage canvas {
+  display: block;
+}
+
+.view3d-foot {
+  flex: none;
+  padding: 6px 12px 8px;
+  max-height: 150px;
+  overflow: auto;
+}
+
+.label3d {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-2);
+  background: rgb(255 255 255 / 85%);
+  border: 1px dashed var(--ink-3);
+  border-radius: 3px;
+  padding: 1px 6px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.fps {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  font: 12px var(--mono, monospace);
+  background: rgb(255 255 255 / 85%);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.view3d-unavailable {
+  margin: 32px auto;
+  max-width: 520px;
+  padding: 20px 24px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: #fff8e6;
+}
+
+.view3d-unavailable h2 {
+  margin-top: 0;
+  font-size: 18px;
+}

@@ -31,13 +31,13 @@ const MODE_LABEL = {
 /** Largest zoom of the drawing, so a small bay does not turn into giant cells. */
 const MAX_SCALE = 1.6;
 
-interface Hover {
+export interface Hover {
   unit: number;
   x: number;
   y: number;
 }
 
-function Tooltip({ hover }: { hover: Hover }) {
+export function Tooltip({ hover }: { hover: Hover }) {
   const units = useViewer((s) => s.data?.view.units);
   const u = units?.[hover.unit];
   if (!u) return null;

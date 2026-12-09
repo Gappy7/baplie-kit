@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { type ComponentType, useEffect, useState } from "react";
+import { load3d } from "../lib/lazy3d.js";
 import { useViewer, viewerStore } from "../store.js";
 import { BayPlanView } from "./BayPlanView.js";
 import { Diagnostics } from "./Diagnostics.js";
@@ -8,7 +9,7 @@ import { UnitTable } from "./UnitTable.js";
 
 const TABS = [
   { id: "bay", label: "Bay plan" },
-  { id: "3d", label: "3D", note: "coming in a later release" },
+  { id: "3d", label: "3D" },
   { id: "table", label: "Table" },
 ] as const;
 
@@ -19,6 +20,19 @@ const typing = (t: EventTarget | null) =>
 export function Workspace() {
   const tab = useViewer((s) => s.tab);
   const setTab = useViewer((s) => s.setTab);
+  const [view3d, setView3d] = useState<{ C?: ComponentType; failed?: boolean }>({});
+
+  // Fetch the 3D chunk as soon as a plan is shown; the tab enables once it has loaded.
+  useEffect(() => {
+    let live = true;
+    load3d().then(
+      (C) => live && setView3d({ C }),
+      () => live && setView3d({ failed: true }),
+    );
+    return () => {
+      live = false;
+    };
+  }, []);
 
   // PageUp/PageDown/Home/End move between bays from anywhere outside a form field.
   useEffect(() => {
@@ -55,18 +69,34 @@ export function Workspace() {
                 id={`tab-${t.id}`}
                 aria-selected={tab === t.id}
                 aria-controls="tabpanel"
-                aria-disabled={t.id === "3d"}
-                title={"note" in t ? `3D view: ${t.note}` : undefined}
+                aria-disabled={t.id === "3d" && !view3d.C}
+                title={
+                  t.id !== "3d"
+                    ? undefined
+                    : view3d.failed
+                      ? "The 3D view could not be loaded"
+                      : view3d.C
+                        ? undefined
+                        : "Loading the 3D view…"
+                }
                 className={tab === t.id ? "tab tab-on" : "tab"}
-                onClick={() => setTab(t.id)}
+                onClick={() => (t.id !== "3d" || view3d.C) && setTab(t.id)}
               >
                 {t.label}
-                {"note" in t && <span className="tab-note">soon</span>}
+                {t.id === "3d" && !view3d.C && (
+                  <span className="tab-note">{view3d.failed ? "unavailable" : "loading"}</span>
+                )}
               </button>
             ))}
           </div>
           <div className="tabpanel" id="tabpanel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
-            {tab === "bay" ? <BayPlanView /> : <UnitTable />}
+            {tab === "bay" ? (
+              <BayPlanView />
+            ) : tab === "3d" && view3d.C ? (
+              <view3d.C />
+            ) : (
+              <UnitTable />
+            )}
           </div>
         </section>
         <aside className="side">

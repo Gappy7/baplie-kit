@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { COLOR_MODES } from "../lib/colors.js";
 import type { BayView } from "../lib/view-index.js";
 import { useViewer } from "../store.js";
 import { BayNavigator } from "./BayNavigator.js";
 import { BaySection } from "./BaySection.js";
+import { ColorModes } from "./ColorModes.js";
 import { Legend } from "./Legend.js";
 
 /** Draws one bay as large as the pane allows, with the legend directly beneath it. */
@@ -39,8 +39,6 @@ function BayStage({ bay }: { bay: BayView }) {
 export function BayPlanView() {
   const data = useViewer((s) => s.data);
   const bayIndex = useViewer((s) => s.bay);
-  const mode = useViewer((s) => s.colorMode);
-  const setMode = useViewer((s) => s.setColorMode);
   const moveBay = useViewer((s) => s.moveBay);
   if (!data) return null;
   const bay = data.view.bays[bayIndex];
@@ -72,21 +70,7 @@ export function BayPlanView() {
           </button>
           {bay && <span className="bay-count">{bay.units} units</span>}
         </div>
-        <fieldset className="modes">
-          <legend>Colour by</legend>
-          {COLOR_MODES.map((m) => (
-            <label key={m.id} className={mode === m.id ? "mode mode-on" : "mode"}>
-              <input
-                type="radio"
-                name="color-mode"
-                value={m.id}
-                checked={mode === m.id}
-                onChange={() => setMode(m.id)}
-              />
-              {m.label}
-            </label>
-          ))}
-        </fieldset>
+        <ColorModes />
       </div>
       <BayNavigator />
       {bay ? (
