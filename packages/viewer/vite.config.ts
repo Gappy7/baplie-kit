@@ -20,8 +20,11 @@ const csp: Plugin = {
   ],
 };
 
+/** GitHub Pages serves under /baplie-kit/; every other build (and dev) is relative. */
+const base = process.env.VITE_BASE ?? "./";
+
 export default defineConfig({
-  base: "./",
+  base,
   plugins: [react(), csp],
   // Workspace packages are compiled from source, so the viewer needs no prior build.
   resolve: { conditions },

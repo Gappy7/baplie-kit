@@ -106,6 +106,25 @@ jobs:
           path: packages/viewer/test-results/
           retention-days: 14
 
+  # The viewer as deployed to GitHub Pages: built with the Pages base path, smoke-tested through
+  # `vite preview` (which serves that base), so a broken asset path fails here, not after merge.
+  viewer-pages:
+    name: Viewer smoke (Pages base path)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VITE_BASE: /baplie-kit/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter viewer exec playwright install --with-deps chromium
+      - run: pnpm --filter viewer exec playwright test e2e/smoke.spec.ts
+
   # Informational: independent check against third-party samples. Never required, never fails
   # the build because a third-party site is down.
   third-party-samples:
