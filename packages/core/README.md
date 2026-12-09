@@ -71,7 +71,7 @@ first draft: [ADR 0003](https://github.com/Gappy7/baplie-kit/blob/main/docs/adr/
 | `BPL-SYN-010` | Additional message in the interchange not mapped | warning |
 
 Diagnostics are listed in segment order and carry the source position and, where relevant, the MIG
-reference. See README §11.1 for the full catalog. One exception to the severities above:
+reference. See [design §11.1](https://github.com/Gappy7/baplie-kit/blob/main/docs/design/rules-catalog.md) for the full catalog. One exception to the severities above:
 `BPL-SYN-006` is `info` when two groups declare the same location and are merged (ADR 0003 §2).
 
 ## Tolerance policy

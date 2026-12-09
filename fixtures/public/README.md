@@ -1,4 +1,4 @@
-# Public BAPLIE fixtures (README §17.1, milestone M1a)
+# Public BAPLIE fixtures (design §17.1, milestone M1a)
 
 Audit 2026-12-08: **no source offered an explicit license allowing redistribution**, so no sample is
 committed. Everything below is downloaded by `pnpm data:fetch` into this directory (gitignored,
